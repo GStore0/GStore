@@ -4,9 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Base64
+import com.kangrio.extensions.toast
 import com.kangrio.gstore.BuildConfig
 import com.kangrio.gstore.R
-import com.kangrio.extensions.toast
 import com.kangrio.gstore.patch.ConstantsPatch
 import com.kangrio.gstore.patch.morphe.MorpheApp
 import com.kangrio.gstore.patch.morphe.MorphePatcherBridge
@@ -19,8 +19,10 @@ import com.reandroid.arsc.chunk.TableBlock
 import com.reandroid.arsc.chunk.xml.AndroidManifestBlock
 import com.reandroid.arsc.chunk.xml.ResXmlAttribute
 import com.reandroid.arsc.chunk.xml.ResXmlElement
+import com.reandroid.arsc.coder.ValueCoder
 import com.reandroid.arsc.value.DataType
 import com.reandroid.arsc.value.Entry
+import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
 
@@ -226,6 +228,7 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
         val patchedApk = File.createTempFile("patched_${System.currentTimeMillis()}", ".apk")
 
         try {
+            addAppInfo(apkModule)
             addNativeLibsToApk(apkModule)
             patchAndroidManifest(apkModule, getSignatureBase64(apkModule))
             addPatchedDexToApk(apkModule)
@@ -506,6 +509,55 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
         val xmlType = packageBlock.getOrCreateTypeBlock("", "xml")
         val entry = xmlType.getOrCreateEntry("profile_bullhead_27")
         entry.valueAsString = "res/xml/profile_pixel_xl_10.xml"
+    }
+
+    fun generateAppInfo(apkModule: ApkModule): String {
+        val manifest = apkModule.androidManifest
+
+        val appName = getAppName(apkModule)
+        val packageName = manifest.packageName ?: ""
+        val versionName = manifest.versionName ?: ""
+        val versionCode = manifest.versionCode ?: -1
+
+        val json = JSONObject()
+        json.put("appName", appName)
+        json.put("packageName", packageName)
+        json.put("versionName", versionName)
+        json.put("versionCode", versionCode)
+        return json.toString()
+    }
+
+    fun getAppName(apkModule: ApkModule): String = runCatching {
+        val manifest = apkModule.androidManifest
+        val application = manifest.applicationElement
+
+        val attributeLabel = application.searchAttributeByResourceId(android.R.attr.label)
+        if (attributeLabel.dataType == DataType.STRING) {
+            return attributeLabel.dataAsString
+        }
+        val resourceId = attributeLabel.data
+
+        val tableBlock = apkModule.tableBlock
+        val entryList = tableBlock.resolveReference(resourceId)
+
+        getValueAsString(entryList.first()) ?: apkModule.packageName
+    }.getOrDefault(apkModule.packageName)
+
+    private fun getValueAsString(entry: Entry): String? {
+        val resValue = entry.getResValue() ?: return null
+        val valueType = resValue.dataType
+        if (valueType == DataType.STRING) {
+            return resValue.getDataAsString()
+        }
+
+        val decoded = ValueCoder.decode(valueType, resValue.getData())
+        return decoded
+    }
+
+    fun addAppInfo(apkModule: ApkModule) {
+        val appInfoJson = generateAppInfo(apkModule)
+        val jsonFile = ByteInputSource(appInfoJson.toByteArray(), "assets/gstore/app_info.json")
+        apkModule.add(jsonFile)
     }
 
     companion object {
