@@ -7,7 +7,6 @@ import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkMerger
 import app.morphe.patcher.apk.ApkUtils.applyTo
-import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchLoader
 import app.morphe.patcher.patch.document
@@ -157,7 +156,6 @@ class MorphePatcherRuntime(
             PatcherConfig(
                 apkFile = baseApkFile,
                 temporaryFilesPath = workDir,
-                useBytecodeMode = BytecodeMode.STRIP_FAST,
                 targetPatcherVersion = BuildConfig.MORPHE_PATCHER_VERSION_NAME
             )
         ).use { patcher ->

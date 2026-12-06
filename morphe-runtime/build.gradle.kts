@@ -2,8 +2,8 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
-val morphePatcherVersionName = "2.5.0"
-val arscLibVersion = "50418a07a8"
+val morphePatcherVersionName = "2.8.2"
+val arscLibVersion = "e016e76dcc"
 
 java {
     toolchain {
