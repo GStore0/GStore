@@ -513,15 +513,24 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
     fun generateAppInfo(apkModule: ApkModule): String {
         val manifest = apkModule.androidManifest
+        val application = manifest.applicationElement
 
         val appName = getAppName(apkModule)
         val packageName = manifest.packageName ?: ""
         val versionName = manifest.versionName ?: ""
         val versionCode = manifest.versionCode ?: -1
 
+        val appComponentFactoryClass = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val attributeAppComponentFactory = application.searchAttributeByResourceId(android.R.attr.appComponentFactory)
+            attributeAppComponentFactory.dataAsString ?: ""
+        } else {
+            ""
+        }
+
         val json = JSONObject()
         json.put("appName", appName)
         json.put("packageName", packageName)
+        json.put("appComponentFactoryClass", appComponentFactoryClass)
         json.put("versionName", versionName)
         json.put("versionCode", versionCode)
         return json.toString()
