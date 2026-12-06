@@ -5,6 +5,8 @@ import android.util.Log
 import androidx.annotation.Keep
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
+import app.morphe.patcher.PatcherProgress
+import app.morphe.patcher.PatcherTask
 import app.morphe.patcher.apk.ApkMerger
 import app.morphe.patcher.apk.ApkUtils.applyTo
 import app.morphe.patcher.patch.Patch
@@ -152,11 +154,29 @@ class MorphePatcherRuntime(
 
         val startTime = System.currentTimeMillis()
 
+        var currentTask: PatcherTask? = null
+
+        val progress = PatcherProgress { task, done, total ->
+            if (currentTask != task) {
+                currentTask = task
+                when (task) {
+                    PatcherTask.DECODING_DEX -> onProgress("Decoding DEX...")
+                    PatcherTask.COMPILING_DEX -> onProgress("Compiling DEX...")
+                    PatcherTask.EXTRACTING_RESOURCES -> onProgress("Extracting resources...")
+                    PatcherTask.DECODING_RESOURCES -> onProgress("Decoding resources...")
+                    PatcherTask.COMPILING_RESOURCES -> onProgress("Compiling resources...")
+                    PatcherTask.WRITING_APK -> onProgress("Writing APK...")
+                    else -> Unit
+                }
+            }
+        }
+
         val result = Patcher(
             PatcherConfig(
                 apkFile = baseApkFile,
                 temporaryFilesPath = workDir,
-                targetPatcherVersion = BuildConfig.MORPHE_PATCHER_VERSION_NAME
+                targetPatcherVersion = BuildConfig.MORPHE_PATCHER_VERSION_NAME,
+                progress = progress
             )
         ).use { patcher ->
             patcher += patches + morpheVersionPatch(currentVersion)
