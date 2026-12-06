@@ -8,7 +8,7 @@ import android.net.Uri;
 
 import java.util.List;
 
-public class Receiver extends BroadcastReceiver {
+public class PackageReceiver extends BroadcastReceiver {
     private static final String TAG = "Receiver";
     public static final List<String> PACKAGE_ACTIONS = List.of(
             Intent.ACTION_PACKAGE_ADDED,
