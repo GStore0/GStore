@@ -16,11 +16,14 @@ import java.lang.reflect.Modifier
 class SpoofAppComponentFactory : AppComponentFactory() {
     private val TAG = "SpoofAppComponentFactory"
     var coreComponentFactory: Class<*>? = null
+    var coreComponentFactoryInstance: AppComponentFactory? = null
     var checkCompatWrapper: Method? = null
 
     init {
         try {
-            coreComponentFactory = Class.forName("androidx.core.app.CoreComponentFactory")
+            val appComponentFactoryClass = Utils.getAppInfo().appComponentFactoryClass?.takeIf { it.isNotEmpty() }
+            coreComponentFactory = Class.forName(appComponentFactoryClass ?: "androidx.core.app.CoreComponentFactory")
+            coreComponentFactoryInstance = coreComponentFactory?.newInstance() as? AppComponentFactory
             checkCompatWrapper = coreComponentFactory?.declaredMethods?.firstOrNull { m ->
                 Modifier.isStatic(m.modifiers) &&       // static
                         m.parameterCount == 1 &&                       // 1 param
@@ -39,19 +42,31 @@ class SpoofAppComponentFactory : AppComponentFactory() {
         className: String,
         intent: Intent?
     ): Activity {
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateActivity(cl, className, intent)
+        }
         return checkCompatWrapper(super.instantiateActivity(cl, className, intent))
     }
 
     override fun instantiateApplication(cl: ClassLoader, className: String): Application {
         EntryPoint.init()
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateApplication(cl, className)
+        }
         return checkCompatWrapper(super.instantiateApplication(cl, className))
     }
 
     override fun instantiateClassLoader(cl: ClassLoader, aInfo: ApplicationInfo): ClassLoader {
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateClassLoader(cl, aInfo)
+        }
         return checkCompatWrapper(super.instantiateClassLoader(cl, aInfo))
     }
 
     override fun instantiateProvider(cl: ClassLoader, className: String): ContentProvider {
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateProvider(cl, className)
+        }
         return checkCompatWrapper(super.instantiateProvider(cl, className))
     }
 
@@ -60,10 +75,16 @@ class SpoofAppComponentFactory : AppComponentFactory() {
         className: String,
         intent: Intent?
     ): BroadcastReceiver {
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateReceiver(cl, className, intent)
+        }
         return checkCompatWrapper(super.instantiateReceiver(cl, className, intent))
     }
 
     override fun instantiateService(cl: ClassLoader, className: String, intent: Intent?): Service {
+        if (coreComponentFactoryInstance != null) {
+            return coreComponentFactoryInstance!!.instantiateService(cl, className, intent)
+        }
         return checkCompatWrapper(super.instantiateService(cl, className, intent))
     }
 
