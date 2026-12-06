@@ -8,7 +8,7 @@ import android.content.pm.SigningInfo;
 import android.util.ArrayMap;
 import android.util.Base64;
 
-import androidx.annotation.Nullable;
+import com.kangrio.extension.data.AppInfo;
 
 import org.json.JSONObject;
 
@@ -56,7 +56,7 @@ public class Utils {
     private static final ArrayMap<String, SigningInfo> mSigningInfoCache = new ArrayMap<>();
 
     private static Application application = null;
-    private static String packageName = null;
+    private static AppInfo appInfo = null;
 
     public static Application getApplication() {
         if (application != null) return application;
@@ -164,9 +164,8 @@ public class Utils {
         }
     }
 
-    @Nullable
-    public static String getPackageName() {
-        if (packageName != null) return packageName;
+    public static AppInfo getAppInfo() {
+        if (appInfo != null) return appInfo;
 
         try {
             ClassLoader classLoader = Utils.class.getClassLoader();
@@ -185,12 +184,17 @@ public class Utils {
                 }
 
                 JSONObject jsonObject = new JSONObject(stringBuilder.toString());
-                packageName = jsonObject.optString("packageName", null);
+                String appName = jsonObject.optString("appName", null);
+                String packageName = jsonObject.optString("packageName", null);
+                String appComponentFactoryClass = jsonObject.optString("appComponentFactoryClass", null);
+                String versionName = jsonObject.optString("versionName", null);
+                long versionCode = jsonObject.optLong("versionCode", -1);
+                appInfo = new AppInfo(appName, packageName, appComponentFactoryClass, versionName, versionCode);
             }
         } catch (Throwable e) {
             LogUtils.e(TAG, "getPackageName: " + e);
         }
 
-        return packageName;
+        return appInfo;
     }
 }
