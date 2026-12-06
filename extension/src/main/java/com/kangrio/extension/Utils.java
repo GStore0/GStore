@@ -8,6 +8,13 @@ import android.content.pm.SigningInfo;
 import android.util.ArrayMap;
 import android.util.Base64;
 
+import androidx.annotation.Nullable;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.security.MessageDigest;
@@ -49,6 +56,7 @@ public class Utils {
     private static final ArrayMap<String, SigningInfo> mSigningInfoCache = new ArrayMap<>();
 
     private static Application application = null;
+    private static String packageName = null;
 
     public static Application getApplication() {
         if (application != null) return application;
@@ -154,5 +162,35 @@ public class Utils {
         } catch (Throwable e) {
             return null;
         }
+    }
+
+    @Nullable
+    public static String getPackageName() {
+        if (packageName != null) return packageName;
+
+        try {
+            ClassLoader classLoader = Utils.class.getClassLoader();
+            try (InputStream inputStream = classLoader.getResourceAsStream("assets/gstore/app_info.json")) {
+                if (inputStream == null) {
+                    LogUtils.e(TAG, "app_info.json not found");
+                    return null;
+                }
+
+                StringBuilder stringBuilder = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        stringBuilder.append(line);
+                    }
+                }
+
+                JSONObject jsonObject = new JSONObject(stringBuilder.toString());
+                packageName = jsonObject.optString("packageName", null);
+            }
+        } catch (Throwable e) {
+            LogUtils.e(TAG, "getPackageName: " + e);
+        }
+
+        return packageName;
     }
 }
