@@ -50,7 +50,7 @@ public class EntryPoint {
         LogUtils.i(TAG, "afterApplicationCreated: " + application);
         try {
             executor.execute(() -> {
-                long endTime = SystemClock.elapsedRealtime() + 10000;
+                long endTime = SystemClock.elapsedRealtime() + 5000;
                 while (SystemClock.elapsedRealtime() < endTime) {
                     Application app;
                     try {
@@ -66,7 +66,7 @@ public class EntryPoint {
                     }
 
                     try {
-                        Thread.sleep(100);
+                        Thread.sleep(10);
                     } catch (InterruptedException ignored) {
                         Thread.currentThread().interrupt();
                         return;
