@@ -13,7 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
-import com.kangrio.extension.netflix.NetflixDontKill;
+import com.kangrio.extension.hook.TamperBypass;
 
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
 
@@ -51,6 +51,7 @@ public class EntryPoint {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 HiddenApiBypass.addHiddenApiExemptions("L");
             }
+            TamperBypass.init();
         } catch (Throwable ignore) {
         }
     }
@@ -66,7 +67,6 @@ public class EntryPoint {
         LogUtils.i(TAG, "beforeApplicationCreated");
         try {
             PackageManagerProxy.init();
-            NetflixDontKill.init();
         } catch (Throwable ignore) {
         }
     }

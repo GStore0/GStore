@@ -1,17 +1,17 @@
 cmake_minimum_required(VERSION 3.22.1)
 
-project(netflix_dont_kill C CXX)
+project(tamper_bypass C CXX)
 
-add_library(netflix_dont_kill SHARED
-        netflix_dont_kill.c
+add_library(tamper_bypass SHARED
+        tamper_bypass.c
         And64InlineHook/And64InlineHook.cpp
 )
 
-target_include_directories(netflix_dont_kill PRIVATE
+target_include_directories(tamper_bypass PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/And64InlineHook
 )
 
-target_link_libraries(netflix_dont_kill
+target_link_libraries(tamper_bypass
         android
         log
         dl

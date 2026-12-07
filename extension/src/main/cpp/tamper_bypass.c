@@ -1,30 +1,20 @@
+/*
+ * SPDX-FileCopyrightText: 2026 GStore Contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 
 #include <jni.h>
+#include <bits/stdatomic.h>
 #include <android/log.h>
-#include <android/multinetwork.h>
-
 #include <dlfcn.h>
 #include <errno.h>
-#include <signal.h>
-#include <pthread.h>
-#include <netdb.h>
-#include <stdint.h>
-#include <sys/types.h>
-#include <stdarg.h>
 #include <sys/syscall.h>
-#include <string.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <stdatomic.h>
-
 #include "And64InlineHook.hpp"
 
-#define NETFLIX_PACKAGE_NAME "com.netflix.mediaclient"
-#define TAG "NetflixDontKill"
+#define TAG "extension::native::TamperBypass"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
 
-static JavaVM *g_vm = NULL;
 static atomic_int g_hooks_installed = 0;
 
 // Original function pointers
@@ -124,75 +114,6 @@ static void install_hook(
 // ==========================================
 // JNI
 // ==========================================
-static jobject get_current_application(JNIEnv *env) {
-    jclass clazz = (*env)->FindClass(
-            env, "android/app/ActivityThread"
-    );
-
-    if (!clazz) {
-        (*env)->ExceptionClear(env);
-        return NULL;
-    }
-
-    jmethodID method = (*env)->GetStaticMethodID(
-            env,
-            clazz,
-            "currentApplication",
-            "()Landroid/app/Application;"
-    );
-
-    if (!method) {
-        (*env)->ExceptionClear(env);
-        return NULL;
-    }
-
-    jobject app = (*env)->CallStaticObjectMethod(
-            env, clazz, method
-    );
-
-    if ((*env)->ExceptionCheck(env)) {
-        (*env)->ExceptionClear(env);
-        return NULL;
-    }
-
-    return app;
-}
-
-static int is_netflix_package(JNIEnv *env, jobject app) {
-    if (!env || !app) return 0;
-
-    jclass clazz = (*env)->GetObjectClass(env, app);
-    if (!clazz) return 0;
-
-    jmethodID get_package = (*env)->GetMethodID(
-            env, clazz,
-            "getPackageName",
-            "()Ljava/lang/String;"
-    );
-
-    if (!get_package) {
-        (*env)->DeleteLocalRef(env, clazz);
-        return 0;
-    }
-
-    jstring package = (jstring) (*env)->CallObjectMethod(env, app, get_package);
-
-    if (!package) {
-        (*env)->DeleteLocalRef(env, clazz);
-        return 0;
-    }
-
-    const char *pkg = (*env)->GetStringUTFChars(env, package, NULL);
-
-    int result = pkg && strcmp(pkg, NETFLIX_PACKAGE_NAME) == 0;
-
-    if (pkg) (*env)->ReleaseStringUTFChars(env, package, pkg);
-
-    (*env)->DeleteLocalRef(env, package);
-    (*env)->DeleteLocalRef(env, clazz);
-
-    return result;
-}
 
 static void install_all_hooks(void) {
     if (atomic_exchange(&g_hooks_installed, 1))
@@ -230,63 +151,10 @@ static void install_all_hooks(void) {
     LOGI("All hooks installed");
 }
 
-static void *watchdog_thread(void *arg) {
-    JNIEnv *env = NULL;
-    int attached = 0;
-    int timeout = 1000000 * 60; // 60s
-    int elapsed = 0;
-
-    if ((*g_vm)->GetEnv(
-            g_vm, (void **) &env, JNI_VERSION_1_6
-    ) != JNI_OK) {
-
-        if ((*g_vm)->AttachCurrentThread(
-                g_vm, &env, NULL
-        ) != JNI_OK) {
-            return NULL;
-        }
-
-        attached = 1;
-    }
-
-    LOGI("Application watchdog started");
-
-    while (elapsed < timeout) {
-        jobject app = get_current_application(env);
-
-        if (app != NULL) {
-            LOGI("Application available");
-
-            if (is_netflix_package(env, app)) {
-                install_all_hooks();
-            } else {
-                LOGI("Not Netflix. Hooks skipped.");
-            }
-
-            (*env)->DeleteLocalRef(env, app);
-            break;
-        }
-
-        usleep(100000); // 100 ms
-        elapsed += 100000;
-    }
-
-    if (attached) (*g_vm)->DetachCurrentThread(g_vm);
-    return NULL;
-}
-
 JNIEXPORT jint JNICALL JNI_OnLoad(
         JavaVM *vm,
         void *reserved
 ) {
-    g_vm = vm;
-    pthread_t thread;
-    if (pthread_create(&thread, NULL, watchdog_thread, NULL) == 0) {
-        pthread_detach(thread);
-        LOGI("Application watchdog created");
-    } else {
-        LOGE("Failed to create watchdog");
-    }
-
+    install_all_hooks();
     return JNI_VERSION_1_6;
 }
