@@ -54,3 +54,5 @@ signing.properties
 
 
 .kotlin/*
+
+.cxx/
