@@ -6,6 +6,7 @@ import android.app.Application;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import com.kangrio.extension.netflix.NetflixDontKill;
 
@@ -17,7 +18,7 @@ import java.util.concurrent.Executors;
 public class EntryPoint {
     private static final String TAG = "EntryPoint";
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private static final ExecutorService executor = Executors.newFixedThreadPool(1);
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public static void beforeAppComponentFactoryCreated() {
         LogUtils.i(TAG, "beforeAppComponentFactoryCreated");
@@ -49,20 +50,24 @@ public class EntryPoint {
         LogUtils.i(TAG, "afterApplicationCreated");
         try {
             executor.execute(() -> {
-                long endTime = System.currentTimeMillis() + 10000;
-                while (System.currentTimeMillis() < endTime) {
+                long endTime = SystemClock.elapsedRealtime() + 10000;
+                while (SystemClock.elapsedRealtime() < endTime) {
                     Application app = ActivityThread.currentApplication();
 
                     if (app != null) {
                         mainHandler.post(() -> applicationOnCreate(app));
-                        break;
+                        return;
                     }
 
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException ignored) {
+                        Thread.currentThread().interrupt();
+                        return;
                     }
                 }
+
+                LogUtils.w(TAG, "afterApplicationCreated: Timed out waiting for Application");
             });
         } catch (Throwable ignore) {
         }
