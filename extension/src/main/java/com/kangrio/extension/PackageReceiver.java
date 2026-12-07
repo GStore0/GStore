@@ -5,24 +5,39 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.Uri;
+import android.os.Build;
 
 import java.util.List;
 
 public class PackageReceiver extends BroadcastReceiver {
-    private static final String TAG = "Receiver";
-    public static final List<String> PACKAGE_ACTIONS = List.of(
+    private static final String TAG = "PackageReceiver";
+    private static final List<String> PACKAGE_ACTIONS = List.of(
             Intent.ACTION_PACKAGE_ADDED,
             Intent.ACTION_PACKAGE_REMOVED,
             Intent.ACTION_PACKAGE_FULLY_REMOVED,
             Intent.ACTION_PACKAGE_REPLACED
     );
-    public static final IntentFilter INTENT_FILTER = new IntentFilter();
+    private static final IntentFilter INTENT_FILTER = new IntentFilter();
 
     static {
         for (String action : PACKAGE_ACTIONS) {
             INTENT_FILTER.addAction(action);
         }
         INTENT_FILTER.addDataScheme("package");
+    }
+
+    public static void registerPackageReceiver(Context context) {
+        try {
+            LogUtils.i(TAG, "registerPackageReceiver");
+            if (Build.VERSION.SDK_INT >= 33) {
+                context.registerReceiver(new PackageReceiver(), INTENT_FILTER, Context.RECEIVER_EXPORTED);
+            } else {
+                context.registerReceiver(new PackageReceiver(), INTENT_FILTER);
+            }
+            LogUtils.i(TAG, "registerPackageReceiver success");
+        } catch (Throwable e) {
+            LogUtils.w(TAG, "registerReceiver: " + e.getMessage());
+        }
     }
 
     @Override

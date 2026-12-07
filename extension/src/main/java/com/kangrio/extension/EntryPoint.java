@@ -1,11 +1,11 @@
 package com.kangrio.extension;
 
+import android.app.ActivityThread;
+import android.app.AppComponentFactory;
 import android.app.Application;
-import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 
 import com.kangrio.extension.netflix.NetflixDontKill;
 
@@ -19,48 +19,60 @@ public class EntryPoint {
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
     private static final ExecutorService executor = Executors.newFixedThreadPool(1);
 
-    public static void init() {
+    public static void beforeAppComponentFactoryCreated() {
+        LogUtils.i(TAG, "beforeAppComponentFactoryCreated");
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 HiddenApiBypass.addHiddenApiExemptions("L");
             }
+        } catch (Throwable ignore) {
+        }
+    }
+
+    public static void afterAppComponentFactoryCreated(AppComponentFactory appComponentFactory) {
+        LogUtils.i(TAG, "afterAppComponentFactoryCreated: " + appComponentFactory);
+        try {
+        } catch (Throwable ignore) {
+        }
+    }
+
+    public static void beforeApplicationCreated() {
+        LogUtils.i(TAG, "beforeApplicationCreated");
+        try {
             PackageManagerProxy.init();
             NetflixDontKill.init();
+        } catch (Throwable ignore) {
+        }
+    }
 
+    public static void afterApplicationCreated() {
+        LogUtils.i(TAG, "afterApplicationCreated");
+        try {
             executor.execute(() -> {
-                long endTime = SystemClock.elapsedRealtime() + 5000;
-                Application application;
-                while ((application = Utils.getApplication()) == null) {
-                    if (SystemClock.elapsedRealtime() > endTime) {
-                        return;
+                long endTime = System.currentTimeMillis() + 10000;
+                while (System.currentTimeMillis() < endTime) {
+                    Application app = ActivityThread.currentApplication();
+
+                    if (app != null) {
+                        mainHandler.post(() -> applicationOnCreate(app));
+                        break;
                     }
 
                     try {
                         Thread.sleep(100);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                        return;
+                    } catch (InterruptedException ignored) {
                     }
                 }
-                final Application app = application;
-                mainHandler.post(() -> registerPackageReceiver(app));
-                executor.close();
             });
         } catch (Throwable ignore) {
         }
     }
 
-    private static void registerPackageReceiver(Context context) {
+    public static void applicationOnCreate(Application application) {
+        LogUtils.i(TAG, "applicationOnCreate: " + application);
         try {
-            LogUtils.i(TAG, "registerPackageReceiver");
-            if (Build.VERSION.SDK_INT >= 33) {
-                context.registerReceiver(new PackageReceiver(), PackageReceiver.INTENT_FILTER, Context.RECEIVER_EXPORTED);
-            } else {
-                context.registerReceiver(new PackageReceiver(), PackageReceiver.INTENT_FILTER);
-            }
-            LogUtils.i(TAG, "registerPackageReceiver success");
-        } catch (Throwable e) {
-            LogUtils.w(TAG, "registerReceiver: ", e);
+            PackageReceiver.registerPackageReceiver(application);
+        } catch (Throwable ignore) {
         }
     }
 }
