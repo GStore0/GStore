@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 GStore Contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 package com.kangrio.extension.netflix;
 
 import com.kangrio.extension.LogUtils;

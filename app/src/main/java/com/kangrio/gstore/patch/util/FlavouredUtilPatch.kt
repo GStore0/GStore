@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 GStore Contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 package com.kangrio.gstore.patch.util
 
 import android.content.Context
