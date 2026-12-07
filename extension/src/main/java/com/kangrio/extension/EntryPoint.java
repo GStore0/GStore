@@ -22,8 +22,28 @@ import java.util.concurrent.Executors;
 
 public class EntryPoint {
     private static final String TAG = "EntryPoint";
-    private static final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private static Handler mainHandler;
+    private static ExecutorService executor;
+
+    private static synchronized void initialize() {
+        if (mainHandler == null) {
+            mainHandler = new Handler(Looper.getMainLooper());
+        }
+
+        if (executor == null) {
+            executor = Executors.newSingleThreadExecutor();
+        }
+    }
+
+    public static void execute(Runnable task) {
+        initialize();
+        executor.execute(task);
+    }
+
+    public static void post(Runnable task) {
+        initialize();
+        mainHandler.post(task);
+    }
 
     public static void beforeAppComponentFactoryCreated() {
         LogUtils.i(TAG, "beforeAppComponentFactoryCreated");
@@ -54,7 +74,7 @@ public class EntryPoint {
     public static void afterApplicationCreated(Application application) {
         LogUtils.i(TAG, "afterApplicationCreated: " + application);
         try {
-            executor.execute(() -> {
+            execute(() -> {
                 long endTime = SystemClock.elapsedRealtime() + 5000;
                 while (SystemClock.elapsedRealtime() < endTime) {
                     Application app;
@@ -66,7 +86,7 @@ public class EntryPoint {
 
                     final Application finalApp = app;
                     if (finalApp != null) {
-                        mainHandler.post(() -> applicationOnCreate(finalApp));
+                        post(() -> applicationOnCreate(finalApp));
                         return;
                     }
 
