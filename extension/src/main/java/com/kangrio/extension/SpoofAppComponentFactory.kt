@@ -60,7 +60,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
         } else {
             checkCompatWrapper(super.instantiateApplication(cl, className))
         }.also {
-            EntryPoint.afterApplicationCreated()
+            EntryPoint.afterApplicationCreated(it)
         }
     }
 

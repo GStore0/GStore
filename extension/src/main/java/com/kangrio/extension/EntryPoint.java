@@ -46,16 +46,22 @@ public class EntryPoint {
         }
     }
 
-    public static void afterApplicationCreated() {
-        LogUtils.i(TAG, "afterApplicationCreated");
+    public static void afterApplicationCreated(Application application) {
+        LogUtils.i(TAG, "afterApplicationCreated: " + application);
         try {
             executor.execute(() -> {
                 long endTime = SystemClock.elapsedRealtime() + 10000;
                 while (SystemClock.elapsedRealtime() < endTime) {
-                    Application app = ActivityThread.currentApplication();
+                    Application app;
+                    try {
+                        app = (Application) application.getApplicationContext();
+                    } catch (Throwable ignored) {
+                        app = ActivityThread.currentApplication();
+                    }
 
-                    if (app != null) {
-                        mainHandler.post(() -> applicationOnCreate(app));
+                    final Application finalApp = app;
+                    if (finalApp != null) {
+                        mainHandler.post(() -> applicationOnCreate(finalApp));
                         return;
                     }
 
