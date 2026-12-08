@@ -29,7 +29,7 @@ import com.reandroid.arsc.value.DataType
 import com.reandroid.arsc.value.Entry
 import org.json.JSONObject
 import java.io.File
-import java.io.InputStream
+import java.util.zip.ZipInputStream
 
 /**
  * Avoid modifying the DEX to reduce patching time.
@@ -452,9 +452,15 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
     }
 
     fun addPatchedDexToApk(apkModule: ApkModule) {
-        val dexInputStream: InputStream = context.assets.open("patches/dex/classes.dex")
-        val dexBytes = dexInputStream.readBytes()
-        dexInputStream.close()
+        val entryName = "dex/classes.dex"
+
+        val dexBytes = ZipInputStream(context.assets.open("patches.zip").buffered()).use { zip ->
+            generateSequence { zip.nextEntry }
+                .firstOrNull { it.name == entryName }
+                ?: error("$entryName not found in patches.zip")
+
+            zip.readBytes()
+        }
 
         val classesDexName = "classes${
             apkModule.listDexFiles()
@@ -465,28 +471,19 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
     }
 
     fun addNativeLibsToApk(apkModule: ApkModule) {
-        val assets = context.assets
+        val targetAbis = apkModule.zipEntryMap.listInputSources()
+            .map { it.alias }
+            .filter { it.startsWith("lib/") }
+            .map { it.split("/")[1] }
+            .toSet()
 
-        fun listRecursive(path: String): List<String> {
-            return assets.list(path).orEmpty().flatMap { name ->
-                val child = "$path/$name"
-
-                if (assets.list(child).isNullOrEmpty()) {
-                    listOf(child)
-                } else {
-                    listRecursive(child)
+        ZipInputStream(context.assets.open("patches.zip").buffered()).use { zip ->
+            generateSequence { zip.nextEntry }
+                .filter { !it.isDirectory && it.name.startsWith("lib/") && it.name.endsWith(".so") }
+                .filter { targetAbis.isEmpty() || it.name.split("/")[1] in targetAbis }
+                .forEach { entry ->
+                    apkModule.add(ByteInputSource(zip.readBytes(), entry.name))
                 }
-            }
-        }
-
-        val libFiles = listRecursive("patches/lib")
-
-        libFiles.forEach { name ->
-            assets.open(name).use { input ->
-                apkModule.add(
-                    ByteInputSource(input.readBytes(), name.replace("patches/", ""))
-                )
-            }
         }
 
         // extract native libs

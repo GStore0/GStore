@@ -85,35 +85,28 @@ dependencies {
     compileOnly(project(":extension:stub"))
 }
 
-abstract class BuildExtensionTask : DefaultTask() {
+val prepareExtensionPatches = tasks.register<Sync>("prepareExtensionPatches") {
+    dependsOn("assembleRelease")
 
-    @get:Inject
-    abstract val fs: FileSystemOperations
+    // temporary staging folder; Sync removes stale files
+    into(layout.buildDirectory.dir("extension/patches"))
 
-    @TaskAction
-    fun run() {
-        fs.delete {
-            delete("../app/src/main/assets/patches")
-        }
-        fs.copy {
-            from("src/main/assets/patches")
-            into("../app/src/main/assets/patches")
-        }
-        fs.copy {
-            from("build/intermediates/dex/release/minifyReleaseWithR8/classes.dex")
-            into("../app/src/main/assets/patches/dex")
-        }
-        fs.copy {
-            from("build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out")
-            into("../app/src/main/assets/patches")
-        }
+    from(layout.buildDirectory.file("intermediates/dex/release/minifyReleaseWithR8/classes.dex")) {
+        into("dex")
     }
+    from(layout.buildDirectory.dir("intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out"))
 }
 
-tasks.register<BuildExtensionTask>("buildExtension") {
-    dependsOn("assembleRelease")
+val compressExtensionPatches = tasks.register<Zip>("compressExtensionPatches") {
+    from(prepareExtensionPatches)
+    archiveFileName.set("patches.zip")
+    destinationDirectory.set(file("../app/src/main/assets"))
+}
+
+tasks.register("buildExtension") {
+    dependsOn(compressExtensionPatches)
 }
 
 tasks.named<Delete>("clean") {
-    delete("../app/src/main/assets/patches")
+    delete("../app/src/main/assets/patches.zip")
 }
