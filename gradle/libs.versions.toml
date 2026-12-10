@@ -39,6 +39,7 @@ room = "2.8.5"
 serialization = "1.13.0"
 shizuku = "13.1.5"
 truth = "1.4.5"
+webkit = "1.18.0"
 work = "2.11.2"
 
 [libraries]
@@ -72,6 +73,7 @@ androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit
 androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 auroraoss-gplayapi = { module = "com.auroraoss:gplayapi", version.ref = "gplayapi" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }

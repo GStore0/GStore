@@ -770,4 +770,5 @@
     <string name="about_big_thanks_summary">Thanks to the Aurora OSS team for their original project, which this project is based on</string>
 
     <string name="title_morphe">Morphe</string>
+    <string name="title_playstore">PlayStore</string>
 </resources>

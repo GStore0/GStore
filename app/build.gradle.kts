@@ -220,6 +220,7 @@ dependencies {
     implementation(libs.androidx.preference.ktx)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.paging.runtime)
+    implementation(libs.androidx.webkit)
 
     implementation(libs.androidx.adaptive.core)
     implementation(libs.androidx.adaptive.navigation)

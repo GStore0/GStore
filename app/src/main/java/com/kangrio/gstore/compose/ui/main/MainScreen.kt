@@ -60,6 +60,7 @@ import com.kangrio.gstore.data.model.StorageRequirement
 import com.kangrio.gstore.data.providers.PermissionProvider.Companion.isGranted
 import com.kangrio.gstore.data.room.update.Update
 import com.kangrio.gstore.patch.compose.composable.WelcomeDialog
+import com.kangrio.gstore.patch.compose.ui.playstore.PlayStoreScreen
 import com.kangrio.gstore.patch.morphe.MorpheUtils
 import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.util.Preferences
@@ -77,7 +78,8 @@ private enum class MainTab(
 ) {
     APPS(R.string.title_apps, R.drawable.ic_apps),
     GAMES(R.string.title_games, R.drawable.ic_games),
-    UPDATES(R.string.title_updates, R.drawable.ic_updates)
+    UPDATES(R.string.title_updates, R.drawable.ic_updates),
+    PLAYSTORE(R.string.title_playstore, R.drawable.ic_play_store)
 }
 
 @Composable
@@ -119,6 +121,8 @@ fun MainScreen(
     var permissionWarning by remember { mutableStateOf<Update?>(null) }
     var storageWarning by remember { mutableStateOf<StorageRequirement?>(null) }
     val checkingJobs = remember { mutableStateMapOf<String, Job>() }
+
+    val playWebViewHolder = remember { mainViewModel.playWebViewHolder }
 
     LaunchedEffect(Unit) {
         AuroraApp.scope.launch {
@@ -350,6 +354,14 @@ fun MainScreen(
                             onCancelAll = { updatesViewModel.cancelAll() },
                             checkingPackages = checkingJobs.keys
                         )
+                    }
+                    MainTab.PLAYSTORE -> {
+                        if (page == pagerState.currentPage) {
+                            PlayStoreScreen(
+                                playWebViewHolder.getWebView(context),
+                                onNavigateTo = ::handleNavigation
+                            )
+                        }
                     }
                 }
             }
