@@ -238,6 +238,7 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
             patchAndroidManifest(apkModule, getSignatureBase64(apkModule))
             addPatchedDexToApk(apkModule)
             replaceMicroGProfiles(apkModule)
+            addEntryProvider(apkModule)
 
             apkModule.writeApk(patchedApk)
             apkModule.destroy()
@@ -249,6 +250,18 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
         progressState.completeStep(patchStepIndex)
         return patchedApk
+    }
+
+    fun addEntryProvider(apkModule: ApkModule) {
+        val application: ResXmlElement = apkModule.androidManifest.applicationElement
+        val packageName = apkModule.packageName
+
+        application.newElementAt(0, AndroidManifest.TAG_provider).apply {
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_name, android.R.attr.name).valueAsString = "com.kangrio.extension.provider.ProviderProxy"
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_authorities , android.R.attr.authorities).valueAsString = "$packageName.extension.provider.ProviderProxy"
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_exported, android.R.attr.exported).valueAsBoolean = false
+            getOrCreateAndroidAttribute("initOrder", android.R.attr.initOrder).setValueAsDecimal(Int.MAX_VALUE)
+        }
     }
 
     fun signApk(

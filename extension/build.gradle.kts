@@ -83,6 +83,9 @@ android {
 }
 
 dependencies {
+    // Webview
+    implementation("io.github.jonanorman.android.webviewup:core:0.1.0")
+
     implementation("org.microg.gms:conscrypt-gmscore:2.5.2")
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")
     compileOnly("androidx.annotation:annotation:1.9.1")

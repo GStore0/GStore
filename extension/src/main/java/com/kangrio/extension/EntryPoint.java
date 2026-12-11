@@ -5,15 +5,14 @@
 
 package com.kangrio.extension;
 
-import android.app.ActivityThread;
 import android.app.AppComponentFactory;
 import android.app.Application;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 
 import com.kangrio.extension.hook.TamperBypass;
+import com.kangrio.extension.webview.WebViewUpgrader;
 
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
 
@@ -74,32 +73,6 @@ public class EntryPoint {
     public static void afterApplicationCreated(Application application) {
         LogUtils.i(TAG, "afterApplicationCreated: " + application);
         try {
-            execute(() -> {
-                long endTime = SystemClock.elapsedRealtime() + 5000;
-                while (SystemClock.elapsedRealtime() < endTime) {
-                    Application app;
-                    try {
-                        app = (Application) application.getApplicationContext();
-                    } catch (Throwable ignored) {
-                        app = ActivityThread.currentApplication();
-                    }
-
-                    final Application finalApp = app;
-                    if (finalApp != null) {
-                        post(() -> applicationOnCreate(finalApp));
-                        return;
-                    }
-
-                    try {
-                        Thread.sleep(10);
-                    } catch (InterruptedException ignored) {
-                        Thread.currentThread().interrupt();
-                        return;
-                    }
-                }
-
-                LogUtils.w(TAG, "afterApplicationCreated: Timed out waiting for Application");
-            });
         } catch (Throwable ignore) {
         }
     }
@@ -108,6 +81,7 @@ public class EntryPoint {
         LogUtils.i(TAG, "applicationOnCreate: " + application);
         try {
             PackageReceiver.registerPackageReceiver(application);
+            WebViewUpgrader.upgrade(application);
         } catch (Throwable ignore) {
         }
     }
