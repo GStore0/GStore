@@ -32,11 +32,10 @@ import androidx.core.net.toUri
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import com.kangrio.gstore.BuildConfig
+import com.norman.webviewup.lib.UpgradeCallback
 import com.norman.webviewup.lib.WebViewUpgrade
-import com.norman.webviewup.lib.source.UpgradeFileSource
 import com.norman.webviewup.lib.source.UpgradePackageSource
 import com.norman.webviewup.lib.source.UpgradeSource
-import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -211,12 +210,12 @@ class PlayWebViewHolder @Inject constructor() {
     private var upgraded = false
 
     private val webViewPackages = listOf(
-        "com.google.android.webview",
-        "com.google.android.webview.beta",
-        "com.google.android.webview.dev",
         "com.android.chrome",
         "com.android.chrome.beta",
         "com.android.chrome.dev",
+        "com.google.android.webview",
+        "com.google.android.webview.beta",
+        "com.google.android.webview.dev",
     )
 
     private fun ensureUpgradedWebView(context: Context) {
@@ -224,18 +223,31 @@ class PlayWebViewHolder @Inject constructor() {
         upgraded = true
 
         val appContext = context.applicationContext
+        val sources: MutableList<UpgradeSource> = webViewPackages
+            .filter { isPackageInstalled(appContext, it) }
+            .map { UpgradePackageSource(appContext, it) }
+            .toMutableList()
 
-        val source: UpgradeSource? = webViewPackages.firstOrNull {
-            isPackageInstalled(appContext, it)
-        }?.let {
-            UpgradePackageSource(appContext, it)
-        }
-
-        if (source != null) {
-            runCatching {
-                WebViewUpgrade.upgrade(source)
+        var nextSource: UpgradeSource = sources.removeFirstOrNull() ?: return
+        WebViewUpgrade.addUpgradeCallback(object : UpgradeCallback {
+            override fun onUpgradeProcess(percent: Float) {
             }
-        }
+
+            override fun onUpgradeComplete() {
+                WebViewUpgrade.removeUpgradeCallback(this)
+            }
+
+            override fun onUpgradeError(throwable: Throwable?) {
+                nextSource = sources.removeFirstOrNull() ?: run {
+                    WebViewUpgrade.removeUpgradeCallback(this)
+                    return
+                }
+
+                WebViewUpgrade.upgrade(nextSource)
+            }
+        })
+
+        WebViewUpgrade.upgrade(nextSource)
     }
 
     private fun isPackageInstalled(context: Context, packageName: String): Boolean =
