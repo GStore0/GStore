@@ -30,6 +30,7 @@ import com.reandroid.arsc.value.Entry
 import org.json.JSONObject
 import java.io.File
 import java.util.zip.ZipInputStream
+import kotlin.math.abs
 
 /**
  * Avoid modifying the DEX to reduce patching time.
@@ -256,11 +257,15 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
         val application: ResXmlElement = apkModule.androidManifest.applicationElement
         val packageName = apkModule.packageName
 
-        application.newElementAt(0, AndroidManifest.TAG_provider).apply {
+        val firstProviderIndex = application.elements.asSequence().indexOfFirst {
+            it.name == AndroidManifest.TAG_provider
+        }
+
+        application.newElementAt(abs(firstProviderIndex), AndroidManifest.TAG_provider).apply {
             getOrCreateAndroidAttribute(AndroidManifest.NAME_name, android.R.attr.name).valueAsString = "com.kangrio.extension.provider.ProviderProxy"
             getOrCreateAndroidAttribute(AndroidManifest.NAME_authorities , android.R.attr.authorities).valueAsString = "$packageName.extension.provider.ProviderProxy"
-            getOrCreateAndroidAttribute(AndroidManifest.NAME_exported, android.R.attr.exported).valueAsBoolean = false
-            getOrCreateAndroidAttribute("initOrder", android.R.attr.initOrder).setValueAsDecimal(Int.MAX_VALUE)
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_exported, android.R.attr.exported).valueAsBoolean = true
+            getOrCreateAndroidAttribute("initOrder", android.R.attr.initOrder).setDataAsHex(Int.MAX_VALUE)
         }
     }
 

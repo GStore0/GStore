@@ -78,6 +78,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
     }
 
     override fun instantiateProvider(cl: ClassLoader, className: String): ContentProvider {
+        EntryPoint.applicationOnCreate(Utils.getApplication())
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateProvider(cl, className)
         } else {

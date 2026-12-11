@@ -7,6 +7,7 @@ package com.kangrio.extension.webview
 
 import android.content.Context
 import com.kangrio.extension.LogUtils
+import com.kangrio.extension.Utils
 import com.norman.webviewup.lib.UpgradeCallback
 import com.norman.webviewup.lib.WebViewUpgrade
 import com.norman.webviewup.lib.source.UpgradePackageSource
@@ -25,6 +26,7 @@ object WebViewUpgrader {
     )
 
     private fun shouldUpgrade(context: Context): Boolean {
+        if (!Utils.isApplicationProcess()) return false
         if (upgraded) return false
         return !webViewPackages.contains(context.packageName)
     }

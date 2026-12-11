@@ -19,4 +19,7 @@ public class ActivityThread {
     public static String currentPackageName() {
         throw new UnsupportedOperationException("Stub!");
     }
+    public static String currentProcessName() {
+        throw new UnsupportedOperationException("Stub!");
+    }
 }

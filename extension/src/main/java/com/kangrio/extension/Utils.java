@@ -6,6 +6,7 @@
 package com.kangrio.extension;
 
 import android.annotation.TargetApi;
+import android.app.ActivityThread;
 import android.app.Application;
 import android.content.pm.PackageInfo;
 import android.content.pm.Signature;
@@ -26,6 +27,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Utils {
     private static String TAG = "Utils";
@@ -140,6 +142,12 @@ public class Utils {
         } catch (NoSuchAlgorithmException e) {
             return "";
         }
+    }
+
+    public static boolean isApplicationProcess() {
+        if (getApplication() == null) return false;
+
+        return Objects.equals(getApplication().getPackageName(), ActivityThread.currentProcessName());
     }
 
     public static Field getField(Class<?> cls, String fieldName) {

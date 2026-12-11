@@ -23,6 +23,7 @@ public class EntryPoint {
     private static final String TAG = "EntryPoint";
     private static Handler mainHandler;
     private static ExecutorService executor;
+    private static boolean isApplicationOnCreateCalled = false;
 
     private static synchronized void initialize() {
         if (mainHandler == null) {
@@ -78,7 +79,11 @@ public class EntryPoint {
     }
 
     public static void applicationOnCreate(Application application) {
+        if (isApplicationOnCreateCalled || application == null) return;
+
         LogUtils.i(TAG, "applicationOnCreate: " + application);
+        isApplicationOnCreateCalled = true;
+
         try {
             PackageReceiver.registerPackageReceiver(application);
             WebViewUpgrader.upgrade(application);
