@@ -192,6 +192,9 @@ ktlint {
 }
 
 dependencies {
+    // Webview
+    implementation("io.github.jonanorman.android.webviewup:core:0.1.0")
+
     // Icons
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
 

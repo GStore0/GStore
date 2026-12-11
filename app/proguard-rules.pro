@@ -153,3 +153,15 @@
 
 # Fix 'The main shell died during initialization'
 -keep class com.topjohnwu.** { *; }
+
+# WebViewUpgrade
+-keep class com.norman.webviewup.lib.reflect.** {*; }
+-keep @com.norman.webviewup.lib.reflect.annotation.ClassName class * {*;}
+-keep @com.norman.webviewup.lib.reflect.annotation.ClassType class * {*;}
+-keepclasseswithmembernames class * {
+    @com.norman.webviewup.lib.reflect.annotation.Constructor.* <methods>;
+    @com.norman.webviewup.lib.reflect.annotation.Field.* <methods>;
+    @com.norman.webviewup.lib.reflect.annotation.Method.* <methods>;
+    @com.norman.webviewup.lib.reflect.annotation.ParameterName.* <methods>;
+    @com.norman.webviewup.lib.reflect.annotation.ParameterType.* <methods>;
+}

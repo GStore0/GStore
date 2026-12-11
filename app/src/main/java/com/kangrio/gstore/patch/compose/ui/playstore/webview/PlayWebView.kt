@@ -32,7 +32,13 @@ import androidx.core.net.toUri
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import com.kangrio.gstore.BuildConfig
+import com.norman.webviewup.lib.WebViewUpgrade
+import com.norman.webviewup.lib.source.UpgradeFileSource
+import com.norman.webviewup.lib.source.UpgradePackageSource
+import com.norman.webviewup.lib.source.UpgradeSource
+import java.io.File
 import javax.inject.Inject
+import javax.inject.Singleton
 
 private val INSTALL_HOOK = """
     (function() {
@@ -199,11 +205,48 @@ fun PlayWebView(
     }
 }
 
+@Singleton
 class PlayWebViewHolder @Inject constructor() {
     private var _webView: WebView? = null
+    private var upgraded = false
+
+    private val webViewPackages = listOf(
+        "com.google.android.webview",
+        "com.google.android.webview.beta",
+        "com.google.android.webview.dev",
+        "com.android.chrome",
+        "com.android.chrome.beta",
+        "com.android.chrome.dev",
+    )
+
+    private fun ensureUpgradedWebView(context: Context) {
+        if (upgraded) return
+        upgraded = true
+
+        val appContext = context.applicationContext
+
+        val source: UpgradeSource? = webViewPackages.firstOrNull {
+            isPackageInstalled(appContext, it)
+        }?.let {
+            UpgradePackageSource(appContext, it)
+        }
+
+        if (source != null) {
+            runCatching {
+                WebViewUpgrade.upgrade(source)
+            }
+        }
+    }
+
+    private fun isPackageInstalled(context: Context, packageName: String): Boolean =
+        runCatching {
+            context.packageManager.getPackageInfo(packageName, 0)
+            true
+        }.getOrDefault(false)
 
     fun getWebView(context: Context): WebView {
         if (_webView != null) return _webView!!
+        ensureUpgradedWebView(context)
 
         _webView = WebView(context).apply {
             WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
