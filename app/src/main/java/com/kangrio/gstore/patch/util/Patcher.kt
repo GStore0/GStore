@@ -524,7 +524,7 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
         val appComponentFactoryClass = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val attributeAppComponentFactory = application.searchAttributeByResourceId(android.R.attr.appComponentFactory)
-            attributeAppComponentFactory.dataAsString ?: ""
+            attributeAppComponentFactory?.dataAsString ?: ""
         } else {
             ""
         }
