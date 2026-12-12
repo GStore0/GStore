@@ -84,10 +84,14 @@ android {
 
 dependencies {
     // Webview
-    implementation("io.github.jonanorman.android.webviewup:core:0.1.0")
+    implementation("io.github.jonanorman.android.webviewup:core:0.1.0") {
+        exclude(group = "androidx.appcompat")
+    }
 
     implementation("org.microg.gms:conscrypt-gmscore:2.5.2")
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")
+
+    compileOnly("androidx.appcompat:appcompat:1.6.1")
     compileOnly("androidx.annotation:annotation:1.9.1")
     compileOnly(project(":extension:stub"))
 }
