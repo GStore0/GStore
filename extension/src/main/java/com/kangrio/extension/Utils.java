@@ -210,4 +210,30 @@ public class Utils {
 
         return appInfo;
     }
+
+    public static void runCatchingAll(Runnable... tasks) {
+        if (tasks == null) return;
+
+        for (Runnable task : tasks) {
+            runCatching(task);
+        }
+    }
+
+    public static void runCatching(Runnable task) {
+        try {
+            task.run();
+        } catch (Throwable e) {
+            LogUtils.e(TAG, "runCatching: ", e);
+        }
+    }
+
+    public static String originalObjectToString(Object object) {
+        String toString = "null";
+        try {
+            toString = object.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(object));
+        } catch (Throwable e) {
+            LogUtils.e(TAG, "originalObjectToString: ", e);
+        }
+        return toString;
+    }
 }
