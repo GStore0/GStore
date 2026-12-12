@@ -192,6 +192,9 @@ ktlint {
 }
 
 dependencies {
+    // ADB
+    implementation("dev.mobile:dadb:2.0.0")
+
     // Webview
     implementation("io.github.jonanorman.android.webviewup:core:0.1.0")
 

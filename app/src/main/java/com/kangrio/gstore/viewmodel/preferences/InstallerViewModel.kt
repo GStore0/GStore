@@ -19,6 +19,7 @@ import com.kangrio.gstore.R
 import com.kangrio.gstore.data.installer.AppInstaller
 import com.kangrio.gstore.data.model.Installer
 import com.kangrio.gstore.data.model.InstallerInfo
+import com.kangrio.gstore.patch.viewmodel.preferences.GInstallerViewModel
 import com.kangrio.gstore.util.Preferences
 import com.kangrio.gstore.util.Preferences.PREFERENCE_INSTALLER_ID
 import com.kangrio.gstore.util.save
@@ -163,6 +164,10 @@ class InstallerViewModel @Inject constructor(
                         _error.emit(context.getString(R.string.installer_am_unavailable))
                         return@launch
                     }
+                }
+
+                Installer.ADB -> {
+                    if (!GInstallerViewModel.save(context, _error)) return@launch
                 }
 
                 else -> Log.i(TAG, "Trying to set ${installer.name} installer without any checks")

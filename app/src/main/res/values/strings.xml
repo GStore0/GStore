@@ -788,4 +788,12 @@
     <string name="force_update_title">Force update</string>
     <string name="scroll_down">Scroll down</string>
     <string name="action_home">Home</string>
+
+    <!-- Installer -->
+    <string name="pref_install_mode_adb">ADB installer</string>
+    <string name="adb_installer_subtitle">Install using the local ADB daemon</string>
+    <string name="adb_installer_desc">Supports local ADB connections on port 5555. Wireless pairing is not supported.</string>
+    <string name="adb_installer_auth_required">ADB authorization was denied or is still pending.</string>
+    <string name="adb_installer_auth_title">Authorize ADB installer</string>
+    <string name="adb_installer_auth_help">Continue to the Android ADB authorization prompt and select “Always allow from this computer”. The installer will also disable automatic ADB authorization timeout on this device.</string>
 </resources>

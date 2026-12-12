@@ -26,6 +26,7 @@ import com.kangrio.gstore.R
 import com.kangrio.gstore.data.installer.base.IInstaller
 import com.kangrio.gstore.data.model.Installer
 import com.kangrio.gstore.data.model.InstallerInfo
+import com.kangrio.gstore.patch.data.installer.AdbInstaller
 import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.util.PackageUtil.hasMicroGCompanion
 import com.kangrio.gstore.util.Preferences
@@ -48,7 +49,8 @@ class AppInstaller @Inject constructor(
     private val serviceInstaller: ServiceInstaller,
     private val amInstaller: AMInstaller,
     private val shizukuInstaller: ShizukuInstaller,
-    private val microGInstaller: MicroGInstaller
+    private val microGInstaller: MicroGInstaller,
+    private val adbInstaller: AdbInstaller
 ) {
 
     companion object {
@@ -73,6 +75,7 @@ class AppInstaller @Inject constructor(
             Installer.AM -> AMInstaller.installerInfo
             Installer.SHIZUKU -> ShizukuInstaller.installerInfo
             Installer.MICROG -> MicroGInstaller.installerInfo
+            Installer.ADB -> AdbInstaller.installerInfo
         }
 
         /**
@@ -97,7 +100,8 @@ class AppInstaller @Inject constructor(
             } else {
                 null
             },
-            if (hasMicroGCompanion(context)) MicroGInstaller.installerInfo else null
+            if (hasMicroGCompanion(context)) MicroGInstaller.installerInfo else null,
+            AdbInstaller.installerInfo
         )
 
         /**
@@ -153,6 +157,8 @@ class AppInstaller @Inject constructor(
                     isOAndAbove && hasShizukuOrSui(context) && hasShizukuPerm(context)
 
                 Installer.MICROG -> false
+
+                Installer.ADB -> true
             }
         }
 
@@ -313,6 +319,12 @@ class AppInstaller @Inject constructor(
 
             Installer.MICROG -> if (hasMicroGCompanion(context)) {
                 microGInstaller
+            } else {
+                defaultInstaller
+            }
+
+            Installer.ADB -> if (AdbInstaller.connectable()) {
+                adbInstaller
             } else {
                 defaultInstaller
             }

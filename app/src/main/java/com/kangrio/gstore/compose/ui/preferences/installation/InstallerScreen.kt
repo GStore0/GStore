@@ -34,6 +34,7 @@ import com.kangrio.gstore.compose.ui.commons.MicroGInstallerPrerequisiteDialog
 import com.kangrio.gstore.data.installer.SessionInstaller
 import com.kangrio.gstore.data.model.Installer
 import com.kangrio.gstore.data.model.InstallerInfo
+import com.kangrio.gstore.patch.compose.ui.preferences.installation.GInstallerScreen
 import com.kangrio.gstore.viewmodel.preferences.InstallerViewModel
 
 @Composable
@@ -113,6 +114,10 @@ private fun ScreenContent(
             }
         }
     }
+
+    GInstallerScreen.AdbAlertDialog(
+        onInstallerSelected = onInstallerSelected
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
