@@ -101,6 +101,14 @@ public class EntryPoint {
         isAfterApplicationCreatedCalled = true;
     }
 
+    /**
+     * Called when the application is first created.
+     * This is where should init app,
+     * before {@link android.app.Activity} created
+     * before {@link android.app.Service} created
+     * before {@link android.content.ContentProvider} created
+     * before {@link android.content.BroadcastReceiver} created
+     */
     public static synchronized void applicationOnCreate(Application application) {
         if (isApplicationOnCreateCalled || application == null) return;
 
