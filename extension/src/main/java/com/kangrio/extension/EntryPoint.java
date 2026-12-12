@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.kangrio.extension.activity.ActivityLifecycleCallbacks;
 import com.kangrio.extension.hook.TamperBypass;
 import com.kangrio.extension.webview.WebViewUpgrader;
 
@@ -24,6 +25,10 @@ public class EntryPoint {
     private static Handler mainHandler;
     private static ExecutorService executor;
     private static boolean isApplicationOnCreateCalled = false;
+    private static boolean isAfterApplicationCreatedCalled = false;
+    private static boolean isBeforeApplicationCreated = false;
+    private static boolean isAfterAppComponentFactoryCreated = false;
+    private static boolean isBeforeAppComponentFactoryCreated = false;
 
     private static synchronized void initialize() {
         if (mainHandler == null) {
@@ -46,7 +51,11 @@ public class EntryPoint {
     }
 
     public static void beforeAppComponentFactoryCreated() {
+        if (isBeforeAppComponentFactoryCreated) return;
+
         LogUtils.i(TAG, "beforeAppComponentFactoryCreated");
+        isBeforeAppComponentFactoryCreated = true;
+
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 HiddenApiBypass.addHiddenApiExemptions("L");
@@ -57,14 +66,22 @@ public class EntryPoint {
     }
 
     public static void afterAppComponentFactoryCreated(AppComponentFactory appComponentFactory) {
+        if (isAfterAppComponentFactoryCreated) return;
+
         LogUtils.i(TAG, "afterAppComponentFactoryCreated: " + appComponentFactory);
+        isAfterAppComponentFactoryCreated = true;
+
         try {
         } catch (Throwable ignore) {
         }
     }
 
     public static void beforeApplicationCreated() {
+        if (isBeforeApplicationCreated) return;
+
         LogUtils.i(TAG, "beforeApplicationCreated");
+        isBeforeApplicationCreated = true;
+
         try {
             PackageManagerProxy.init();
         } catch (Throwable ignore) {
@@ -72,8 +89,13 @@ public class EntryPoint {
     }
 
     public static void afterApplicationCreated(Application application) {
+        if (isAfterApplicationCreatedCalled || application == null) return;
+
         LogUtils.i(TAG, "afterApplicationCreated: " + application);
+        isAfterApplicationCreatedCalled = true;
+
         try {
+            application.registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks());
         } catch (Throwable ignore) {
         }
     }
