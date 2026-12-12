@@ -5,7 +5,6 @@
 
 package com.kangrio.gstore.patch.compose.ui.playstore
 
-import android.webkit.WebView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -13,31 +12,81 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kangrio.gstore.compose.navigation.Destination
+import com.kangrio.gstore.patch.ConstantsPatch.PREFERENCE_IGNORE_UPDATE_WEBVIEW
 import com.kangrio.gstore.patch.compose.ui.playstore.webview.PlayWebView
+import com.kangrio.gstore.patch.compose.ui.playstore.webview.PlayWebViewHolder
+import com.kangrio.gstore.util.Preferences
 
 @Composable
 fun PlayStoreScreen(
-    webView: WebView,
+    playWebViewHolder: PlayWebViewHolder,
     onNavigateTo: (Destination) -> Unit
 ) {
+    val context = LocalContext.current
+    val webView = remember { playWebViewHolder.getWebView(context) }
     var currentUrl by remember(webView) {
         mutableStateOf(webView.url.orEmpty())
+    }
+    val ignoreUpgradeWebViews by remember {
+        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_IGNORE_UPDATE_WEBVIEW, false))
+    }
+
+    val isWebViewSupported = remember {
+        playWebViewHolder.isWebViewSupported()
+    }
+
+    var showUnsupportedDialog by rememberSaveable {
+        mutableStateOf(!isWebViewSupported)
+    }
+
+    if (showUnsupportedDialog && !ignoreUpgradeWebViews) {
+        AlertDialog(
+            onDismissRequest = {
+                showUnsupportedDialog = false
+            },
+            title = {
+                Text(text = "WebView Update Required")
+            },
+            text = {
+                Text(
+                    text = "Your current WebView version may not work correctly. Please install WebView version ${PlayWebViewHolder.MIN_SUPPORTED_WEBVIEW_VERSION} or newer. After updating WebView, please restart the app to apply the changes."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onNavigateTo(Destination.AppDetails(PlayWebViewHolder.RECOMMEND_WEBVIEW_PACKAGE_NAME))
+                }) {
+                    Text(text = "Update")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showUnsupportedDialog = false
+                    Preferences.putBoolean(context, PREFERENCE_IGNORE_UPDATE_WEBVIEW, true)
+                }) {
+                    Text(text = "Ignore")
+                }
+            }
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

@@ -358,7 +358,7 @@ fun MainScreen(
                     MainTab.PLAYSTORE -> {
                         if (page == pagerState.currentPage) {
                             PlayStoreScreen(
-                                playWebViewHolder.getWebView(context),
+                                playWebViewHolder,
                                 onNavigateTo = ::handleNavigation
                             )
                         }

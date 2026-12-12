@@ -206,17 +206,29 @@ fun PlayWebView(
 
 @Singleton
 class PlayWebViewHolder @Inject constructor() {
+    companion object {
+        const val MIN_SUPPORTED_WEBVIEW_VERSION = 110
+        const val RECOMMEND_WEBVIEW_PACKAGE_NAME = "com.google.android.webview"
+    }
+
     private var _webView: WebView? = null
     private var upgraded = false
 
     private val webViewPackages = listOf(
-        "com.android.chrome",
-        "com.android.chrome.beta",
-        "com.android.chrome.dev",
         "com.google.android.webview",
         "com.google.android.webview.beta",
         "com.google.android.webview.dev",
     )
+
+    fun isWebViewSupported(): Boolean = runCatching {
+        val upgraded = WebViewUpgrade.getUpgradeWebViewVersion()
+        return if (upgraded != null) {
+            upgraded.substringBefore(".", "0").toInt() >= MIN_SUPPORTED_WEBVIEW_VERSION
+        } else {
+            val systemWebView = WebViewUpgrade.getSystemWebViewPackageVersion() ?: "0"
+            systemWebView.substringBefore(".", "0").toInt() >= MIN_SUPPORTED_WEBVIEW_VERSION
+        }
+    }.getOrDefault(false)
 
     private fun ensureUpgradedWebView(context: Context) {
         if (upgraded) return
