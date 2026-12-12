@@ -14,8 +14,10 @@ import android.content.BroadcastReceiver
 import android.content.ContentProvider
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import dalvik.system.InMemoryDexClassLoader
 import java.lang.reflect.Method
 import java.lang.reflect.Modifier
+import java.nio.ByteBuffer
 
 @SuppressLint("NewApi")
 class SpoofAppComponentFactory : AppComponentFactory() {
@@ -23,10 +25,12 @@ class SpoofAppComponentFactory : AppComponentFactory() {
     private var coreComponentFactory: Class<*>? = null
     private var coreComponentFactoryInstance: AppComponentFactory? = null
     private var checkCompatWrapper: Method? = null
+    private var entryPointClass: Class<*>? = null
 
     init {
         try {
-            EntryPoint.beforeAppComponentFactoryCreated()
+            entryPointClass = loadEntryPointClass()
+            callEntryPoint("beforeAppComponentFactoryCreated")
             val appComponentFactoryClass = Utils.getAppInfo().appComponentFactoryClass?.takeIf { it.isNotEmpty() }
             coreComponentFactory = Class.forName(appComponentFactoryClass ?: "androidx.core.app.CoreComponentFactory")
 
@@ -40,9 +44,35 @@ class SpoofAppComponentFactory : AppComponentFactory() {
             }
 
             coreComponentFactoryInstance = coreComponentFactory?.newInstance() as? AppComponentFactory
-            EntryPoint.afterAppComponentFactoryCreated(coreComponentFactoryInstance)
+            callEntryPoint("afterAppComponentFactoryCreated", coreComponentFactoryInstance)
         } catch (_: Throwable) {
         }
+    }
+
+    private fun loadEntryPointClassFromAssets(): Class<*>? {
+        val parent: ClassLoader? = javaClass.classLoader
+        val dexBytes = parent?.getResourceAsStream("assets/gstore/extension.dex")?.use { it.readBytes() } ?: return null
+        val loader = InMemoryDexClassLoader(ByteBuffer.wrap(dexBytes), parent)
+
+        LogUtils.i(TAG, "loadEntryPointClassFromAssets: $loader")
+        return loader.loadClass("com.kangrio.extension.EntryPoint")
+    }
+
+    private fun loadEntryPointClass(): Class<*>? {
+        val loader: ClassLoader = javaClass.classLoader ?: return null
+
+        LogUtils.i(TAG, "loadEntryPointClass: $loader")
+        return loader.loadClass("com.kangrio.extension.EntryPoint")
+    }
+
+    private fun callEntryPoint(method: String, vararg args: Any?) {
+        val entryPoint = entryPointClass ?: return
+        val parameterTypes = when (method) {
+            "afterAppComponentFactoryCreated" -> arrayOf(AppComponentFactory::class.java)
+            "afterApplicationCreated" -> arrayOf(Application::class.java)
+            else -> emptyArray()
+        }
+        entryPoint.getMethod(method, *parameterTypes).invoke(null, *args)
     }
 
     override fun instantiateActivity(
@@ -50,6 +80,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
         className: String,
         intent: Intent?
     ): Activity {
+        callEntryPoint("applicationOnCreate")
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateActivity(cl, className, intent)
         } else {
@@ -58,14 +89,14 @@ class SpoofAppComponentFactory : AppComponentFactory() {
     }
 
     override fun instantiateApplication(cl: ClassLoader, className: String): Application {
-        EntryPoint.beforeApplicationCreated()
+        callEntryPoint("beforeApplicationCreated")
 
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateApplication(cl, className)
         } else {
             checkCompatWrapper(super.instantiateApplication(cl, className))
         }.also {
-            EntryPoint.afterApplicationCreated(it)
+            callEntryPoint("afterApplicationCreated", it)
         }
     }
 
@@ -78,7 +109,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
     }
 
     override fun instantiateProvider(cl: ClassLoader, className: String): ContentProvider {
-        EntryPoint.applicationOnCreate(Utils.getApplication())
+        callEntryPoint("applicationOnCreate")
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateProvider(cl, className)
         } else {
@@ -91,6 +122,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
         className: String,
         intent: Intent?
     ): BroadcastReceiver {
+        callEntryPoint("applicationOnCreate")
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateReceiver(cl, className, intent)
         } else {
@@ -99,6 +131,7 @@ class SpoofAppComponentFactory : AppComponentFactory() {
     }
 
     override fun instantiateService(cl: ClassLoader, className: String, intent: Intent?): Service {
+        callEntryPoint("applicationOnCreate")
         return if (coreComponentFactoryInstance != null) {
             coreComponentFactoryInstance!!.instantiateService(cl, className, intent)
         } else {

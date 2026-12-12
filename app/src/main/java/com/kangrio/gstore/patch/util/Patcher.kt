@@ -263,7 +263,7 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
         application.newElementAt(abs(firstProviderIndex), AndroidManifest.TAG_provider).apply {
             getOrCreateAndroidAttribute(AndroidManifest.NAME_name, android.R.attr.name).valueAsString = "com.kangrio.extension.provider.ProviderProxy"
-            getOrCreateAndroidAttribute(AndroidManifest.NAME_authorities , android.R.attr.authorities).valueAsString = "$packageName.extension.provider.ProviderProxy"
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_authorities, android.R.attr.authorities).valueAsString = "$packageName.extension.provider.ProviderProxy"
             getOrCreateAndroidAttribute(AndroidManifest.NAME_exported, android.R.attr.exported).valueAsBoolean = true
             getOrCreateAndroidAttribute("initOrder", android.R.attr.initOrder).setDataAsHex(Int.MAX_VALUE)
         }
@@ -470,7 +470,7 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
     }
 
     fun addPatchedDexToApk(apkModule: ApkModule) {
-        val entryName = "dex/classes.dex"
+        val entryName = "assets/gstore/extension.dex"
 
         val dexBytes = ZipInputStream(context.assets.open("patches.zip").buffered()).use { zip ->
             generateSequence { zip.nextEntry }
@@ -479,6 +479,8 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
             zip.readBytes()
         }
+        val extensionClassesDex = ByteInputSource(dexBytes, entryName)
+        apkModule.add(extensionClassesDex)
 
         val classesDexName = "classes${
             apkModule.listDexFiles()

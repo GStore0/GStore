@@ -17,7 +17,7 @@ import com.kangrio.extension.EntryPoint;
 public class ActivityLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
     @Override
     public void onActivityPreCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
-        EntryPoint.applicationOnCreate(activity.getApplication());
+        EntryPoint.applicationOnCreate();
     }
 
     @Override
