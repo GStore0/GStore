@@ -14,8 +14,7 @@ import com.kangrio.extension.Utils
 
 class ProviderProxy : ContentProvider() {
     init {
-        val app = Utils.getApplication()
-        EntryPoint.applicationOnCreate(app)
+        EntryPoint.applicationOnCreate()
     }
 
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String?>?): Int {
