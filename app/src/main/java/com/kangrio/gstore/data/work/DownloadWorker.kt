@@ -350,7 +350,8 @@ class DownloadWorker @AssistedInject constructor(
         try {
             startPatch(download)
         } catch (e: Exception) {
-            onFailure(e)
+            Log.e(TAG, "Failed to start patching ${download.packageName}", e)
+            return onFailure(e)
         }
 
         Log.i(TAG, "Finished downloading & verifying ${download.packageName}")
