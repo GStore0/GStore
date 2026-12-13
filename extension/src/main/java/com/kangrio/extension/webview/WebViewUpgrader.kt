@@ -17,9 +17,6 @@ object WebViewUpgrader {
 
     private var upgraded = false
     private val webViewPackages = listOf(
-        "com.android.chrome",
-        "com.android.chrome.beta",
-        "com.android.chrome.dev",
         "com.google.android.webview",
         "com.google.android.webview.beta",
         "com.google.android.webview.dev",
