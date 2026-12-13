@@ -109,7 +109,8 @@ public class EntryPoint {
      * before {@link android.content.ContentProvider} created
      * before {@link android.content.BroadcastReceiver} created
      */
-    public static synchronized void applicationOnCreate(Application application) {
+    public static synchronized void applicationOnCreate() {
+        Application application = Utils.getApplication();
         if (isApplicationOnCreateCalled || application == null) return;
 
         runCatchingAll(

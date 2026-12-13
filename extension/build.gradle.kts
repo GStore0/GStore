@@ -103,7 +103,8 @@ val prepareExtensionPatches = tasks.register<Sync>("prepareExtensionPatches") {
     into(layout.buildDirectory.dir("extension/patches"))
 
     from(layout.buildDirectory.file("intermediates/dex/release/minifyReleaseWithR8/classes.dex")) {
-        into("dex")
+        into("assets/gstore")
+        rename("classes.dex", "extension.dex")
     }
     from(layout.buildDirectory.dir("intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out"))
 }
