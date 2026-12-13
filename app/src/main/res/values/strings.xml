@@ -762,6 +762,8 @@
     <!-- Network Dialog -->
     <string name="action_check">"Check"</string>
 
+
+    <!-- GStore -->
     <string name="about_github">"GitHub"</string>
     <string name="about_github_summary">"Get the GStore source code from GStore on GitHub."</string>
     <string name="about_kofi">Ko-Fi</string>
@@ -771,4 +773,19 @@
 
     <string name="title_morphe">Morphe</string>
     <string name="title_playstore">PlayStore</string>
+
+    <string name="webview_update_required">WebView Update Required</string>
+    <string name="webview_update_message">Your current WebView version may not work correctly. Please install WebView version %1$s or newer. After updating WebView, please restart the app to apply the changes.</string>
+    <string name="welcome_to_gstore">Welcome to GStore</string>
+    <string name="welcome_dont_show_again">Don\'t show this again</string>
+    <string name="welcome_continue">Got it, continue</string>
+    <string name="install_action_title">Accept?</string>
+    <string name="install_action_message">This app will be modified to add MicroG compatibility.</string>
+    <string name="install_action_accept">Accept</string>
+    <string name="install_action_always">Always</string>
+    <string name="morphe_patches_unavailable">Implement official moprhe patches if available eg: Youtube</string>
+    <string name="force_update_description">Make all apps force to update</string>
+    <string name="force_update_title">Force update</string>
+    <string name="scroll_down">Scroll down</string>
+    <string name="action_home">Home</string>
 </resources>

@@ -30,6 +30,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.kangrio.gstore.R
 import com.kangrio.gstore.compose.navigation.Destination
 import com.kangrio.gstore.patch.ConstantsPatch.PREFERENCE_IGNORE_UPDATE_WEBVIEW
 import com.kangrio.gstore.patch.compose.ui.playstore.webview.PlayWebView
@@ -64,18 +66,18 @@ fun PlayStoreScreen(
                 showUnsupportedDialog = false
             },
             title = {
-                Text(text = "WebView Update Required")
+                Text(text = stringResource(R.string.webview_update_required))
             },
             text = {
                 Text(
-                    text = "Your current WebView version may not work correctly. Please install WebView version ${PlayWebViewHolder.MIN_SUPPORTED_WEBVIEW_VERSION} or newer. After updating WebView, please restart the app to apply the changes."
+                    text = stringResource(R.string.webview_update_message, PlayWebViewHolder.MIN_SUPPORTED_WEBVIEW_VERSION)
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
                     onNavigateTo(Destination.AppDetails(PlayWebViewHolder.RECOMMEND_WEBVIEW_PACKAGE_NAME))
                 }) {
-                    Text(text = "Update")
+                    Text(text = stringResource(R.string.action_update))
                 }
             },
             dismissButton = {
@@ -83,7 +85,7 @@ fun PlayStoreScreen(
                     showUnsupportedDialog = false
                     Preferences.putBoolean(context, PREFERENCE_IGNORE_UPDATE_WEBVIEW, true)
                 }) {
-                    Text(text = "Ignore")
+                    Text(text = stringResource(R.string.action_ignore))
                 }
             }
         )
@@ -119,7 +121,7 @@ fun PlayStoreScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Home,
-                    contentDescription = "Home",
+                    contentDescription = stringResource(R.string.action_home),
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
