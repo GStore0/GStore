@@ -106,6 +106,8 @@ private fun ScreenContent(
                     onClick = {
                         if (installerInfo.installer == Installer.MICROG) {
                             showMicroGPrerequisite = true
+                        } else if (installerInfo.installer == Installer.ADB) {
+                            GInstallerScreen.showAdbAuthorizationPrompt = true
                         } else {
                             onInstallerSelected(installerInfo.installer)
                         }
