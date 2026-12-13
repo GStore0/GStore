@@ -27,11 +27,11 @@ public class EntryPoint {
     private static final String TAG = "EntryPoint";
     private static Handler mainHandler;
     private static ExecutorService executor;
-    private static boolean isApplicationOnCreateCalled = false;
+    private static boolean isBeforeAppComponentFactoryCreatedCalled = false;
+    private static boolean isAfterAppComponentFactoryCreatedCalled = false;
+    private static boolean isBeforeApplicationCreatedCalled = false;
     private static boolean isAfterApplicationCreatedCalled = false;
-    private static boolean isBeforeApplicationCreated = false;
-    private static boolean isAfterAppComponentFactoryCreated = false;
-    private static boolean isBeforeAppComponentFactoryCreated = false;
+    private static boolean isApplicationOnCreateCalled = false;
 
     private static synchronized void initialize() {
         if (mainHandler == null) {
@@ -54,7 +54,7 @@ public class EntryPoint {
     }
 
     public static synchronized void beforeAppComponentFactoryCreated() {
-        if (isBeforeAppComponentFactoryCreated) return;
+        if (isBeforeAppComponentFactoryCreatedCalled) return;
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "beforeAppComponentFactoryCreated"),
@@ -66,28 +66,28 @@ public class EntryPoint {
                 () -> TamperBypass.init()
         );
 
-        isBeforeAppComponentFactoryCreated = true;
+        isBeforeAppComponentFactoryCreatedCalled = true;
     }
 
     public static synchronized void afterAppComponentFactoryCreated(AppComponentFactory appComponentFactory) {
-        if (isAfterAppComponentFactoryCreated) return;
+        if (isAfterAppComponentFactoryCreatedCalled) return;
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "afterAppComponentFactoryCreated: " + originalObjectToString(appComponentFactory))
         );
 
-        isAfterAppComponentFactoryCreated = true;
+        isAfterAppComponentFactoryCreatedCalled = true;
     }
 
     public static synchronized void beforeApplicationCreated() {
-        if (isBeforeApplicationCreated) return;
+        if (isBeforeApplicationCreatedCalled) return;
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "beforeApplicationCreated"),
                 () -> PackageManagerProxy.init()
         );
 
-        isBeforeApplicationCreated = true;
+        isBeforeApplicationCreatedCalled = true;
     }
 
     public static synchronized void afterApplicationCreated(Application application) {
