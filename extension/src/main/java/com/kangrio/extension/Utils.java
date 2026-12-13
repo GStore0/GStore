@@ -232,7 +232,7 @@ public class Utils {
         try {
             toString = object.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(object));
         } catch (Throwable e) {
-            LogUtils.e(TAG, "originalObjectToString: ", e);
+            LogUtils.e(TAG, "originalObjectToString: " + e.getMessage());
         }
         return toString;
     }
