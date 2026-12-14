@@ -73,6 +73,12 @@ jobs:
             25
             21
 
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install git-cliff
+        run: cargo install git-cliff --version 2.14.2 --locked
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
@@ -155,8 +161,9 @@ jobs:
         with:
           tag_name: v${{ steps.apk_version.outputs.version_name }}
           name: v${{ steps.apk_version.outputs.version_name }}
+          target_commitish: ${{ github.sha }}
           prerelease: ${{ steps.config.outputs.type == 'nightly' }}
-          generate_release_notes: true
+          body_path: release_notes.md
           overwrite_files: false
           files: |
             ${{ steps.apk.outputs.directory }}/*.apk

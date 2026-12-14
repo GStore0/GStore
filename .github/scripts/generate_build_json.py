@@ -97,6 +97,17 @@ def get_previous_release_tag(repository, current_tag, build_type):
 
     return filtered_releases[index]
 
+def generate_changelog(previous_tag, release_tag, build_type):
+    config = ".cliff.nightly.toml" if build_type == "nightly" else ".cliff.toml"
+    print(config)
+
+    return run([
+        "git-cliff",
+        "--config", config,
+        f"{previous_tag}..HEAD",
+        "--tag", release_tag,
+        "--strip", "header"
+    ])
 
 def generate_metadata(apk, build_type):
     repository = os.environ["GITHUB_REPOSITORY"]
@@ -120,14 +131,18 @@ def generate_metadata(apk, build_type):
             f"{filename}"
         )
 
-    previous_tag = get_previous_release_tag(repository, tag, build_type)
-
-    changelog = run([
+    last_commit = run([
         "git",
-        "log",
-        f"{previous_tag}..{tag}",
-        "--pretty=format:- %s"
+        "rev-parse",
+        "--short=9",
+        "HEAD"
     ])
+
+    previous_tag = get_previous_release_tag(repository, tag, build_type)
+    release_tag = f"v{version_name}"
+
+    changelog = generate_changelog(previous_tag, release_tag, build_type)
+    Path("release_notes.md").write_text(changelog, encoding="utf-8")
 
     last_commit_timestamp = run([
         "git",
@@ -144,12 +159,7 @@ def generate_metadata(apk, build_type):
         "icon_url": ICON_URL.format(repository=repository),
         "changelog": changelog,
         "size": str(apk.stat().st_size),
-        "last_commit": run([
-            "git",
-            "rev-parse",
-            "--short=9",
-            "HEAD"
-        ]),
+        "last_commit": last_commit,
         "updated_on": now.strftime("%b %d, %Y"),
         "timestamp": last_commit_timestamp
     }
