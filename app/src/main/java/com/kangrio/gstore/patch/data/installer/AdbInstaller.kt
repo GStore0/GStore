@@ -11,6 +11,7 @@ import android.util.Log
 import com.kangrio.extensions.TAG
 import com.kangrio.gstore.AuroraApp
 import com.kangrio.gstore.R
+import com.kangrio.gstore.data.event.InstallerEvent
 import com.kangrio.gstore.data.installer.AppInstaller
 import com.kangrio.gstore.data.installer.base.InstallerBase
 import com.kangrio.gstore.data.model.Installer
@@ -19,6 +20,7 @@ import com.kangrio.gstore.data.room.download.Download
 import com.kangrio.gstore.util.PackageUtil
 import dadb.AdbAuthException
 import dadb.Dadb
+import dadb.orThrow
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -147,6 +149,7 @@ class AdbInstaller @Inject constructor(
             return false
         }
 
+        AuroraApp.events.send(InstallerEvent.Installing(packageName))
         val result = install(files, target)
         result.onSuccess {
             if (sharedLibPackageName.isBlank()) {
@@ -173,15 +176,13 @@ class AdbInstaller @Inject constructor(
     fun install(files: List<File>, packageName: String): Result<Unit> = runCatching {
         require(files.isNotEmpty()) { "No APK files were found" }
         createConnection().use { adb ->
-            if (files.size == 1) {
+            val result = if (files.size == 1) {
                 adb.install(files.first(), *INSTALL_OPTIONS)
             } else {
-                adb.installMultiple(files, *INSTALL_OPTIONS)
+                adb.installMultiple(files)
             }
+            result.orThrow()
         }
-        Unit
-    }.onFailure {
-        Log.e(TAG, "Failed to install APK files", it)
     }
 
     private fun fail(packageName: String, error: String?, extra: String? = null) {
