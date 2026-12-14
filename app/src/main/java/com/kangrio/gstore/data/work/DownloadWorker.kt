@@ -1177,7 +1177,7 @@ class DownloadWorker @AssistedInject constructor(
             if (download.packageName == context.packageName) return@withContext
 
             val apksFile: List<File> = PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode).listFiles()!!.toList()
-            val patcher = Patcher(context, download.packageName, apksFile, download.versionCode)
+            val patcher = Patcher(context, apksFile)
             patcher.startWithReplace()
         }
     }

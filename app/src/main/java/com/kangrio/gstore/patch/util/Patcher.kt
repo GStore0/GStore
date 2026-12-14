@@ -35,7 +35,7 @@ import kotlin.math.abs
 /**
  * Avoid modifying the DEX to reduce patching time.
  */
-class Patcher(val context: Context, val packageName: String, val apkFiles: List<File>, val versionCode: Long) {
+class Patcher(val context: Context, val apkFiles: List<File>) {
     private val progressMessages = apkFiles.flatMap {
         listOf(
             "Patching ${it.nameWithoutExtension}",
@@ -52,6 +52,28 @@ class Patcher(val context: Context, val packageName: String, val apkFiles: List<
 
     private val morpheDirectory: File
         get() = File(requireApkParent(), "morphe").apply { mkdirs() }
+
+    val packageName: String by lazy {
+        runCatching {
+            apkFiles.firstNotNullOf { file ->
+                if (!file.exists()) return@firstNotNullOf null
+                ApkModule.loadApkFile(file).use { apkModule ->
+                    apkModule.packageName.takeIf { it.isNotEmpty() }
+                }
+            }
+        }.getOrDefault("")
+    }
+
+    val versionCode: Long by lazy {
+        runCatching {
+            apkFiles.firstNotNullOf { file ->
+                if (!file.exists()) return@firstNotNullOf null
+                ApkModule.loadApkFile(file).use {
+                    it.versionCode.toLong()
+                }
+            }
+        }.getOrDefault(0L)
+    }
 
     fun start(): List<File> {
         if (packageName in MorpheApp.apps.keys && !Preferences.getBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, true)) {
