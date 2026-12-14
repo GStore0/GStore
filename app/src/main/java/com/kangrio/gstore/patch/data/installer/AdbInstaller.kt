@@ -23,7 +23,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import okio.use
 import java.io.File
+import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.Socket
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -76,9 +80,12 @@ class AdbInstaller @Inject constructor(
 
         fun connectable(): Boolean = runBlocking(Dispatchers.IO) {
             try {
-                createConnection(connectTimeout = 2000).close()
-                true
-            } catch (e: Exception) {
+                Socket().use {
+                    it.connect(InetSocketAddress(ADB_HOST, ADB_PORT), 2000)
+                    true
+                }
+            } catch (e: IOException) {
+                Log.e(TAG, "connectable: ADB connection failed", e)
                 false
             }
         }
