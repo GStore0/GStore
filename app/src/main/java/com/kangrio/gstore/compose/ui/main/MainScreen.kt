@@ -244,11 +244,13 @@ fun MainScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_round_search),
-                    contentDescription = stringResource(R.string.action_search)
-                )
+            if (MainTab.entries[pagerState.currentPage] != MainTab.PLAYSTORE) {
+                FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_round_search),
+                        contentDescription = stringResource(R.string.action_search)
+                    )
+                }
             }
         },
         bottomBar = {

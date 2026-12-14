@@ -6,10 +6,13 @@
 package com.kangrio.gstore.patch.compose.ui.playstore
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.AlertDialog
@@ -27,10 +30,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
 import com.kangrio.gstore.R
 import com.kangrio.gstore.compose.navigation.Destination
 import com.kangrio.gstore.patch.ConstantsPatch.PREFERENCE_IGNORE_UPDATE_WEBVIEW
@@ -90,9 +94,11 @@ fun PlayStoreScreen(
             }
         )
     }
-
-    Box(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize()) {
         PlayWebView(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
             webView = webView,
             onUrlChanged = { url ->
                 currentUrl = url
@@ -104,17 +110,15 @@ fun PlayStoreScreen(
 
         Row(
             modifier = Modifier
-                .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .background(
-                    color = MaterialTheme.colorScheme.background.copy(
-                        alpha = 0.8f
-                    ),
-                    shape = MaterialTheme.shapes.extraSmall
+                    color = MaterialTheme.colorScheme.background
                 ),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Start
         ) {
             IconButton(
+                modifier = Modifier.size(36.dp),
                 onClick = {
                     webView.loadUrl("https://play.google.com")
                 }
@@ -132,7 +136,9 @@ fun PlayStoreScreen(
                 text = currentUrl,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp)
             )
         }
     }
