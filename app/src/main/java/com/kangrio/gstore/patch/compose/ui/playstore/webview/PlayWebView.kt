@@ -7,6 +7,7 @@ package com.kangrio.gstore.patch.compose.ui.playstore.webview
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.webkit.JavascriptInterface
@@ -163,13 +164,31 @@ fun PlayWebView(
 
                 private fun handle(url: String): Boolean {
                     val uri = url.toUri()
+                    val host = uri.host ?: return false
 
-                    if (uri.scheme !in listOf("http", "https")) return false
-                    if (uri.host != "play.google.com") return false
-                    if (uri.path?.startsWith("/store/apps/details") != true) return false
+                    val path = uri.path
+                    val isPlay = host == "play.google.com"
+                    val isAppDetails = isPlay && path?.startsWith("/store/apps/details") == true
 
-                    uri.getQueryParameter("id")?.let(onInstallState)
-                    return true
+                    return when (uri.scheme) {
+                        "http", "https" -> {
+                            if (!isAppDetails) return false
+                            uri.getQueryParameter("id")?.let(onInstallState)
+                            true
+                        }
+
+                        "intent" -> {
+                            runCatching {
+                                if (isAppDetails) {
+                                    uri.getQueryParameter("id")?.let(onInstallState)
+                                } else {
+                                    context.startActivity(Intent.parseUri(url, 0))
+                                }
+                            }.isSuccess
+                        }
+
+                        else -> false
+                    }
                 }
             }
 
