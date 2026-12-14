@@ -179,7 +179,7 @@ class AdbInstaller @Inject constructor(
             val result = if (files.size == 1) {
                 adb.install(files.first(), *INSTALL_OPTIONS)
             } else {
-                adb.installMultiple(files)
+                adb.installMultiple(files, *INSTALL_OPTIONS)
             }
             result.orThrow()
         }
