@@ -8,6 +8,7 @@ package com.kangrio.gstore.compose.ui.main
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -60,6 +61,7 @@ import com.kangrio.gstore.data.model.StorageRequirement
 import com.kangrio.gstore.data.providers.PermissionProvider.Companion.isGranted
 import com.kangrio.gstore.data.room.update.Update
 import com.kangrio.gstore.patch.compose.composable.WelcomeDialog
+import com.kangrio.gstore.patch.compose.ui.main.GMainScreen
 import com.kangrio.gstore.patch.compose.ui.playstore.PlayStoreScreen
 import com.kangrio.gstore.patch.morphe.MorpheUtils
 import com.kangrio.gstore.util.PackageUtil
@@ -245,11 +247,14 @@ fun MainScreen(
         },
         floatingActionButton = {
             if (MainTab.entries[pagerState.currentPage] != MainTab.PLAYSTORE) {
-                FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_round_search),
-                        contentDescription = stringResource(R.string.action_search)
-                    )
+                Row {
+                    GMainScreen.ExternalApksPatchButton(mainViewModel.appInstaller, onNavigateTo)
+                    FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_round_search),
+                            contentDescription = stringResource(R.string.action_search)
+                        )
+                    }
                 }
             }
         },

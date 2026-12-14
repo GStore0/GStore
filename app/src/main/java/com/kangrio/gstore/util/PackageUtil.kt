@@ -400,4 +400,15 @@ object PackageUtil {
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED)
         return filter
     }
+
+    @Throws(Exception::class)
+    fun getPackageArchiveInfo(context: Context, source: String, flags: Int = 0): PackageInfo? =
+        if (isTAndAbove) {
+            context.packageManager.getPackageArchiveInfo(
+                source,
+                PackageInfoFlags.of(flags.toLong())
+            )
+        } else {
+            context.packageManager.getPackageArchiveInfo(source, flags)
+        }
 }

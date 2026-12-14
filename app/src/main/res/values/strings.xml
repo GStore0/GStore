@@ -796,4 +796,13 @@
     <string name="adb_installer_auth_required">ADB authorization was denied or is still pending.</string>
     <string name="adb_installer_auth_title">Authorize ADB installer</string>
     <string name="adb_installer_auth_help">Continue to the Android ADB authorization prompt and select “Always allow from this computer”. The installer will also disable automatic ADB authorization timeout on this device.</string>
+
+    <!-- ExternalAppPatch -->
+    <string name="action_choose_file">Choose apk/apks to patch</string>
+    <string name="patch_failed">Failed to process selected file: %1$s</string>
+    <string name="processing_file">Processing selected file…</string>
+    <string name="choose_file_desc">Choose an %1$s file</string>
+    <string name="patched_installing">Patching completed, installing… %1$s</string>
+    <string name="file_manager_required">File manager required</string>
+    <string name="file_manager_message">No file manager app was found on this device. Please install a file manager to choose or save files.</string>
 </resources>

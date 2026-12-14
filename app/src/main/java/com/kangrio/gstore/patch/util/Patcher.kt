@@ -28,6 +28,7 @@ import com.reandroid.arsc.coder.ValueCoder
 import com.reandroid.arsc.value.DataType
 import com.reandroid.arsc.value.Entry
 import org.json.JSONObject
+import java.io.Closeable
 import java.io.File
 import java.util.zip.ZipInputStream
 import kotlin.math.abs
@@ -35,7 +36,7 @@ import kotlin.math.abs
 /**
  * Avoid modifying the DEX to reduce patching time.
  */
-class Patcher(val context: Context, val apkFiles: List<File>) {
+class Patcher(val context: Context, val apkFiles: List<File>) : Closeable {
     private val progressMessages = apkFiles.flatMap {
         listOf(
             "Patching ${it.nameWithoutExtension}",
@@ -611,6 +612,11 @@ class Patcher(val context: Context, val apkFiles: List<File>) {
         val appInfoJson = generateAppInfo(apkModule)
         val jsonFile = ByteInputSource(appInfoJson.toByteArray(), "assets/gstore/app_info.json")
         apkModule.add(jsonFile)
+    }
+
+    override fun close() {
+        patchDirectory.deleteRecursively()
+        morpheDirectory.deleteRecursively()
     }
 
     companion object {
