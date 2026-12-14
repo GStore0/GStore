@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
-val morphePatcherVersionName = "2.8.2"
+val morphePatcherVersionName = "2.9.0"
 val arscLibVersion = "e016e76dcc"
 
 java {
