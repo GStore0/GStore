@@ -98,7 +98,7 @@ object GMainScreen {
 
                     is InstallerEvent.Installed -> if (patchingApp.state is InstallerEvent.Installing) {
                         context.toast("${patchingApp.displayName} installed")
-                        NotificationUtil.notifyInstalled(context, patchingApp.packageName, patchingApp.displayName)
+                        NotificationUtil.notifyInstalled(context, patchingApp.displayName, patchingApp.packageName)
 
                         updatePatchingApp(false, "", "", null)
                     }
