@@ -1,0 +1,78 @@
+name: Build APK Artifact
+
+on:
+  push:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: |
+            17
+            25
+            21
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android NDK
+        run: sdkmanager --install "ndk;28.2.13676358"
+
+      - name: Decode Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/keystore.jks
+
+      - name: Create signing.properties
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "STORE_FILE=keystore.jks" >> app/signing.properties
+          echo "KEY_ALIAS=$KEY_ALIAS" >> app/signing.properties
+          echo "KEY_PASSWORD=$KEY_PASSWORD" >> app/signing.properties
+
+      - name: Build APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleVanillaDebug :app:assembleVanillaNightly
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GStore-Debug-${{ github.sha }}
+          path: app/build/outputs/apk/vanilla/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Nightly APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GStore-Nightly-${{ github.sha }}
+          path: app/build/outputs/apk/vanilla/nightly/*.apk
+          if-no-files-found: error
+          retention-days: 14
