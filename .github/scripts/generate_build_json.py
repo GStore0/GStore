@@ -103,6 +103,7 @@ def generate_changelog(previous_tag, release_tag, build_type):
 
     return run([
         "git-cliff",
+#         "--unreleased",
         "--config", config,
         f"{previous_tag}..HEAD",
         "--tag", release_tag,

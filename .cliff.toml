@@ -2,15 +2,18 @@
 [changelog]
 header = ""
 body = """
-{% if version %}# {{ version }}{% else %}# Unreleased{% endif %}
-
+## What's Changed
 {% for group, commits in commits | group_by(attribute="group") %}
-## {{ group }}
-
-{% for commit in commits %}
-- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first }} ([`{{ commit.id | truncate(length=7, end="") }}`](https://github.com/GStore0/GStore/commit/{{ commit.id }}))
-{% endfor %}
-{% endfor %}
+### {{ group }}
+{% for commit in commits -%}
+* {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | upper_first }}{% if commit.author.name %} by @{{ commit.author.name }}{% endif %} ({{ commit.id | truncate(length=8, end="") }})
+{% endfor -%}
+{% endfor -%}
+{% if version and version is containing("-") %}
+**Full Changelog**: https://github.com/GStore0/GStore/compare/{{ previous.version }}...{{ version }}
+{% else %}
+**Full Changelog**: https://github.com/GStore0/GStore/compare/{{ previous.version | split(pat="-") | first }}...{{ version | split(pat="-") | first }}
+{% endif %}
 """
 trim = true
 
