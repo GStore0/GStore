@@ -92,8 +92,8 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    run("git", "config", "user.name", "github-actions[bot]")
-    run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    run("git", "config", "--local", "user.name", "github-actions[bot]")
+    run("git", "config", "--local", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     run("git", "add", str(WELCOME_FILE))
     changed = subprocess.run(
         ["git", "diff", "--cached", "--quiet"],
