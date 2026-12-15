@@ -13,6 +13,7 @@ import androidx.fragment.app.FragmentActivity
 import com.kangrio.gstore.compose.navigation.Screen
 import com.kangrio.gstore.compose.theme.GStoreTheme
 import com.kangrio.gstore.compose.ui.sheets.DeepLinkConfirmSheet
+import com.kangrio.gstore.patch.extensions.getSearchQuery
 import com.kangrio.gstore.util.Preferences
 
 /**
@@ -59,6 +60,8 @@ class DeepLinkConfirmActivity : FragmentActivity() {
      */
     private fun resolveDeepLink(): Screen? {
         if (intent.action != Intent.ACTION_VIEW) return null
+
+        intent.getSearchQuery()?.let { return Screen.Search(it) }
 
         val data = intent.data ?: return null
         val id = data.getQueryParameter("id") ?: return null

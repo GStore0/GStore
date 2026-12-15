@@ -38,6 +38,7 @@ import com.kangrio.gstore.data.AppLockManager
 import com.kangrio.gstore.data.model.NetworkStatus
 import com.kangrio.gstore.data.providers.NetworkProvider
 import com.kangrio.gstore.data.receiver.MigrationReceiver
+import com.kangrio.gstore.patch.extensions.getSearchQuery
 import com.kangrio.gstore.util.AppLockAuthenticator
 import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.util.Preferences
@@ -157,6 +158,8 @@ class ComposeActivity : FragmentActivity() {
 
         // SEND / SHOW_APP_INFO — getPackageName() handles both
         intent.getPackageName()?.let { return Screen.AppDetails(it) }
+
+        intent.getSearchQuery()?.let { return Screen.Search(it) }
 
         return defaultStart()
     }

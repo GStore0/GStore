@@ -89,7 +89,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun SearchScreen(
     viewModel: SearchViewModel = hiltViewModel(),
-    onNavigateTo: (Destination) -> Unit = {}
+    onNavigateTo: (Destination) -> Unit = {},
+    query: String? = null,
 ) {
     val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
     val results = viewModel.apps.collectAsLazyPagingItems()
@@ -105,7 +106,8 @@ fun SearchScreen(
         onFetchSuggestions = onFetchSuggestionsCallback,
         onFilter = { filter -> viewModel.filterResults(filter) },
         isAnonymous = viewModel.authProvider.isAnonymous,
-        onNavigateTo = onNavigateTo
+        onNavigateTo = onNavigateTo,
+        query = query
     )
 }
 
@@ -117,7 +119,8 @@ private fun ScreenContent(
     onSearch: (String) -> Unit = {},
     onFilter: (filter: SearchFilter) -> Unit = {},
     isAnonymous: Boolean = true,
-    onNavigateTo: (Destination) -> Unit = {}
+    onNavigateTo: (Destination) -> Unit = {},
+    query: String? = null
 ) {
     val activity = LocalActivity.current as? ComponentActivity
     val textFieldState = rememberTextFieldState()
@@ -311,6 +314,10 @@ private fun ScreenContent(
         listPane = { AnimatedPane { ListPane() } },
         detailPane = { AnimatedPane { DetailPane() } }
     )
+
+    LaunchedEffect(Unit) {
+        query?.let { onRequestSearch(it) }
+    }
 }
 
 @Composable
