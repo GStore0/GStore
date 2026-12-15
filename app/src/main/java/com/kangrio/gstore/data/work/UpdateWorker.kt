@@ -341,6 +341,7 @@ class UpdateWorker @AssistedInject constructor(
                 return@withContext null
             }
         }
+        Log.i(TAG, "Found self-update check url at $updateUrl")
 
         try {
             val selfUpdate = okHttpClient.newCall(
@@ -376,24 +377,35 @@ class UpdateWorker @AssistedInject constructor(
     }
 
     private suspend fun getSelfUpdateUrl(buildType: BuildType): String = withContext(Dispatchers.IO) {
-        try {
-            val releases = okHttpClient.newCall(Request(Constants.SELF_UPDATE_URL.toHttpUrl())).execute().use {
-                json.decodeFromString<List<GitHubRelease>>(it.body.string())
-            }
-
-            when (buildType) {
-                BuildType.RELEASE -> releases.first { !it.prerelease }.assets.first { it.name.endsWith("release_build.json") }.browser_download_url
-                BuildType.NIGHTLY -> releases.first { it.prerelease }.assets.first { it.name.endsWith("nightly_build.json") }.browser_download_url
-                else -> {
-                    Log.i(TAG, "Self-updates are not available for this build!")
-                    ""
+            try {
+                val releases = okHttpClient.newCall(
+                    Request(Constants.SELF_UPDATE_URL.toHttpUrl())
+                ).execute().use {
+                    json.decodeFromString<List<GitHubRelease>>(it.body.string())
                 }
+
+                val (isPrerelease, assetName) = when (buildType) {
+                    BuildType.RELEASE -> false to "release_build.json"
+                    BuildType.NIGHTLY -> true to "nightly_build.json"
+                    else -> {
+                        Log.i(TAG, "Self-updates are not available for this build!")
+                        return@withContext ""
+                    }
+                }
+
+                releases
+                    .filter { it.prerelease == isPrerelease }
+                    .maxByOrNull { it.getPublishTimestamp() }
+                    ?.assets
+                    ?.firstOrNull { it.name.endsWith(assetName) }
+                    ?.browser_download_url
+                    .orEmpty()
+
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to check self-updates", e)
+                ""
             }
-        } catch (e: Throwable) {
-            Log.e(TAG, "Failed to check self-updates", e)
-            ""
         }
-    }
 
     private fun getMorpheVersion(app: App): App? {
         if (app.packageName !in MorpheApp.apps.keys) return app

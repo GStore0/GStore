@@ -7,6 +7,9 @@ package com.kangrio.gstore.patch.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 
 @Serializable
 data class GitHubRelease(
@@ -16,7 +19,13 @@ data class GitHubRelease(
     @SerialName("body") val body: String = String(),
     @SerialName("assets") val assets: List<Asset> = emptyList(),
     @SerialName("published_at") val published_at: String = String()
-)
+) {
+    fun getPublishTimestamp(): Long = runCatching {
+        SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }.parse(published_at)?.time ?: 0L
+    }.getOrDefault(0L)
+}
 
 @Serializable
 data class Asset(
