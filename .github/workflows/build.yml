@@ -175,3 +175,8 @@ jobs:
         if: ${{ steps.config.outputs.type != 'nightly' }}
         run: |
           gh workflow run telegram-release.yml --ref master
+
+      - name: Trigger Update Welcome
+        if: ${{ steps.config.outputs.type != 'nightly' }}
+        run: |
+          gh workflow run update-welcome.yml --ref master
