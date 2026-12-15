@@ -47,7 +47,10 @@ object CertUtil {
         context.packageManager.getUpdateOwnerPackageNameCompat(packageName) ==
             PACKAGE_NAME_APP_GALLERY
 
+    // Retain upstream logic below to prevent git merge conflicts
     fun isAuroraStoreApp(context: Context, packageName: String): Boolean {
+        return  CertUtilPatch.isSignedByAuroraStore(context, packageName)
+
         val owner = context.packageManager.getUpdateOwnerPackageNameCompat(packageName)
             ?: return false
         // Root and Shizuku installs claim Play as installer, so Play alone proves nothing
@@ -56,8 +59,6 @@ object CertUtil {
         }
         return AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
             .any { owner in it.installerPackageNames }
-                || CertUtilPatch.isSignedByAuroraStore(context, packageName)
-                || PackageUtilPatch.isMorphePatch(context, packageName)
     }
 
     fun getEncodedCertificateHashes(context: Context, packageName: String): List<String> = try {
