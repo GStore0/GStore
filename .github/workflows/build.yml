@@ -76,8 +76,7 @@ jobs:
       - name: Install git-cliff
         uses: taiki-e/install-action@v2
         with:
-          tool: git-cliff
-          version: 2.14.2
+          tool: git-cliff@2.14.2
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
