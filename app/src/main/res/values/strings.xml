@@ -801,6 +801,14 @@
     <string name="action_choose_file">Choose apk/apks to patch</string>
     <string name="patch_failed">Failed to process selected file: %1$s</string>
     <string name="processing_file">Processing selected file…</string>
+    <string name="processing_extracting_apks">Extracting APK files…</string>
+    <string name="processing_reading_metadata">Reading APK metadata…</string>
+    <string name="processing_loading_icon">Loading app icon…</string>
+    <string name="processing_reading_signing">Reading signing certificate…</string>
+    <string name="processing_step">Step %1$d of 4</string>
+    <string name="external_signing_certificate">Signing certificate</string>
+    <string name="external_signer">Signer %1$d</string>
+    <string name="external_signing_unavailable">Signing details unavailable</string>
     <string name="choose_file_desc">Choose an %1$s file</string>
     <string name="patched_installing">Patching completed, installing… %1$s</string>
     <string name="file_manager_required">File manager required</string>
