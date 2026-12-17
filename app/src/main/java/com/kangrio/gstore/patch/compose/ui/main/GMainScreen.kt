@@ -302,6 +302,11 @@ object GMainScreen {
                                 "v${app.versionName.ifBlank { app.versionCode.toString() }} (${app.versionCode})",
                                 style = MaterialTheme.typography.bodySmall
                             )
+                            Text(
+                                stringResource(R.string.external_apk_must_be_unmodified),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
                 },
