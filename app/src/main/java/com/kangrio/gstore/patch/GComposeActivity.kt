@@ -20,9 +20,6 @@ object GComposeActivity {
             }
             else -> null
         } ?: return
-        val extension = (uri.lastPathSegment ?: return).substringAfterLast('.', "").lowercase()
-        if (extension in setOf("apk", "apks", "apkm", "xapk")) {
-            GMainScreen.onExternalFileSelected(uri)
-        }
+        GMainScreen.onExternalFileSelected(uri)
     }
 }
