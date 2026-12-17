@@ -90,6 +90,20 @@
             <intent-filter>
                 <action android:name="android.intent.action.SHOW_APP_INFO" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\.apk" />
+                <data android:pathPattern=".*\.apks" />
+                <data android:pathPattern=".*\.apkm" />
+                <data android:pathPattern=".*\.xapk" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/*" />
+            </intent-filter>
         </activity>
 
         <!-- Confirmation gate for external app-listing deep links (market:// & play.google.com) -->

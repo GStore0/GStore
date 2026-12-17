@@ -39,6 +39,7 @@ import com.kangrio.gstore.data.model.NetworkStatus
 import com.kangrio.gstore.data.providers.NetworkProvider
 import com.kangrio.gstore.data.receiver.MigrationReceiver
 import com.kangrio.gstore.patch.extensions.getSearchQuery
+import com.kangrio.gstore.patch.GComposeActivity
 import com.kangrio.gstore.util.AppLockAuthenticator
 import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.util.Preferences
@@ -56,6 +57,7 @@ class ComposeActivity : FragmentActivity() {
         MigrationReceiver.runMigrationsIfRequired(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        GComposeActivity.handleExternalFileIntent(intent)
 
         intent.setExtrasClassLoader(Screen::class.java.classLoader)
 
@@ -135,6 +137,12 @@ class ComposeActivity : FragmentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        GComposeActivity.handleExternalFileIntent(intent)
     }
 
     private fun promptUnlock(onSuccess: () -> Unit, onError: () -> Unit) {

@@ -8,10 +8,7 @@ package com.kangrio.gstore.patch.compose.ui.main
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.net.Uri
-import android.os.Build
 import android.text.format.Formatter
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -56,10 +53,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
-import androidx.core.net.toUri
-import com.aurora.gplayapi.model.AppFile
-import com.kangrio.extensions.generateX509Certificate
 import com.kangrio.extensions.toast
 import com.kangrio.gstore.AuroraApp
 import com.kangrio.gstore.R
@@ -74,13 +67,9 @@ import com.kangrio.gstore.patch.extensions.queryDisplayName
 import com.kangrio.gstore.patch.util.Patcher
 import com.kangrio.gstore.util.NotificationUtil
 import com.kangrio.gstore.util.PackageUtil
-import com.kangrio.gstore.util.PathUtil
-import com.reandroid.apk.ApkModule
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
-import java.security.MessageDigest
-import java.util.zip.ZipFile
 
 data class PatchingApp(
     val packageName: String,
@@ -88,21 +77,18 @@ data class PatchingApp(
     val state: InstallerEvent? = null
 )
 
-private data class PreparedApkFile(
-    val apkFiles: List<File>,
-    val externalApk: ExternalApk,
-    val icon: Bitmap?,
-    val signingDetails: List<String>
-)
-
 @SuppressLint("LocalContextGetResourceValueCall")
 object GMainScreen {
     private const val RECOMMENDED_FILE_MANAGER_PACKAGE = "ru.zdevs.zarchiver"
     private val SUPPORTED_EXTENSIONS = setOf("apk", "apks", "apkm", "xapk")
     private const val ANY_MIME_TYPE = "*/*"
-    private const val ExternalFilePatchDir = "ExternalFilePatch"
     private var isPatching by mutableStateOf(false)
     private var patchingApp by mutableStateOf(PatchingApp("", ""))
+    private var externalFileUri by mutableStateOf<Uri?>(null)
+
+    fun onExternalFileSelected(uri: Uri?) {
+        externalFileUri = uri
+    }
 
     @Composable
     fun ExternalApksPatchButton(
@@ -111,11 +97,11 @@ object GMainScreen {
     ) {
         val context = LocalContext.current
         var showInstallFileManager by remember { mutableStateOf(false) }
-        var selectedApk by remember { mutableStateOf<PreparedApkFile?>(null) }
+        var selectedApk by remember { mutableStateOf<ExternalApkHandler.PreparedApkFile?>(null) }
         var selectedApkState by remember { mutableStateOf<String?>(null) }
         var isProcessingFile by remember { mutableStateOf(false) }
         var processingFileState by remember { mutableStateOf("") }
-        var processingStage by remember { mutableIntStateOf(1) }
+        var processingStage by remember { mutableIntStateOf(ExternalApkHandler.PreparationState.EXTRACTING_APKS.step) }
         var processingFileError by remember { mutableStateOf<String?>(null) }
 
         LaunchedEffect(Unit) {
@@ -143,6 +129,8 @@ object GMainScreen {
 
                     is InstallerEvent.Failed -> {
                         selectedApkState = "Installation failed${it.error?.let { error -> ": $error" }.orEmpty()}"
+                        // Wait for the next Compose frame
+                        withFrameNanos { }
                         context.toast(context.getString(R.string.patch_failed, it.error))
                         NotificationUtil.notifyInstallFailed(context, patchingApp.packageName, patchingApp.displayName, it.error)
 
@@ -163,38 +151,24 @@ object GMainScreen {
             if (name != null && extension in SUPPORTED_EXTENSIONS) {
                 isProcessingFile = true
                 processingFileState = context.getString(R.string.processing_extracting_apks)
-                processingStage = 1
+                processingStage = ExternalApkHandler.PreparationState.EXTRACTING_APKS.step
                 processingFileError = null
                 selectedApkState = null
                 selectedApk = null
                 AuroraApp.scope.launch(Dispatchers.IO) {
                     try {
-                        val apkFiles = extractToDownload(context, uri) {
-                            processingFileState = it
+                        selectedApk = ExternalApkHandler.prepare(context, uri) { state, detail ->
+                            processingStage = state.step
+                            processingFileState = detail.ifEmpty {
+                                val status = when (state) {
+                                    ExternalApkHandler.PreparationState.EXTRACTING_APKS -> R.string.processing_extracting_apks
+                                    ExternalApkHandler.PreparationState.READING_METADATA -> R.string.processing_reading_metadata
+                                    ExternalApkHandler.PreparationState.LOADING_ICON -> R.string.processing_loading_icon
+                                    ExternalApkHandler.PreparationState.READING_SIGNING -> R.string.processing_reading_signing
+                                }
+                                context.getString(status)
+                            }
                         }
-                        processingFileState = context.getString(R.string.processing_reading_metadata)
-                        processingStage = 2
-                        val externalApk = getExternalApk(context, apkFiles)
-                        processingFileState = context.getString(R.string.processing_loading_icon)
-                        processingStage = 3
-                        val baseApk = apkFiles.first { file ->
-                            ApkModule.loadApkFile(file).use { module -> isBaseModule(module) }
-                        }
-                        val icon = PackageUtil.getPackageArchiveInfo(
-                            context,
-                            baseApk.absolutePath
-                        )?.applicationInfo?.apply {
-                            sourceDir = baseApk.absolutePath
-                            publicSourceDir = baseApk.absolutePath
-                        }?.loadIcon(context.packageManager)?.toBitmap()
-                        processingFileState = context.getString(R.string.processing_reading_signing)
-                        processingStage = 4
-                        selectedApk = PreparedApkFile(
-                            apkFiles,
-                            externalApk,
-                            icon,
-                            getSigningDetails(context, baseApk)
-                        )
                         isProcessingFile = false
                     } catch (e: Exception) {
                         processingFileError = e.message ?: context.getString(R.string.error)
@@ -204,6 +178,13 @@ object GMainScreen {
                 }
             } else {
                 context.toast("Unsupported file. Choose an ${SUPPORTED_EXTENSIONS.joinToString(", ")} file")
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            externalFileUri?.let { uri ->
+                externalFileUri = null
+                handleResult(uri)
             }
         }
 
@@ -507,165 +488,6 @@ object GMainScreen {
     fun updatePatchingApp(patching: Boolean, packageName: String, displayName: String, state: InstallerEvent?) {
         isPatching = patching
         patchingApp = PatchingApp(packageName, displayName, state)
-    }
-
-    fun getExternalApk(context: Context, apksFile: List<File>): ExternalApk {
-        val base = apksFile.first { file ->
-            ApkModule.loadApkFile(file).use { apkModule ->
-                isBaseModule(apkModule)
-            }
-        }
-
-        val packageInfo = PackageUtil.getPackageArchiveInfo(context, base.absolutePath)
-            ?: throw IllegalStateException("Unable to get package info for ${base.absolutePath}")
-
-        val appInfo = packageInfo.applicationInfo?.apply {
-            sourceDir = base.absolutePath
-            publicSourceDir = base.absolutePath
-        }
-
-        val versionCode: Long = if (Build.VERSION.SDK_INT >= 28) {
-            packageInfo.longVersionCode
-        } else {
-            @Suppress("DEPRECATION")
-            packageInfo.versionCode.toLong()
-        }
-
-        val displayName = appInfo?.loadLabel(context.packageManager)?.toString()
-            ?.takeIf { it.isNotBlank() }
-            ?: packageInfo.packageName
-
-        return ApkModule.loadApkFile(base).use {
-            ExternalApk(
-                packageName = packageInfo.packageName,
-                versionCode = versionCode,
-                versionName = packageInfo.versionName ?: "",
-                displayName = displayName,
-                iconURL = "",
-                developerName = "",
-                fileList = apksFile.map { file ->
-                    AppFile(
-                        name = file.name,
-                        url = file.absolutePath.toUri().toString(),
-                        size = file.length(),
-                        type = if (file.absolutePath == base.absolutePath) {
-                            AppFile.Type.BASE
-                        } else {
-                            AppFile.Type.SPLIT
-                        }
-                    )
-                }
-            )
-        }
-    }
-
-    private fun getSigningDetails(context: Context, apkFile: File): List<String> {
-        return try {
-            val flags = if (Build.VERSION.SDK_INT >= 28) {
-                PackageManager.GET_SIGNING_CERTIFICATES
-            } else {
-                @Suppress("DEPRECATION")
-                PackageManager.GET_SIGNATURES
-            }
-            val packageInfo = PackageUtil.getPackageArchiveInfo(context, apkFile.absolutePath, flags)
-                ?: return emptyList()
-            val signatures = if (Build.VERSION.SDK_INT >= 28) {
-                packageInfo.signingInfo?.apkContentsSigners.orEmpty()
-            } else {
-                @Suppress("DEPRECATION")
-                packageInfo.signatures.orEmpty()
-            }
-
-            signatures.mapNotNull { signature ->
-                runCatching {
-                    val certificate = signature.generateX509Certificate()
-                    val fingerprint = MessageDigest.getInstance("SHA-256")
-                        .digest(certificate.encoded)
-                        .joinToString(":") { byte -> "%02X".format(byte) }
-                    "${certificate.subjectX500Principal.name}\nSHA-256: $fingerprint"
-                }.getOrNull()
-            }
-        } catch (e: Exception) {
-            Log.w("onFileSelected", "Unable to read APK signing details", e)
-            emptyList()
-        }
-    }
-
-    fun isBaseModule(apkModule: ApkModule): Boolean {
-        return apkModule.hasAndroidManifest()
-                && !apkModule.getAndroidManifest().isSplit()
-    }
-
-    fun extractToDownload(context: Context, uri: Uri, onEach: (String) -> Unit): List<File> {
-        val outDir = File(context.cacheDir, ExternalFilePatchDir).apply { deleteRecursively(); mkdirs() }
-        val tempZip = File.createTempFile("archive_", ".zip", context.cacheDir)
-
-        try {
-            val input = context.contentResolver.openInputStream(uri)
-                ?: throw IllegalStateException("Unable to open input stream for $uri")
-            input.buffered().use { src ->
-                tempZip.outputStream().buffered().use { out ->
-                    src.copyTo(out)
-                }
-            }
-
-            ZipFile(tempZip).use { zip ->
-                if (zip.getEntry("AndroidManifest.xml") != null) {
-                    val apkFile = File(outDir, "base.apk")
-                    tempZip.copyTo(apkFile, overwrite = true)
-                    return moveToDownloadDir(context, listOf(apkFile))
-                }
-
-                val apkFiles = mutableListOf<File>()
-
-                val entries = zip.entries()
-                while (entries.hasMoreElements()) {
-                    val entry = entries.nextElement()
-                    val name = entry.name
-
-                    val isRootApk = !entry.isDirectory &&
-                            !name.contains('/') &&
-                            !name.contains('\\') &&
-                            name.endsWith(".apk", ignoreCase = true)
-
-                    if (isRootApk) {
-                        val outFile = File(outDir, name)
-
-                        zip.getInputStream(entry).use { src ->
-                            outFile.outputStream().buffered().use { out ->
-                                src.copyTo(out)
-                            }
-                        }
-
-                        apkFiles += outFile
-                        onEach(name)
-                    }
-                }
-
-                if (apkFiles.isEmpty()) {
-                    throw IllegalStateException("No root .apk entries found in archive")
-                }
-
-                return moveToDownloadDir(context, apkFiles)
-            }
-        } finally {
-            tempZip.delete()
-        }
-    }
-
-    private fun moveToDownloadDir(context: Context, apkFiles: List<File>): List<File> {
-        val externalApk = getExternalApk(context, apkFiles)
-        val appDownloadDir = PathUtil.getAppDownloadDir(
-            context,
-            externalApk.packageName,
-            externalApk.versionCode
-        ).apply { deleteRecursively(); mkdirs() }
-
-        return apkFiles.map {
-            val out = File(appDownloadDir, it.name)
-            it.renameTo(out)
-            out
-        }
     }
 
     private fun onFileSelected(
