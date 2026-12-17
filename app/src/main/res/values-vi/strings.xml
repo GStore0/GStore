@@ -734,6 +734,14 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="action_choose_file">Chọn apk/apks để vá</string>
     <string name="patch_failed">Không thể xử lý tệp đã chọn: %1$s</string>
     <string name="processing_file">Đang xử lý tệp đã chọn…</string>
+    <string name="processing_extracting_apks">Đang trích xuất file APK...</string>
+    <string name="processing_reading_metadata">Đang đọc thông tin mô tả APK...</string>
+    <string name="processing_loading_icon">Đang tải biểu tượng ứng dụng...</string>
+    <string name="processing_reading_signing">Đang đọc chứng chỉ ký...</string>
+    <string name="processing_step">Bước %1$d trong tổng số 4</string>
+    <string name="external_signing_certificate">Chứng chỉ ký</string>
+    <string name="external_signer">Người ký %1$d</string>
+    <string name="external_signing_unavailable">Không thể truy cập chi tiết ký</string>
     <string name="choose_file_desc">Chọn một tệp %1$s</string>
     <string name="patched_installing">Đã hoàn thành việc sửa lỗi, đang cài đặt… %1$s</string>
     <string name="file_manager_required">Cần trình quản lý tệp</string>

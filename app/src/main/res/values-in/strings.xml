@@ -730,6 +730,14 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="action_choose_file">Pilih apk/apks yang akan diperbaiki</string>
     <string name="patch_failed">Gagal memproses file yang dipilih: %1$s</string>
     <string name="processing_file">Memproses file yang dipilih...</string>
+    <string name="processing_extracting_apks">Mengambil file APK...</string>
+    <string name="processing_reading_metadata">Membaca metadata APK...</string>
+    <string name="processing_loading_icon">Memuat ikon aplikasi...</string>
+    <string name="processing_reading_signing">Membaca sertifikat penandatangan...</string>
+    <string name="processing_step">Langkah %1$d dari 4</string>
+    <string name="external_signing_certificate">Sertifikat penandatangan</string>
+    <string name="external_signer">Penandatangan %1$d</string>
+    <string name="external_signing_unavailable">Rincian penandatangan tidak tersedia</string>
     <string name="choose_file_desc">Pilih file %1$s</string>
     <string name="patched_installing">Perbaikan selesai, sedang menginstal… %1$s</string>
     <string name="file_manager_required">Diperlukan pengelola file</string>
