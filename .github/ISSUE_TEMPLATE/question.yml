@@ -1,0 +1,38 @@
+
+name: Question / Support
+description: Ask a question or get help with GStore.
+title: "[Question]: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, please check the README and existing issues
+        to see if your question has already been answered.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What would you like to know?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Provide any relevant information about your situation.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: GStore Version
+      placeholder: e.g. 1.0.0
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android Version
+      placeholder: e.g. Android 10
