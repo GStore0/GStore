@@ -740,6 +740,7 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="processing_reading_signing">Đang đọc chứng chỉ ký...</string>
     <string name="processing_step">Bước %1$d trong tổng số 4</string>
     <string name="external_signing_certificate">Chứng chỉ ký</string>
+    <string name="external_apk_must_be_unmodified">Một APK/APKS không được chỉnh sửa là bắt buộc</string>
     <string name="external_signer">Người ký %1$d</string>
     <string name="external_signing_unavailable">Không thể truy cập chi tiết ký</string>
     <string name="choose_file_desc">Chọn một tệp %1$s</string>

@@ -736,6 +736,7 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="processing_reading_signing">Membaca sijil penandaan...</string>
     <string name="processing_step">Langkah %1$d daripada 4</string>
     <string name="external_signing_certificate">Sijil penandaan</string>
+    <string name="external_apk_must_be_unmodified">Diperlukan APK/APKS yang tidak diubah</string>
     <string name="external_signer">Penanda %1$d</string>
     <string name="external_signing_unavailable">Butiran penandaan tidak tersedia</string>
     <string name="choose_file_desc">Pilih fail %1$s</string>

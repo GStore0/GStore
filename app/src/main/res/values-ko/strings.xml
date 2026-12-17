@@ -740,6 +740,7 @@ microG 는 Google 모바일 서비스를 의존하는 앱을 열 때 자동으�
     <string name="processing_reading_signing">서명 인증서 읽기 중...</string>
     <string name="processing_step">4 단계 중 %1$d</string>
     <string name="external_signing_certificate">서명 인증서</string>
+    <string name="external_apk_must_be_unmodified">변경되지 않은 APK 또는 APKs 가 필요합니다.</string>
     <string name="external_signer">서명자 %1$d</string>
     <string name="external_signing_unavailable">서명 세부사항을 사용할 수 없습니다</string>
     <string name="choose_file_desc">%1$s 파일을 선택하세요</string>

@@ -97,7 +97,7 @@
     <string name="action_search">ค้นหา</string>
     <string name="action_select_all">เลือกทั้งหมด</string>
     <string name="action_share">แชร์</string>
-    <string name="action_uninstall">ยกเลิกการติดตั้ง</string>
+    <string name="action_uninstall">ถอนการติดตั้ง</string>
     <string name="action_uninstall_success">ติดตั้งสำเร็จแล้ว</string>
     <string name="action_free_up_space">ปล่อยพื้นที่ว่าง</string>
     <string name="action_home_screen">เพิ่มหน้าหลัก</string>
@@ -735,6 +735,7 @@
     <string name="processing_reading_signing">กำลังอ่านใบรับรองการลงนาม …</string>
     <string name="processing_step">ขั้นตอน %1$d จาก 4</string>
     <string name="external_signing_certificate">ใบรับรองการลงนาม</string>
+    <string name="external_apk_must_be_unmodified">ต้องการไฟล์ APK ที่ไม่ผ่านการแก้ไข</string>
     <string name="external_signer">ผู้ลงนาม %1$d</string>
     <string name="external_signing_unavailable">ไม่สามารถเข้าถึงรายละเอียดการลงนามได้</string>
     <string name="choose_file_desc">เลือกไฟล์ %1$s</string>

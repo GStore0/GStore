@@ -734,6 +734,7 @@
     <string name="processing_reading_signing">署名証明書の読み込み中...</string>
     <string name="processing_step">4 ステップ目の %1$d</string>
     <string name="external_signing_certificate">署名証明書</string>
+    <string name="external_apk_must_be_unmodified">未修正された APK/APKS が必須です</string>
     <string name="external_signer">署名者 %1$d</string>
     <string name="external_signing_unavailable">署名詳細は利用できません</string>
     <string name="choose_file_desc">%1$s ファイルを選択してください</string>
