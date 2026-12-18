@@ -28,14 +28,15 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun PatchProgressDialog(packageName: String, displayName: String) {
-    val state = Patcher.progressState
-    if (!state.isVisible || packageName != state.packageName) return
+    val progress = Patcher.progressState
+    val state by progress.state.collectAsState()
+    if (!state.isVisible || state.packageName != packageName) return
 
     // Auto-dismiss: short delay on success, longer on error so it's readable
     LaunchedEffect(state.isComplete, state.isError) {
         when {
-            state.isComplete -> { delay(2000); state.dismiss() }
-            state.isError -> { delay(5000); state.dismiss() }
+            state.isComplete -> { delay(2000); progress.dismiss() }
+            state.isError -> { delay(5000); progress.dismiss() }
         }
     }
 
@@ -59,7 +60,7 @@ fun PatchProgressDialog(packageName: String, displayName: String) {
     }
 
     AlertDialog(
-        onDismissRequest = { if (state.isComplete || state.isError) state.dismiss() },
+        onDismissRequest = { if (state.isComplete || state.isError) progress.dismiss() },
         shape = MaterialTheme.shapes.extraLarge,
         title = {
             Column {
