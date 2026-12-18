@@ -711,10 +711,12 @@
     <string name="welcome_to_gstore">ยินดีต้อนรับสู่ GStore</string>
     <string name="welcome_dont_show_again">อย่าแสดงอีกครั้ง</string>
     <string name="welcome_continue">ตกลง</string>
-    <string name="install_action_title">ยอมรับ?</string>
-    <string name="install_action_message">แอปนี้จะมีการแก้ไขเพื่อเพิ่มความเข้ากันได้กับ MicroG.</string>
+    <string name="install_action_title">ตัวเลือกการติดตั้ง</string>
+    <string name="install_action_message">เลือกให้ติดตั้งแอปที่แก้ไขหรือต้นฉบับ</string>
     <string name="install_action_accept">ยอมรับ</string>
     <string name="install_action_always">เสมอ</string>
+    <string name="install_action_patch">แก้ไขแล้ว</string>
+    <string name="install_action_original">ต้นฉบับ</string>
     <string name="morphe_patches_unavailable">อัปเดตอย่างเป็นทางการของ moprhé หากมี เช่น YouTube</string>
     <string name="force_update_description">บังคับให้แอปทุกแอปอัปเดต</string>
     <string name="force_update_title">อัปเดตอัตโนมัติ</string>

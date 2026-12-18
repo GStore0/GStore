@@ -712,10 +712,12 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="welcome_to_gstore">Selamat Datang di GStore</string>
     <string name="welcome_dont_show_again">Jangan tampilkan lagi</string>
     <string name="welcome_continue">Baik, lanjutkan</string>
-    <string name="install_action_title">Terima?</string>
-    <string name="install_action_message">Aplikasi ini akan dimodifikasi untuk menambahkan kompatibilitas MicroG.</string>
+    <string name="install_action_title">Opsi instalasi</string>
+    <string name="install_action_message">Pilih menginstal aplikasi diperbaiki atau asli.</string>
     <string name="install_action_accept">Terima</string>
     <string name="install_action_always">Selalu</string>
+    <string name="install_action_patch">Diperbaiki</string>
+    <string name="install_action_original">Asli</string>
     <string name="morphe_patches_unavailable">Terapkan patch resmi MorphE jika tersedia, misalnya: Youtube</string>
     <string name="force_update_description">Paksa semua aplikasi untuk diperbarui</string>
     <string name="force_update_title">Perbarui paksa</string>

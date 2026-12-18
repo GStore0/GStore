@@ -716,10 +716,12 @@ microG 는 Google 모바일 서비스를 의존하는 앱을 열 때 자동으�
     <string name="welcome_to_gstore">GStore에 오신 것을 환영합니다</string>
     <string name="welcome_dont_show_again">다시 표시하지 않음</string>
     <string name="welcome_continue">알겠습니다, 계속합니다</string>
-    <string name="install_action_title">수락하시겠습니까?</string>
-    <string name="install_action_message">이 앱은 MicroG 호환성을 추가하기 위해 수정됩니다.</string>
+    <string name="install_action_title">설치 옵션을 선택하세요</string>
+    <string name="install_action_message">패치되거나 원본 앱을 설치할지 선택하세요</string>
     <string name="install_action_accept">수락</string>
     <string name="install_action_always">항상</string>
+    <string name="install_action_patch">수정됨</string>
+    <string name="install_action_original">원본</string>
     <string name="morphe_patches_unavailable">공식 모프레 패치가 제공되는 경우 이를 적용하세요. 예: YouTube</string>
     <string name="force_update_description">모든 앱을 업데이트하도록 강제합니다.</string>
     <string name="force_update_title">강제 업데이트</string>

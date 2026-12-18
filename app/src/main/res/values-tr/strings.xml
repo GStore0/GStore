@@ -712,10 +712,12 @@ Lütfen not edin ki, GStore nun Google, Google Play, GStore üzerinden indirilen
     <string name="welcome_to_gstore">GStore a Hoş Geldiniz</string>
     <string name="welcome_dont_show_again">Bunu tekrar gösterme</string>
     <string name="welcome_continue">Tamam, devam et</string>
-    <string name="install_action_title">Kabul?</string>
-    <string name="install_action_message">Bu uygulama MicroG uyumluluğu eklemek için değiştirilecektir.</string>
+    <string name="install_action_title">Yükleme seçenekleri</string>
+    <string name="install_action_message">Düzeltmeli mi yoksa orijinal mi yükleyileceğini seçin.</string>
     <string name="install_action_accept">Kabul et</string>
     <string name="install_action_always">Her zaman</string>
+    <string name="install_action_patch">Düzeltilmiş</string>
+    <string name="install_action_original">Orijinal</string>
     <string name="morphe_patches_unavailable">Mevcut resmi moprhe düzeltmelerini uygulayın (örnek: YouTube)</string>
     <string name="force_update_description">Tüm uygulamaların güncelleme yapmasını zorunlu hale getirin</string>
     <string name="force_update_title">Güncelleme yap</string>

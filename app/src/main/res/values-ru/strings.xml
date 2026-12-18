@@ -716,10 +716,12 @@ microG будет автоматически запускаться в фоно�
     <string name="welcome_to_gstore">Добро пожаловать в GStore</string>
     <string name="welcome_dont_show_again">Больше не показывать это</string>
     <string name="welcome_continue">Понял, продолжить</string>
-    <string name="install_action_title">Принять?</string>
-    <string name="install_action_message">Это приложение будет изменено для добавления совместимости с MicroG.</string>
+    <string name="install_action_title">Варианты установки</string>
+    <string name="install_action_message">Выберите установку исправленного или оригинального приложения.</string>
     <string name="install_action_accept">Принять</string>
     <string name="install_action_always">Всегда</string>
+    <string name="install_action_patch">Исправлен</string>
+    <string name="install_action_original">Оригинал</string>
     <string name="morphe_patches_unavailable">Внедрите официальные патчи moprhe, если они доступны, например: YouTube</string>
     <string name="force_update_description">Обязательно обновлять все приложения</string>
     <string name="force_update_title">Принудительное обновление</string>

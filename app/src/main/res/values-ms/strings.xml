@@ -712,10 +712,12 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="welcome_to_gstore">Selamat Datang di GStore</string>
     <string name="welcome_dont_show_again">Jangan tunjukkan ini lagi</string>
     <string name="welcome_continue">Baiklah, teruskan</string>
-    <string name="install_action_title">Terima?</string>
-    <string name="install_action_message">Aplikasi ini akan diubah untuk menambahkan kepatuhan kepada MicroG.</string>
+    <string name="install_action_title">Pilihan pemasangan</string>
+    <string name="install_action_message">Pilih sama ada memasang aplikasi yang diperbaiki atau asal.</string>
     <string name="install_action_accept">Terima</string>
     <string name="install_action_always">Selalu</string>
+    <string name="install_action_patch">Dipatuk</string>
+    <string name="install_action_original">Asli</string>
     <string name="morphe_patches_unavailable">Tetapkan rasmi tapak moprhe jika tersedia, contohnya: Youtube</string>
     <string name="force_update_description">Memaksa semua aplikasi untuk dikemas kini</string>
     <string name="force_update_title">Dikemas kini secara paksa</string>

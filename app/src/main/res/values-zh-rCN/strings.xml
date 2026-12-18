@@ -712,10 +712,12 @@
     <string name="welcome_to_gstore">欢迎使用 GStore</string>
     <string name="welcome_dont_show_again">不再显示此提示</string>
     <string name="welcome_continue">明白了，继续</string>
-    <string name="install_action_title">接受？</string>
-    <string name="install_action_message">此应用将进行修改以添加 MicroG 兼容性。</string>
+    <string name="install_action_title">安装选项</string>
+    <string name="install_action_message">请选择安装修补版还是原版应用？</string>
     <string name="install_action_accept">接受</string>
     <string name="install_action_always">始终</string>
+    <string name="install_action_patch">已修复</string>
+    <string name="install_action_original">原始版本</string>
     <string name="morphe_patches_unavailable">如有官方 MorphE 补丁，请实施（例如：YouTube）</string>
     <string name="force_update_description">强制所有应用更新</string>
     <string name="force_update_title">强制更新</string>

@@ -713,10 +713,12 @@
     <string name="welcome_to_gstore">مرحبًا بك في GStore</string>
     <string name="welcome_dont_show_again">لا تظهر هذه مرة أخرى</string>
     <string name="welcome_continue">حسناً، استمر</string>
-    <string name="install_action_title">تقبل؟</string>
-    <string name="install_action_message">سيتم تعديل هذا التطبيق لإضافة توافق مع MicroG.</string>
+    <string name="install_action_title">خيارات التثبيت</string>
+    <string name="install_action_message">اختر ما إذا كنت تريد تثبيت التطبيق المُعدّل أو الأصلي.</string>
     <string name="install_action_accept">تقبل</string>
     <string name="install_action_always">دائمًا</string>
+    <string name="install_action_patch">مُصلَح</string>
+    <string name="install_action_original">أصلي</string>
     <string name="morphe_patches_unavailable">تطبيق موبره الرسمي إذا توفر، مثل يوتيوب</string>
     <string name="force_update_description">جعل جميع التطبيقات إجبارية على التحديث</string>
     <string name="force_update_title">تحديث تلقائي</string>

@@ -716,10 +716,12 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="welcome_to_gstore">Chào mừng đến với GStore</string>
     <string name="welcome_dont_show_again">Không hiển thị lại lần sau</string>
     <string name="welcome_continue">Được rồi, tiếp tục</string>
-    <string name="install_action_title">Cho phép?</string>
-    <string name="install_action_message">Ứng dụng này sẽ được chỉnh sửa để thêm khả năng tương thích với MicroG.</string>
+    <string name="install_action_title">Tùy chọn cài đặt</string>
+    <string name="install_action_message">Chọn để cài bản vá hoặc bản gốc.</string>
     <string name="install_action_accept">Cho phép</string>
     <string name="install_action_always">Luôn luôn</string>
+    <string name="install_action_patch">Đã sửa</string>
+    <string name="install_action_original">Gốc ban đầu</string>
     <string name="morphe_patches_unavailable">Tri áp dụng các bản vá chính thức của moprhe nếu có sẵn, ví dụ: Youtube</string>
     <string name="force_update_description">Bắt buộc tất cả ứng dụng phải cập nhật</string>
     <string name="force_update_title">Cập nhật bắt buộc</string>
