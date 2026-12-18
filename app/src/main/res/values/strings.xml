@@ -779,10 +779,12 @@
     <string name="welcome_to_gstore">Welcome to GStore</string>
     <string name="welcome_dont_show_again">Don\'t show this again</string>
     <string name="welcome_continue">Got it, continue</string>
-    <string name="install_action_title">Accept?</string>
-    <string name="install_action_message">This app will be modified to add MicroG compatibility.</string>
+    <string name="install_action_title">Install options</string>
+    <string name="install_action_message">Choose whether to install the patched or original app.</string>
     <string name="install_action_accept">Accept</string>
     <string name="install_action_always">Always</string>
+    <string name="install_action_patch">Patched</string>
+    <string name="install_action_original">Original</string>
     <string name="morphe_patches_unavailable">Implement official moprhe patches if available eg: Youtube</string>
     <string name="force_update_description">Make all apps force to update</string>
     <string name="force_update_title">Force update</string>

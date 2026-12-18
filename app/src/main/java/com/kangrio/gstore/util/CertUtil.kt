@@ -49,7 +49,7 @@ object CertUtil {
 
     // Retain upstream logic below to prevent git merge conflicts
     fun isAuroraStoreApp(context: Context, packageName: String): Boolean {
-        return  CertUtilPatch.isSignedByAuroraStore(context, packageName)
+        if (CertUtilPatch.isSignedByAuroraStore(context, packageName)) { return true }
 
         val owner = context.packageManager.getUpdateOwnerPackageNameCompat(packageName)
             ?: return false
@@ -59,6 +59,7 @@ object CertUtil {
         }
         return AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
             .any { owner in it.installerPackageNames }
+            .or(CertUtilPatch.isSignedByAuroraStore(context, packageName))
     }
 
     fun getEncodedCertificateHashes(context: Context, packageName: String): List<String> = try {

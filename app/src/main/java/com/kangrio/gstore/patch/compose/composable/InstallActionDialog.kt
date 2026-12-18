@@ -23,32 +23,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.aurora.gplayapi.model.App
 import com.kangrio.gstore.R
-import androidx.compose.ui.res.stringResource
+import com.kangrio.gstore.patch.ConstantsPatch
+import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.util.Preferences
 
 object InstallActionDialog {
-    private const val PREFERENCES_ALWAYS_ACCEPT_MODIFY = "PREFERENCES_ALWAYS_ACCEPT_MODIFY"
     private var showAcceptDialog by mutableStateOf(false)
     private var showDialog = true
     private var requestedApp: App? = null
     private var accountId: String? = null
 
-    private fun isShouldShow(context: Context): Boolean {
-        val alwaysAccept = Preferences.getBoolean(
-            context,
-            PREFERENCES_ALWAYS_ACCEPT_MODIFY,
-            false
-        )
-        return showDialog && !alwaysAccept
-    }
-
     fun showDialog(context: Context, app: App, accountId: String? = null): Boolean {
-        if (!isShouldShow(context)) {
-            return false
-        }
+        if (!showDialog || PackageUtil.isInstalled(context, app.packageName)) return false
         showAcceptDialog = true
         this.requestedApp = app
         this.accountId = accountId
@@ -60,15 +50,21 @@ object InstallActionDialog {
         onAccept: (App, Boolean, String?) -> Unit = { _, _, _ -> }
     ) {
         if (!showAcceptDialog || !showDialog) return
+        val context = LocalContext.current
 
-        fun accept() {
+        fun choose(isPatch: Boolean) {
+            val packageName = requestedApp!!.packageName
+            val choices = Preferences.getStringSet(context, ConstantsPatch.PREFERENCE_INSTALL_OPTIONS)
+                .filterNot { it.substringBefore(':') == packageName }
+                .toMutableSet()
+            choices += "$packageName:$isPatch"
+            Preferences.putStringSet(context, ConstantsPatch.PREFERENCE_INSTALL_OPTIONS, choices)
             showDialog = false
             showAcceptDialog = false
             onAccept(requestedApp!!, false, accountId)
             showDialog = true
         }
 
-        val context = LocalContext.current
         AlertDialog(
             onDismissRequest = {
                 showAcceptDialog = false
@@ -97,24 +93,19 @@ object InstallActionDialog {
 
                         FilledTonalButton(
                             onClick = {
-                                accept()
+                                choose(false)
                             }
                         ) {
-                            Text(stringResource(R.string.install_action_accept))
+                            Text(stringResource(R.string.install_action_original))
                         }
                         Spacer(Modifier.width(8.dp))
 
                         Button(
                             onClick = {
-                                Preferences.putBoolean(
-                                    context,
-                                    PREFERENCES_ALWAYS_ACCEPT_MODIFY,
-                                    true
-                                )
-                                accept()
+                                choose(true)
                             }
                         ) {
-                            Text(stringResource(R.string.install_action_always))
+                            Text(stringResource(R.string.install_action_patch))
                         }
                     }
                 }

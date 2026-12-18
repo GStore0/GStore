@@ -54,7 +54,7 @@ import com.kangrio.gstore.data.room.download.DownloadDao
 import com.kangrio.gstore.module.NoAuth
 import com.kangrio.gstore.util.BsPatch
 import com.kangrio.extensions.toast
-import com.kangrio.gstore.patch.util.Patcher
+import com.kangrio.gstore.patch.data.work.GDownloadWorker
 import com.kangrio.gstore.util.CertUtil
 import com.kangrio.gstore.util.FrostingVerifier
 import com.kangrio.gstore.util.NotificationUtil
@@ -348,7 +348,7 @@ class DownloadWorker @AssistedInject constructor(
         }
 
         try {
-            startPatch(download)
+            GDownloadWorker.startPatch(context, download)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to start patching ${download.packageName}", e)
             return onFailure(e)
@@ -1170,16 +1170,5 @@ class DownloadWorker @AssistedInject constructor(
         val all = accountRepository.getAll()
         all.forEach { authProvider.refresh(it.id, null).isFailure }
         authProvider.syncDefaultToPrefs()
-    }
-
-    private suspend fun startPatch(download: Download) {
-        withContext(Dispatchers.IO) {
-            if (download.packageName == context.packageName) return@withContext
-
-            val apksFile: List<File> = PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode).listFiles()!!.toList()
-            Patcher(context, apksFile).use { patcher ->
-                patcher.startWithReplace()
-            }
-        }
     }
 }

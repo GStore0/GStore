@@ -30,9 +30,9 @@ object PackageUtilPatch {
     fun getPatchVersionCode(context: Context, packageName: String): Int {
         try {
             val packageInfo = PackageUtil.getPackageInfo(context, packageName, PackageManager.GET_META_DATA)
-            return packageInfo.applicationInfo?.metaData?.getInt(ConstantsPatch.META_DATA_PATCH_VERSION_CODE, Int.MIN_VALUE) ?: Int.MIN_VALUE
+            return packageInfo.applicationInfo?.metaData?.getInt(ConstantsPatch.META_DATA_PATCH_VERSION_CODE, Int.MAX_VALUE) ?: Int.MAX_VALUE
         } catch (_: Throwable) {
-            return Int.MIN_VALUE
+            return Int.MAX_VALUE
         }
     }
 

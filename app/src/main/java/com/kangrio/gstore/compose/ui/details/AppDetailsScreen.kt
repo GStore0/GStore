@@ -450,7 +450,7 @@ private fun ScreenContentApp(
                 isChecking = false
                 showExtraPane(ExtraScreen.MicroG)
             } else {
-                if (InstallActionDialog.showDialog(context, app, accountId)) {
+                if (InstallActionDialog.showDialog(context, requestedApp, accountId)) {
                     return
                 }
                 if (accountId != null) {
