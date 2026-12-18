@@ -122,6 +122,7 @@ import com.kangrio.gstore.util.StorageUtil
 import com.kangrio.gstore.viewmodel.details.AppDetailsViewModel
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.kangrio.gstore.patch.compose.composable.InstallActionDialog
+import com.kangrio.gstore.patch.compose.ui.details.GAppDetailsScreen
 import com.kangrio.gstore.patch.compose.composable.PatchProgressDialog
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -699,6 +700,10 @@ private fun ScreenContentApp(
                             state = state,
                             onNavigateToDetailsDevProfile = { showExtraPane(Screen.DevProfile(it)) }
                         )
+                    }
+
+                    item {
+                        GAppDetailsScreen.InstallationStatus(app.packageName)
                     }
 
                     item {
