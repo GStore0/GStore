@@ -713,7 +713,7 @@ Lütfen not edin ki, GStore nun Google, Google Play, GStore üzerinden indirilen
     <string name="welcome_dont_show_again">Bunu tekrar gösterme</string>
     <string name="welcome_continue">Tamam, devam et</string>
     <string name="install_action_title">Yükleme seçenekleri</string>
-    <string name="install_action_message">Düzeltmeli mi yoksa orijinal mi yükleyileceğini seçin.</string>
+    <string name="install_action_message">Hangı sürümü yükleyeceğinizi seçin:\n\nOrijinal: Değiştirilmemiş uygulamayı yükler\nPatched: microG desteğini etkinleştirir</string>
     <string name="install_action_accept">Kabul et</string>
     <string name="install_action_always">Her zaman</string>
     <string name="install_action_patch">Düzeltilmiş</string>

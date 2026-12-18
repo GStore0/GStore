@@ -711,7 +711,7 @@
     <string name="welcome_dont_show_again">またこの表示を表示しないでください</string>
     <string name="welcome_continue">承知しました、続行します</string>
     <string name="install_action_title">インストールオプション</string>
-    <string name="install_action_message">パッチ済みアプリまたは元々のアプリをインストールするか選択してください。</string>
+    <string name="install_action_message">インストールするバージョンを選択してください：\n\nオリジナル：未修正アプリをインストールします\nパッチ済み：microG サポートを有効にします</string>
     <string name="install_action_accept">承認</string>
     <string name="install_action_always">常に</string>
     <string name="install_action_patch">パッチ済み</string>

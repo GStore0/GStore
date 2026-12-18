@@ -713,7 +713,7 @@ microG आपके ऐप्स को चलाने पर अपने प�
     <string name="welcome_dont_show_again">इसे फिर से दिखाएं नहीं</string>
     <string name="welcome_continue">हाँ, आगे बढ़ें</string>
     <string name="install_action_title">सिद्धता विकल्प</string>
-    <string name="install_action_message">पॉचेड या मूल ऐप इंस्टॉल करें।</string>
+    <string name="install_action_message">कौन सा संस्करण इंस्टॉल करें:\n\nमूल: अनमोडिफाइड ऐप इंस्टॉल करता है\nपैच्ड: microG सपोर्ट सक्रिय करता है</string>
     <string name="install_action_accept">स्वीकार करें</string>
     <string name="install_action_always">हमेशा</string>
     <string name="install_action_patch">पॉचेड</string>

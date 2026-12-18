@@ -714,7 +714,7 @@
     <string name="welcome_dont_show_again">لا تظهر هذه مرة أخرى</string>
     <string name="welcome_continue">حسناً، استمر</string>
     <string name="install_action_title">خيارات التثبيت</string>
-    <string name="install_action_message">اختر ما إذا كنت تريد تثبيت التطبيق المُعدّل أو الأصلي.</string>
+    <string name="install_action_message">اختر الإصدار الذي تريد تثبيته:\n\nالأصلي: تثبيت التطبيق دون تعديلات\nالمُعدّل: تمكين دعم microG</string>
     <string name="install_action_accept">تقبل</string>
     <string name="install_action_always">دائمًا</string>
     <string name="install_action_patch">مُصلَح</string>

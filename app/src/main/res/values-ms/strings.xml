@@ -713,7 +713,7 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="welcome_dont_show_again">Jangan tunjukkan ini lagi</string>
     <string name="welcome_continue">Baiklah, teruskan</string>
     <string name="install_action_title">Pilihan pemasangan</string>
-    <string name="install_action_message">Pilih sama ada memasang aplikasi yang diperbaiki atau asal.</string>
+    <string name="install_action_message">Pilih versi untuk dipasang:\n\nAsli: Memasang aplikasi tidak diubah\nDiperbaiki: Mengaktifkan sokongan microG</string>
     <string name="install_action_accept">Terima</string>
     <string name="install_action_always">Selalu</string>
     <string name="install_action_patch">Dipatuk</string>

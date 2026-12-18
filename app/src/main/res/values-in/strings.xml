@@ -713,7 +713,7 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="welcome_dont_show_again">Jangan tampilkan lagi</string>
     <string name="welcome_continue">Baik, lanjutkan</string>
     <string name="install_action_title">Opsi instalasi</string>
-    <string name="install_action_message">Pilih menginstal aplikasi diperbaiki atau asli.</string>
+    <string name="install_action_message">Pilih versi yang akan diinstal:\n\nAsli: Menginstal aplikasi tidak dimodifikasi\nPatched: Mendukung microG</string>
     <string name="install_action_accept">Terima</string>
     <string name="install_action_always">Selalu</string>
     <string name="install_action_patch">Diperbaiki</string>

@@ -717,7 +717,7 @@ microG будет автоматически запускаться в фоно�
     <string name="welcome_dont_show_again">Больше не показывать это</string>
     <string name="welcome_continue">Понял, продолжить</string>
     <string name="install_action_title">Варианты установки</string>
-    <string name="install_action_message">Выберите установку исправленного или оригинального приложения.</string>
+    <string name="install_action_message">Выберите версию для установки:\n\nОригинал: Устанавливает неизменное приложение\nПатч: Включает поддержку microG</string>
     <string name="install_action_accept">Принять</string>
     <string name="install_action_always">Всегда</string>
     <string name="install_action_patch">Исправлен</string>

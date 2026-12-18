@@ -350,7 +350,7 @@
     <string name="title_search_results">ผลลัพธ์การค้นหา</string>
     <string name="title_updates">อัปเดต</string>
     <string name="title_advanced">ขั้นสูง</string>
-    <string name="title_manual_download">ดาวน์โหลดแบบแมนนวล</string>
+    <string name="title_manual_download">แมนนวล</string>
     <string name="toast_anonymous_restriction">ไม่สามารถใช้งานบนบัญชีที่ไม่ระบุตัวตน</string>
     <string name="toast_apk_blacklisted">ถูกบล็อก</string>
     <string name="toast_apk_whitelisted">ได้รับการอนุมัติ</string>
@@ -712,7 +712,7 @@
     <string name="welcome_dont_show_again">อย่าแสดงอีกครั้ง</string>
     <string name="welcome_continue">ตกลง</string>
     <string name="install_action_title">ตัวเลือกการติดตั้ง</string>
-    <string name="install_action_message">เลือกให้ติดตั้งแอปที่แก้ไขหรือต้นฉบับ</string>
+    <string name="install_action_message">เลือกเวอร์ชันที่จะติดตั้ง:\n\nต้นฉบับ: ติดตั้งแอปที่ไม่ได้แก้ไข\nแพตช์: เปิดใช้งานการรองรับ microG</string>
     <string name="install_action_accept">ยอมรับ</string>
     <string name="install_action_always">เสมอ</string>
     <string name="install_action_patch">แก้ไขแล้ว</string>

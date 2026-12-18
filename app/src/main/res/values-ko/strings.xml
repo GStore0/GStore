@@ -717,7 +717,7 @@ microG 는 Google 모바일 서비스를 의존하는 앱을 열 때 자동으�
     <string name="welcome_dont_show_again">다시 표시하지 않음</string>
     <string name="welcome_continue">알겠습니다, 계속합니다</string>
     <string name="install_action_title">설치 옵션을 선택하세요</string>
-    <string name="install_action_message">패치되거나 원본 앱을 설치할지 선택하세요</string>
+    <string name="install_action_message">설치할 버전을 선택하세요:\n\n원본: 수정되지 않은 앱 설치\n패치: microG 지원 활성화</string>
     <string name="install_action_accept">수락</string>
     <string name="install_action_always">항상</string>
     <string name="install_action_patch">수정됨</string>

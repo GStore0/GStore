@@ -713,7 +713,7 @@
     <string name="welcome_dont_show_again">不再顯示此訊息</string>
     <string name="welcome_continue">知道了，繼續</string>
     <string name="install_action_title">安裝選項</string>
-    <string name="install_action_message">選擇是否安裝修復版或原版應用程式。</string>
+    <string name="install_action_message">選擇要安裝的版本：\n\n原始版本：安裝未修改的應用程式\n修復版：啟用 microG 支援</string>
     <string name="install_action_accept">接受</string>
     <string name="install_action_always">一律</string>
     <string name="install_action_patch">已修復</string>

@@ -780,7 +780,7 @@
     <string name="welcome_dont_show_again">Don\'t show this again</string>
     <string name="welcome_continue">Got it, continue</string>
     <string name="install_action_title">Install options</string>
-    <string name="install_action_message">Choose whether to install the patched or original app.</string>
+    <string name="install_action_message">Choose which version to install:\n\nOriginal: Installs the unmodified app\nPatched: Enables microG support</string>
     <string name="install_action_accept">Accept</string>
     <string name="install_action_always">Always</string>
     <string name="install_action_patch">Patched</string>
