@@ -532,7 +532,7 @@ object GMainScreen {
         val context = LocalContext.current
 
         var enabledMorphe by remember {
-            mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, false))
+            mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, true))
         }
 
         Box (
