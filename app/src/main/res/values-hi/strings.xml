@@ -746,4 +746,5 @@ microG आपके ऐप्स को चलाने पर अपने प�
     <string name="patched_installing">पेचिंग पूरा हो गया, इंस्टॉल कर रहा है… %1$s</string>
     <string name="file_manager_required">फ़ाइल मैनेजर की आवश्यकता है</string>
     <string name="file_manager_message">इस उपकरण पर कोई फ़ाइल मैनेजर ऐप नहीं मिला। फ़ाइलें चुनने या सेव करने के लिए एक फ़ाइल मैनेजर इंस्टॉल करें।</string>
+    <string name="morphe_patches_description">यदि आपके पास YouTube Premium नहीं है तो इसे सक्षम करें</string>
 </resources>

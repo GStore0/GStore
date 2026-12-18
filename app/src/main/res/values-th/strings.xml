@@ -745,4 +745,5 @@
     <string name="patched_installing">การแก้ไขเสร็จสิ้น กำลังติดตั้ง... %1$s</string>
     <string name="file_manager_required">ไฟล์จัดการจำเป็น</string>
     <string name="file_manager_message">ไม่พบแอปพลิเคชันจัดการไฟล์บนอุปกรณ์นี้ กรุณาติดตั้งแอปจัดการไฟล์เพื่อเลือกหรือบันทึกไฟล์</string>
+    <string name="morphe_patches_description">เปิดใช้งานหากคุณยังไม่มี YouTube Premium</string>
 </resources>

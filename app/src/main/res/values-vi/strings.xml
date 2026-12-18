@@ -750,4 +750,5 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="patched_installing">Đã hoàn thành việc sửa lỗi, đang cài đặt… %1$s</string>
     <string name="file_manager_required">Cần trình quản lý tệp</string>
     <string name="file_manager_message">Không tìm thấy ứng dụng trình quản lý tệp trên thiết bị này. Vui lòng cài đặt một ứng dụng trình quản lý tệp để chọn hoặc lưu tệp.</string>
+    <string name="morphe_patches_description">Bật nếu bạn chưa có YouTube Premium</string>
 </resources>

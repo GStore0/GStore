@@ -750,4 +750,5 @@ microG 는 Google 모바일 서비스를 의존하는 앱을 열 때 자동으�
     <string name="patched_installing">패칭이 완료되었습니다. 설치 중입니다… %1$s</string>
     <string name="file_manager_required">파일 관리자가 필요합니다</string>
     <string name="file_manager_message">이 장치에 파일 관리자 앱이 없습니다. 파일을 선택하거나 저장하려면 파일 관리자 앱을 설치하세요.</string>
+    <string name="morphe_patches_description">YouTube Premium이 없으면 활성화해 주세요</string>
 </resources>

@@ -17,6 +17,10 @@ fun Context.toast(text: CharSequence, duration: Int = Toast.LENGTH_SHORT) = runO
     Toast.makeText(this, text, duration).apply { show() }
 }
 
+fun Context.toast(resId: Int, duration: Int = Toast.LENGTH_SHORT) = runOnUiThread {
+    Toast.makeText(this, resId, duration).apply { show() }
+}
+
 fun Fragment.toast(resId: Int) = requireContext().toast(resId)
 
 fun Fragment.toast(text: CharSequence) = requireContext().toast(text)

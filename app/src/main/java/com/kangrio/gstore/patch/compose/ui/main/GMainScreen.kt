@@ -11,11 +11,13 @@ import android.content.Context
 import android.net.Uri
 import android.text.format.Formatter
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +36,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,9 +47,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -61,12 +66,14 @@ import com.kangrio.gstore.data.event.InstallerEvent
 import com.kangrio.gstore.data.installer.AppInstaller
 import com.kangrio.gstore.data.room.download.Download
 import com.kangrio.gstore.data.room.suite.ExternalApk
+import com.kangrio.gstore.patch.ConstantsPatch
 import com.kangrio.gstore.patch.compose.composable.PatchProgressDialog
 import com.kangrio.gstore.patch.extensions.keepReadPermission
 import com.kangrio.gstore.patch.extensions.queryDisplayName
 import com.kangrio.gstore.patch.util.Patcher
 import com.kangrio.gstore.util.NotificationUtil
 import com.kangrio.gstore.util.PackageUtil
+import com.kangrio.gstore.util.Preferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
@@ -88,6 +95,36 @@ object GMainScreen {
 
     fun onExternalFileSelected(uri: Uri?) {
         externalFileUri = uri
+    }
+
+    fun updatePatchingApp(patching: Boolean, packageName: String, displayName: String, state: InstallerEvent?) {
+        isPatching = patching
+        patchingApp = PatchingApp(packageName, displayName, state)
+    }
+
+    private fun onFileSelected(
+        context: Context,
+        appInstaller: AppInstaller,
+        apkFiles: List<File>,
+        externalApk: ExternalApk,
+        onStateChanged: (String) -> Unit
+    ) {
+        AuroraApp.scope.launch(Dispatchers.IO) {
+            try {
+                updatePatchingApp(true, externalApk.packageName, externalApk.displayName, null)
+                Patcher(context, apkFiles).use { patcher ->
+                    patcher.startWithReplace()
+                }
+
+                val download = Download.fromExternalApk(externalApk)
+                appInstaller.getPreferredInstaller(true).install(download)
+            } catch (e: Exception) {
+                onStateChanged("Patching failed: ${e.message}")
+                context.toast(context.getString(R.string.patch_failed, e.message))
+                Log.e("onFileSelected", "Failed to process selected file", e)
+                updatePatchingApp(false, "", "", null)
+            }
+        }
     }
 
     @Composable
@@ -490,33 +527,38 @@ object GMainScreen {
         }
     }
 
-    fun updatePatchingApp(patching: Boolean, packageName: String, displayName: String, state: InstallerEvent?) {
-        isPatching = patching
-        patchingApp = PatchingApp(packageName, displayName, state)
-    }
+    @Composable
+    fun MorpheSwitch() {
+        val context = LocalContext.current
 
-    private fun onFileSelected(
-        context: Context,
-        appInstaller: AppInstaller,
-        apkFiles: List<File>,
-        externalApk: ExternalApk,
-        onStateChanged: (String) -> Unit
-    ) {
-        AuroraApp.scope.launch(Dispatchers.IO) {
-            try {
-                updatePatchingApp(true, externalApk.packageName, externalApk.displayName, null)
-                Patcher(context, apkFiles).use { patcher ->
-                    patcher.startWithReplace()
+        var enabledMorphe by remember {
+            mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, false))
+        }
+
+        Box (
+            modifier = Modifier
+                .requiredSize(54.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.title_morphe),
+                modifier = Modifier.align(Alignment.BottomCenter),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Switch(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .graphicsLayer {
+                        scaleX = 0.75f
+                        scaleY = 0.75f
+                    },
+                checked = enabledMorphe,
+                onCheckedChange = {
+                    enabledMorphe = it
+                    Preferences.putBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, it)
+                    context.toast(R.string.morphe_patches_description, Toast.LENGTH_LONG)
                 }
-
-                val download = Download.fromExternalApk(externalApk)
-                appInstaller.getPreferredInstaller(true).install(download)
-            } catch (e: Exception) {
-                onStateChanged("Patching failed: ${e.message}")
-                context.toast(context.getString(R.string.patch_failed, e.message))
-                Log.e("onFileSelected", "Failed to process selected file", e)
-                updatePatchingApp(false, "", "", null)
-            }
+            )
         }
     }
 }

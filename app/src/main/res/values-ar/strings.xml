@@ -747,4 +747,5 @@
     <string name="patched_installing">تمت عملية التصحيح، جاري التثبيت… %1$s</string>
     <string name="file_manager_required">مدير الملفات مطلوب</string>
     <string name="file_manager_message">لم يتم العثور على تطبيق مدير ملفات على هذا الجهاز. يرجى تثبيت مدير ملفات لاختيار أو حفظ الملفات.</string>
+    <string name="morphe_patches_description">تفعيلها إذا لم تكن تمتلك اشتراك يوتيوب برو</string>
 </resources>

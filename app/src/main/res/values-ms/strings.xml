@@ -746,4 +746,5 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="patched_installing">Pembaikan selesai, sedang memasang… %1$s</string>
     <string name="file_manager_required">Pengurus fail diperlukan</string>
     <string name="file_manager_message">Tiada aplikasi pengurus fail yang ditemui pada peranti ini. Sila pasang aplikasi pengurus fail untuk memilih atau menyimpan fail.</string>
+    <string name="morphe_patches_description">Aktifkan jika anda tidak mempunyai YouTube Premium</string>
 </resources>

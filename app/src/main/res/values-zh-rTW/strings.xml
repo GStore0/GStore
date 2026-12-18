@@ -746,4 +746,5 @@
     <string name="patched_installing">修復完成，正在安裝… %1$s</string>
     <string name="file_manager_required">需要檔案總管</string>
     <string name="file_manager_message">此裝置上未找到檔案總管應用程式。請安裝檔案總管以選擇或儲存檔案。</string>
+    <string name="morphe_patches_description">若您尚未訂閱 YouTube Premium，請開啟此功能</string>
 </resources>

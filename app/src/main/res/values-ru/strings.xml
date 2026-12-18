@@ -750,4 +750,5 @@ microG будет автоматически запускаться в фоно�
     <string name="patched_installing">Завершено обновление, установка... %1$s</string>
     <string name="file_manager_required">Требуется файловый менеджер</string>
     <string name="file_manager_message">На этом устройстве не найдено приложение для управления файлами. Установите приложение для управления файлами, чтобы выбирать или сохранять файлы.</string>
+    <string name="morphe_patches_description">Включите, если у вас нет YouTube Premium</string>
 </resources>

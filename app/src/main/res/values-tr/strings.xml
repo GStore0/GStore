@@ -746,4 +746,5 @@ Lütfen not edin ki, GStore nun Google, Google Play, GStore üzerinden indirilen
     <string name="patched_installing">Düzeltme tamamlandı, yükleniyor… %1$s</string>
     <string name="file_manager_required">Dosya yöneticisi gerekli</string>
     <string name="file_manager_message">Bu cihazda dosya yöneticisi uygulaması bulunamadı. Dosya seçmek veya kaydetmek için bir dosya yöneticisi uygulaması yükleyin.</string>
+    <string name="morphe_patches_description">YouTube Premium e sahip değilse etkinleştir</string>
 </resources>

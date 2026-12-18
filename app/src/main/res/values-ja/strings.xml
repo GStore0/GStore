@@ -744,4 +744,5 @@
     <string name="patched_installing">パッチング完了、インストール中...：%1$s</string>
     <string name="file_manager_required">ファイルマネージャーが必要です</string>
     <string name="file_manager_message">このデバイスにはファイルマネージャーアプリが見つかりませんでした。ファイルを選択・保存するために、ファイルマネージャーをインストールしてください。</string>
+    <string name="morphe_patches_description">YouTube Premium を使えない場合は有効化してください</string>
 </resources>

@@ -228,6 +228,7 @@ fun MainScreen(
                 title = stringResource(MainTab.entries[pagerState.currentPage].labelRes),
                 showNavigationIcon = false,
                 actions = {
+                    GMainScreen.MorpheSwitch()
                     IconButton(onClick = { onNavigateTo(Destination.Notifications) }) {
                         BadgedBox(
                             badge = {

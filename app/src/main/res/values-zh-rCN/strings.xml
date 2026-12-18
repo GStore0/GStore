@@ -746,4 +746,5 @@
     <string name="patched_installing">修补完成，正在安装… %1$s</string>
     <string name="file_manager_required">需要文件管理器</string>
     <string name="file_manager_message">此设备上未找到文件管理器应用程序。请安装一个文件管理器以选择或保存文件。</string>
+    <string name="morphe_patches_description">若您未订阅 YouTube Premium，请在此开启</string>
 </resources>

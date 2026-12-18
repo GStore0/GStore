@@ -746,4 +746,5 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="patched_installing">Perbaikan selesai, sedang menginstal… %1$s</string>
     <string name="file_manager_required">Diperlukan pengelola file</string>
     <string name="file_manager_message">Tidak ditemukan aplikasi pengelola file di perangkat ini. Silakan instal pengelola file untuk memilih atau menyimpan file.</string>
+    <string name="morphe_patches_description">Aktifkan jika belum punya YouTube Premium</string>
 </resources>
