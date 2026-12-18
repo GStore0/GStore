@@ -10,6 +10,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import android.util.Log
 import androidx.core.net.toUri
 import androidx.core.graphics.drawable.toBitmap
@@ -152,16 +153,55 @@ object ExternalApkHandler {
                 && !apkModule.getAndroidManifest().isSplit()
     }
 
+    private fun copyUriToFile(
+        context: Context,
+        uri: Uri,
+        destination: File,
+        onProgress: (Int) -> Unit
+    ) {
+        val totalBytes = context.contentResolver
+            .query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)
+            ?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getLong(0) else -1L
+            } ?: -1L
+
+        val input = context.contentResolver.openInputStream(uri)
+            ?: throw IllegalStateException("Unable to open input stream for $uri")
+
+        input.buffered().use { src ->
+            destination.outputStream().buffered().use { out ->
+                val buffer = ByteArray(8192)
+                var copiedBytes = 0L
+                var lastPercent = -1
+
+                while (true) {
+                    val bytes = src.read(buffer)
+                    if (bytes == -1) break
+
+                    out.write(buffer, 0, bytes)
+                    copiedBytes += bytes
+
+                    if (totalBytes > 0) {
+                        val percent = (copiedBytes * 100 / totalBytes).toInt()
+
+                        if (percent != lastPercent) {
+                            lastPercent = percent
+                            onProgress(percent)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     fun extractToDownload(context: Context, uri: Uri, onEach: (String) -> Unit): List<File> {
         val outDir = File(context.cacheDir, EXTERNAL_FILE_PATCH_DIR)
             .apply { deleteRecursively(); mkdirs() }
         val tempZip = File.createTempFile("archive_", ".zip", context.cacheDir)
 
         try {
-            val input = context.contentResolver.openInputStream(uri)
-                ?: throw IllegalStateException("Unable to open input stream for $uri")
-            input.buffered().use { src ->
-                tempZip.outputStream().buffered().use { out -> src.copyTo(out) }
+            copyUriToFile(context, uri, tempZip) { percent ->
+                onEach("Reading archive ($percent%)")
             }
 
             ZipFile(tempZip).use { zip ->
@@ -184,7 +224,7 @@ object ExternalApkHandler {
                             outFile.outputStream().buffered().use { out -> src.copyTo(out) }
                         }
                         apkFiles += outFile
-                        onEach(name)
+                        onEach("Extracting $name")
                     }
                 }
 
