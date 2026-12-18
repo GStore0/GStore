@@ -287,6 +287,11 @@ class PlayWebViewHolder @Inject constructor() {
             true
         }.getOrDefault(false)
 
+    fun destroy() {
+        _webView?.destroy()
+        _webView = null
+    }
+
     fun getWebView(context: Context): WebView {
         if (_webView != null) return _webView!!
         ensureUpgradedWebView(context)

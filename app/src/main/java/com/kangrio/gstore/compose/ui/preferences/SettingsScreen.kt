@@ -44,6 +44,7 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
     val context = LocalContext.current
     var useMorphePatches by remember { mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, true)) }
     var forceUpdatable by remember { mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.PREFERENCE_UPDATES_FORCE, false)) }
+    var enablePlayTab by remember { mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.PREFERENCE_ENABLE_PLAY_TAB, false)) }
 
     Scaffold(
         topBar = {
@@ -163,6 +164,27 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
                         )
                     },
                     headlineContent = { Text(stringResource(R.string.title_security)) }
+                )
+            }
+            item {
+                ListItem(
+                    modifier = Modifier.clickable { context.toast(R.string.enable_play_tab_description) },
+                    leadingContent = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_play_store),
+                            contentDescription = null
+                        )
+                    },
+                    headlineContent = { Text(stringResource(R.string.title_playstore)) },
+                    trailingContent = {
+                        Switch(
+                            checked = enablePlayTab,
+                            onCheckedChange = {
+                                Preferences.putBoolean(context, ConstantsPatch.PREFERENCE_ENABLE_PLAY_TAB, it)
+                                enablePlayTab = it
+                            }
+                        )
+                    }
                 )
             }
             item {

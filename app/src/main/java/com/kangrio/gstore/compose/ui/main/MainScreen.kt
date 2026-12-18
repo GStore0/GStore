@@ -60,6 +60,7 @@ import com.kangrio.gstore.data.model.PermissionType
 import com.kangrio.gstore.data.model.StorageRequirement
 import com.kangrio.gstore.data.providers.PermissionProvider.Companion.isGranted
 import com.kangrio.gstore.data.room.update.Update
+import com.kangrio.gstore.patch.ConstantsPatch
 import com.kangrio.gstore.patch.compose.composable.WelcomeDialog
 import com.kangrio.gstore.patch.compose.ui.main.GMainScreen
 import com.kangrio.gstore.patch.compose.ui.playstore.PlayStoreScreen
@@ -125,6 +126,15 @@ fun MainScreen(
     val checkingJobs = remember { mutableStateMapOf<String, Job>() }
 
     val playWebViewHolder = remember { mainViewModel.playWebViewHolder }
+    var enabledPlayStore by remember {
+        mutableStateOf(Preferences.getBoolean(context, ConstantsPatch.PREFERENCE_ENABLE_PLAY_TAB, false))
+    }
+
+    LaunchedEffect(enabledPlayStore) {
+        if (!enabledPlayStore) {
+            playWebViewHolder.destroy()
+        }
+    }
 
     LaunchedEffect(Unit) {
         AuroraApp.scope.launch {
@@ -261,6 +271,8 @@ fun MainScreen(
         bottomBar = {
             NavigationBar {
                 MainTab.entries.forEachIndexed { index, tab ->
+                    if (index == MainTab.PLAYSTORE.ordinal && !enabledPlayStore) return@forEachIndexed
+
                     NavigationBarItem(
                         selected = pagerState.currentPage == index,
                         onClick = {
@@ -363,7 +375,7 @@ fun MainScreen(
                         )
                     }
                     MainTab.PLAYSTORE -> {
-                        if (page == pagerState.currentPage) {
+                        if (page == pagerState.currentPage && enabledPlayStore) {
                             PlayStoreScreen(
                                 playWebViewHolder,
                                 onNavigateTo = ::handleNavigation

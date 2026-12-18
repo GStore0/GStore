@@ -790,6 +790,7 @@
     <string name="force_update_title">Force update</string>
     <string name="scroll_down">Scroll down</string>
     <string name="action_home">Home</string>
+    <string name="enable_play_tab_description">Enable or disable the Play Store tab</string>
 
     <!-- Installer -->
     <string name="pref_install_mode_adb">ADB installer</string>
