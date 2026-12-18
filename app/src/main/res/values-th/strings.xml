@@ -715,7 +715,7 @@
     <string name="install_action_message">เลือกเวอร์ชันที่จะติดตั้ง:\n\nต้นฉบับ: ติดตั้งแอปที่ไม่ได้แก้ไข\nแพตช์: เปิดใช้งานการรองรับ microG</string>
     <string name="install_action_accept">ยอมรับ</string>
     <string name="install_action_always">เสมอ</string>
-    <string name="install_action_patch">แก้ไขแล้ว</string>
+    <string name="install_action_patch">แพตช์</string>
     <string name="install_action_original">ต้นฉบับ</string>
     <string name="morphe_patches_unavailable">อัปเดตอย่างเป็นทางการของ moprhé หากมี เช่น YouTube</string>
     <string name="force_update_description">บังคับให้แอปทุกแอปอัปเดต</string>
