@@ -723,6 +723,7 @@
     <string name="force_update_title">強制更新</string>
     <string name="scroll_down">向下捲動</string>
     <string name="action_home">主畫面</string>
+    <string name="enable_play_tab_description">啟用或停用 Google Play 商店標籤頁</string>
     <string name="pref_install_mode_adb">ADB 安裝器</string>
     <string name="adb_installer_subtitle">使用本地 ADB daemon 進行安裝</string>
     <string name="adb_installer_desc">支援連接至 5555 端口的本地 ADB。不支援無線配對。</string>

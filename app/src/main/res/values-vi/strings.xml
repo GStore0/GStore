@@ -727,6 +727,7 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="force_update_title">Cập nhật bắt buộc</string>
     <string name="scroll_down">Cuộn xuống</string>
     <string name="action_home">Trang chủ</string>
+    <string name="enable_play_tab_description">Bật hoặc tắt tab Cửa hàng Google</string>
     <string name="pref_install_mode_adb">Trình cài đặt ADB</string>
     <string name="adb_installer_subtitle">Cài đặt bằng cách sử dụng trình quản lý ADB cục bộ</string>
     <string name="adb_installer_desc">Hỗ trợ kết nối ADB cục bộ trên cổng 5555. Không hỗ trợ ghép đôi không dây.</string>

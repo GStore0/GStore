@@ -723,6 +723,7 @@
     <string name="force_update_title">强制更新</string>
     <string name="scroll_down">向下滚动</string>
     <string name="action_home">主页</string>
+    <string name="enable_play_tab_description">启用或禁用 Google Play 商店标签页</string>
     <string name="pref_install_mode_adb">ADB 安装程序</string>
     <string name="adb_installer_subtitle">使用本地 ADB 守护进程进行安装</string>
     <string name="adb_installer_desc">支持本地 ADB 连接（端口 5555），不支持无线配对。</string>

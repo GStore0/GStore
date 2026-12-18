@@ -724,6 +724,7 @@
     <string name="force_update_title">تحديث تلقائي</string>
     <string name="scroll_down">التنقل للأسفل</string>
     <string name="action_home">الرئيسية</string>
+    <string name="enable_play_tab_description">تفعيل أو تعطيل تبويب متجر Google</string>
     <string name="pref_install_mode_adb">مُشغّل ADB</string>
     <string name="adb_installer_subtitle">تثبيت باستخدام خادم ADB المحلي</string>
     <string name="adb_installer_desc">دعم اتصالات محلية عبر ADB على المنافذ 5555. لا يدعم التوطين اللاسلكي.</string>

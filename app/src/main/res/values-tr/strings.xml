@@ -723,6 +723,7 @@ Lütfen not edin ki, GStore nun Google, Google Play, GStore üzerinden indirilen
     <string name="force_update_title">Güncelleme yap</string>
     <string name="scroll_down">Aşağı kaydır</string>
     <string name="action_home">Ana sayfa</string>
+    <string name="enable_play_tab_description">Play Store sekmesini aç/kapat</string>
     <string name="pref_install_mode_adb">ADB kurucusu</string>
     <string name="adb_installer_subtitle">Yerel ADB servisi kullanılarak yükleyin</string>
     <string name="adb_installer_desc">5555 numaralı portta yerel ADB bağlantılarını destekler. Kablosuz eşleştirme desteklenmez.</string>

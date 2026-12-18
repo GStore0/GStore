@@ -723,6 +723,7 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="force_update_title">Perbarui paksa</string>
     <string name="scroll_down">Gulir ke bawah</string>
     <string name="action_home">Beranda</string>
+    <string name="enable_play_tab_description">Aktifkan atau nonaktifkan tab Play Store</string>
     <string name="pref_install_mode_adb">Pemasang ADB</string>
     <string name="adb_installer_subtitle">Pasang menggunakan daemon ADB lokal</string>
     <string name="adb_installer_desc">Mendukung koneksi ADB lokal pada port 5555. Perpasangan nirkabel tidak didukung.</string>

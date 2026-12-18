@@ -727,6 +727,7 @@ microG 는 Google 모바일 서비스를 의존하는 앱을 열 때 자동으�
     <string name="force_update_title">강제 업데이트</string>
     <string name="scroll_down">아래로 스크롤</string>
     <string name="action_home">홈</string>
+    <string name="enable_play_tab_description">Play 스토어 탭 활성화 또는 비활성화</string>
     <string name="pref_install_mode_adb">ADB 설치기</string>
     <string name="adb_installer_subtitle">로컬 ADB 데몬을 사용하여 설치합니다.</string>
     <string name="adb_installer_desc">포트 5555 에서 로컬 ADB 연결을 지원합니다. 무선 페어링은 지원되지 않습니다.</string>

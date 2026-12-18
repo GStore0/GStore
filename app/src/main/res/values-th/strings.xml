@@ -722,6 +722,7 @@
     <string name="force_update_title">อัปเดตอัตโนมัติ</string>
     <string name="scroll_down">เลื่อนลงด้านล่าง</string>
     <string name="action_home">หน้าหลัก</string>
+    <string name="enable_play_tab_description">เปิดหรือปิดแท็บ Play Store</string>
     <string name="pref_install_mode_adb">ติดตั้งโปรแกรม ADB</string>
     <string name="adb_installer_subtitle">ติดตั้งโดยใช้ daemon ADB ที่อยู่ในเครื่อง</string>
     <string name="adb_installer_desc">รองรับการเชื่อมต่อแบบ local ADB บนพอร์ต 5555. การจับคู่แบบไร้สายไม่ได้รับการสนับสนุน.</string>

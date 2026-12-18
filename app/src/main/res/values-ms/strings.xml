@@ -723,6 +723,7 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="force_update_title">Dikemas kini secara paksa</string>
     <string name="scroll_down">Gulung ke bawah</string>
     <string name="action_home">Utama</string>
+    <string name="enable_play_tab_description">Aktifkan atau matikan tab Play Store</string>
     <string name="pref_install_mode_adb">Pemasang ADB</string>
     <string name="adb_installer_subtitle">Pasang menggunakan daemon ADB tempatan</string>
     <string name="adb_installer_desc">Mendukung sambungan ADB tempatan pada port 5555. Penjodohan wayarles tidak disokong.</string>

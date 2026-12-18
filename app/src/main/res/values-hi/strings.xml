@@ -723,6 +723,7 @@ microG आपके ऐप्स को चलाने पर अपने प�
     <string name="force_update_title">मजबूरी अपडेट</string>
     <string name="scroll_down">नीचे स्क्रॉल करें</string>
     <string name="action_home">होम</string>
+    <string name="enable_play_tab_description">Play Store टैब को चालू या बंद करें</string>
     <string name="pref_install_mode_adb">ADB इंस्टॉलर</string>
     <string name="adb_installer_subtitle">स्थानीय ADB डेमॉन का उपयोग करके इंस्टॉल करें</string>
     <string name="adb_installer_desc">पोर्ट 5555 पर स्थानीय ADB कनेक्शन समर्थित है। वायरलेस पेयरिंग समर्थित नहीं है।</string>
