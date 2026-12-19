@@ -125,7 +125,8 @@ class MicroGViewModel @Inject constructor(
         viewModelScope.launch {
             bundle.forEach { apk ->
                 val download = downloadHelper.getDownload(apk.packageName)
-                if (download?.status == DownloadStatus.COMPLETED && !isBundleApkInstalled(apk)) {
+                if (download?.status == DownloadStatus.COMPLETED ||
+                    download?.status == DownloadStatus.INSTALLED && !isBundleApkInstalled(apk)) {
                     downloadHelper.removeDownload(apk.packageName)
                 }
             }
