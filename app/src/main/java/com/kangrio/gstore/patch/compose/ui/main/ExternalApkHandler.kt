@@ -201,6 +201,14 @@ object ExternalApkHandler {
         }
     }
 
+    private fun getBufferSize(size: Long): Int = when {
+        size < 0 -> 64 * 1024
+        size < 1L * 1024 * 1024 -> 8 * 1024
+        size < 10L * 1024 * 1024 -> 64 * 1024
+        size < 100L * 1024 * 1024 -> 256 * 1024
+        else -> 1024 * 1024
+    }
+
     fun extractToDownload(context: Context, uri: Uri, onEach: (String) -> Unit): List<File> {
         val outDir = File(context.cacheDir, EXTERNAL_FILE_PATCH_DIR)
             .apply { deleteRecursively(); mkdirs() }
@@ -214,7 +222,10 @@ object ExternalApkHandler {
             ZipFile(tempZip).use { zip ->
                 if (zip.getEntry("AndroidManifest.xml") != null) {
                     val apkFile = File(outDir, "base.apk")
-                    tempZip.copyTo(apkFile, overwrite = true)
+                    if (!tempZip.renameTo(apkFile)) {
+                        val buffer = getBufferSize(tempZip.length())
+                        tempZip.copyTo(apkFile, overwrite = true, buffer)
+                    }
                     return moveToDownloadDir(context, listOf(apkFile))
                 }
 
@@ -227,9 +238,14 @@ object ExternalApkHandler {
                         !name.contains('\\') && name.endsWith(".apk", ignoreCase = true)
                     if (isRootApk) {
                         val outFile = File(outDir, name)
+                        val bufferSize = getBufferSize(entry.size)
+
                         zip.getInputStream(entry).use { src ->
-                            outFile.outputStream().buffered().use { out -> src.copyTo(out) }
+                            outFile.outputStream().use { out ->
+                                src.copyTo(out, bufferSize)
+                            }
                         }
+
                         apkFiles += outFile
                         onEach("Extracting $name")
                     }
