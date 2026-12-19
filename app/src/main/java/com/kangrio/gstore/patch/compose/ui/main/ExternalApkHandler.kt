@@ -168,9 +168,16 @@ object ExternalApkHandler {
         val input = context.contentResolver.openInputStream(uri)
             ?: throw IllegalStateException("Unable to open input stream for $uri")
 
+        val bufferSize = when {
+            totalBytes < 1 * 1024 * 1024 -> 8 * 1024
+            totalBytes < 10 * 1024 * 1024 -> 64 * 1024
+            totalBytes < 100 * 1024 * 1024 -> 256 * 1024
+            else -> 1024 * 1024
+        }
+
         input.buffered().use { src ->
             destination.outputStream().buffered().use { out ->
-                val buffer = ByteArray(8192)
+                val buffer = ByteArray(bufferSize)
                 var copiedBytes = 0L
                 var lastPercent = -1
 
