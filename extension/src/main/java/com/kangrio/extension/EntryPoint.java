@@ -54,15 +54,10 @@ public class EntryPoint {
     }
 
     public static synchronized void beforeAppComponentFactoryCreated() {
-        if (isBeforeAppComponentFactoryCreatedCalled) return;
+        if (isBeforeAppComponentFactoryCreatedCalled || Utils.isZygoteProcess()) return;
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "beforeAppComponentFactoryCreated"),
-                () -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        HiddenApiBypass.addHiddenApiExemptions("L");
-                    }
-                },
                 () -> TamperBypass.init()
         );
 
@@ -70,7 +65,7 @@ public class EntryPoint {
     }
 
     public static synchronized void afterAppComponentFactoryCreated(AppComponentFactory appComponentFactory) {
-        if (isAfterAppComponentFactoryCreatedCalled) return;
+        if (isAfterAppComponentFactoryCreatedCalled || Utils.isZygoteProcess()) return;
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "afterAppComponentFactoryCreated: " + originalObjectToString(appComponentFactory))
@@ -84,6 +79,11 @@ public class EntryPoint {
 
         runCatchingAll(
                 () -> LogUtils.i(TAG, "beforeApplicationCreated"),
+                () -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        HiddenApiBypass.addHiddenApiExemptions("L");
+                    }
+                },
                 () -> PackageManagerProxy.init()
         );
 

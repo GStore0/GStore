@@ -19,6 +19,8 @@ import com.kangrio.extension.data.AppInfo;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Field;
@@ -148,6 +150,20 @@ public class Utils {
         if (getApplication() == null) return false;
 
         return Objects.equals(getApplication().getPackageName(), ActivityThread.currentProcessName());
+    }
+
+    public static boolean isZygoteProcess() {
+        try (BufferedReader r = new BufferedReader(new FileReader("/proc/self/cmdline"))) {
+            String line = r.readLine();
+            if (line == null) return false;
+            int nul = line.indexOf('\0');
+            String name = nul >= 0 ? line.substring(0, nul) : line;
+            return name.equals("zygote")
+                    || name.equals("zygote64")
+                    || name.endsWith("_zygote");
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     public static Field getField(Class<?> cls, String fieldName) {
