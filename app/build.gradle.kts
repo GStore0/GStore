@@ -68,9 +68,9 @@ configure<ApplicationExtension> {
         val baseVersionCode = 77
         val baseVersionName = "4.8.5"
 
-        val patchVersionCode = 11
-        versionCode = 15
-        versionName = "1.1.4"
+        val patchVersionCode = 12
+        versionCode = 16
+        versionName = "1.1.5"
 
         testInstrumentationRunner = "com.kangrio.gstore.HiltInstrumentationTestRunner"
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
