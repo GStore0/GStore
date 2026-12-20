@@ -337,6 +337,12 @@
     <string name="title_no_network">无网络</string>
     <string name="title_purchase_history">"购买历史"</string>
     <string name="title_settings">"设置"</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">未找到 Logcat 提供者</string>
+    <string name="logcat_export_success">已导出 Logcat</string>
+    <string name="logcat_export_failed">无法导出 Logcat</string>
+    <string name="logcat_open_failed">无法打开导出的 Logcat</string>
+    <string name="logcat_share_failed">无法分享导出的日志文件内容</string>
     <string name="title_notifications">"通知"</string>
     <string name="pref_notification_progress">显示下载进度</string>
     <string name="pref_notification_progress_desc">在下载和更新应用时显示详细进度。关闭后，单个静默通知将在后台保持下载运行。</string>

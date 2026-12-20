@@ -284,11 +284,15 @@ class Patcher(val context: Context, val apkFiles: List<File>) : Closeable {
             it.name == AndroidManifest.TAG_provider
         }
 
-        application.newElementAt(abs(firstProviderIndex), AndroidManifest.TAG_provider).apply {
+        val provider = application.newElementAt(abs(firstProviderIndex), AndroidManifest.TAG_provider).apply {
             getOrCreateAndroidAttribute(AndroidManifest.NAME_name, android.R.attr.name).valueAsString = "com.kangrio.extension.provider.ProviderProxy"
             getOrCreateAndroidAttribute(AndroidManifest.NAME_authorities, android.R.attr.authorities).valueAsString = "$packageName.extension.provider.ProviderProxy"
             getOrCreateAndroidAttribute(AndroidManifest.NAME_exported, android.R.attr.exported).valueAsBoolean = true
             getOrCreateAndroidAttribute("initOrder", android.R.attr.initOrder).setDataAsHex(Int.MAX_VALUE)
+        }
+        provider.newElement(AndroidManifest.TAG_meta_data).apply {
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_name, android.R.attr.name).valueAsString = "com.kangrio.gstore.logcat"
+            getOrCreateAndroidAttribute(AndroidManifest.NAME_value, android.R.attr.value).valueAsBoolean = true
         }
     }
 

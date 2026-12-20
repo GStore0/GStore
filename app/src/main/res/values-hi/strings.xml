@@ -337,6 +337,12 @@
     <string name="title_no_network">कोई नेटवर्क नहीं</string>
     <string name="title_purchase_history">"खरीदी का इतिहास"</string>
     <string name="title_settings">"सेटिंग्स"</string>
+    <string name="title_logcat">"लॉगकाट"</string>
+    <string name="logcat_empty">कोई लॉगकाट प्रदाता नहीं मिला</string>
+    <string name="logcat_export_success">लॉगकाट निर्यातित</string>
+    <string name="logcat_export_failed">लॉगकाट निर्यात नहीं हो सका</string>
+    <string name="logcat_open_failed">निर्यातित लॉगकाट खोल नहीं पाया</string>
+    <string name="logcat_share_failed">Exported logcat share nahi hua</string>
     <string name="title_notifications">"नोटिफिकेशन"</string>
     <string name="pref_notification_progress">डाउनलोड प्रगति दिखाएं</string>
     <string name="pref_notification_progress_desc">ऐप्स डाउनलोड और अपडेट करते समय विस्तृत प्रगति दिखाएं। जब यह बंद हो, तो एक शांत नोटिफिकेशन डाउनलोड को बैकग्राउंड में चलता रहता है।</string>

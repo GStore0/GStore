@@ -338,6 +338,12 @@
     <string name="title_no_network">"ไม่มีเครือข่าย"</string>
     <string name="title_purchase_history">ประวัติการซื้อ</string>
     <string name="title_settings">ตั้งค่า</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">ไม่พบแอปที่มี Logcat provider</string>
+    <string name="logcat_export_success">Logcat ส่งออกแล้ว</string>
+    <string name="logcat_export_failed">ไม่สามารถส่งออก Logcat ได้</string>
+    <string name="logcat_open_failed">ไม่สามารถเปิด Logcat ที่ส่งออกได้</string>
+    <string name="logcat_share_failed">ไม่สามารถแชร์ Logcat ที่ส่งออกได้</string>
     <string name="title_notifications">การแจ้งเตือน</string>
     <string name="pref_notification_progress">แสดงสถานะการดาวน์โหลด</string>
     <string name="pref_notification_progress_desc">แสดงรายละเอียดสถานะขณะดาวน์โหลดและอัปเดตแอปพลิเคชัน เมื่อปิดแล้ว จะมีการแจ้งเตือนเพียงครั้งเดียวเพื่อรักษาการดาวน์โหลดในพื้นหลัง</string>

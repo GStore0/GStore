@@ -337,6 +337,12 @@
     <string name="title_no_network">"Tiada rangkaian"</string>
     <string name="title_purchase_history">"Riwayat pembelian"</string>
     <string name="title_settings">"Tetapan"</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">Tiada aplikasi penyedia Logcat ditemui</string>
+    <string name="logcat_export_success">Logcat dieksport</string>
+    <string name="logcat_export_failed">Gagal mengekspor logcat</string>
+    <string name="logcat_open_failed">Gagal buka logcat dieksport</string>
+    <string name="logcat_share_failed">Tidak boleh kongsi logcat</string>
     <string name="title_notifications">"Notifikasi"</string>
     <string name="pref_notification_progress">Paparkan kemajuan muat turun</string>
     <string name="pref_notification_progress_desc">Paparkan kemajuan terperinci semasa memuat turun dan mengemas kini aplikasi. Apabila dimatikan, satu notifikasi senyap mengekalkan muat turun berjalan di latar belakang.</string>

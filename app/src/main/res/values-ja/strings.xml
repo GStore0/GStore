@@ -338,6 +338,12 @@
     <string name="title_no_network">"ネットワークなし"</string>
     <string name="title_purchase_history">履歴</string>
     <string name="title_settings">設定</string>
+    <string name="title_logcat">"ログキャット"</string>
+    <string name="logcat_empty">Logcat プロバイダーを持つアプリが見つかりません</string>
+    <string name="logcat_export_success">ログキャットがエクスポートされました</string>
+    <string name="logcat_export_failed">ログキャットのエクスポートに失敗しました</string>
+    <string name="logcat_open_failed">エクスポートされたログキャットを開けませんでした</string>
+    <string name="logcat_share_failed">エクスポートしたログキャットを共有することができません</string>
     <string name="title_notifications">通知</string>
     <string name="pref_notification_progress">ダウンロードの進行状況を表示</string>
     <string name="pref_notification_progress_desc">ダウンロードとアップグレード中の詳細な進捗を表示します。オフにすると、バックグラウンドでダウンロードが継続する静かな通知が表示されます。</string>

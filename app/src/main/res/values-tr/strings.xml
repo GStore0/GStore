@@ -337,6 +337,12 @@
     <string name="title_no_network">"Ağ yok"</string>
     <string name="title_purchase_history">"Satın alma geçmişi"</string>
     <string name="title_settings">"Ayarlar"</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">Logcat sağlayıcısı bulunamadı</string>
+    <string name="logcat_export_success">Logcat dışarı aktarıldı</string>
+    <string name="logcat_export_failed">Logcat dışarı aktarılamadı</string>
+    <string name="logcat_open_failed">Dışarı aktarılmış log açılamadı</string>
+    <string name="logcat_share_failed">Aktarlanamayan dışa aktarım logcat</string>
     <string name="title_notifications">"Bildirimler"</string>
     <string name="pref_notification_progress">İndirme ilerlemesini göster</string>
     <string name="pref_notification_progress_desc">Uygulamaları indirmek ve güncellemek sırasında detaylı ilerlemeyi gösterir. Kapalıyken, tek bir sessiz bildirim indirmeleri arka planda devam ettirir.</string>

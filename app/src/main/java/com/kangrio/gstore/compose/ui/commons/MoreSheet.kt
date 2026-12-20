@@ -41,6 +41,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.kangrio.gstore.R
 import com.kangrio.gstore.compose.navigation.Destination
+import com.kangrio.gstore.patch.compose.ui.commons.GMoreSheet
 import com.kangrio.gstore.viewmodel.commons.MoreViewModel
 
 private data class MoreItem(
@@ -113,6 +114,7 @@ fun MoreSheet(
                     }
                 )
             }
+            GMoreSheet.LogcatItem()
         }
 
         HorizontalDivider()

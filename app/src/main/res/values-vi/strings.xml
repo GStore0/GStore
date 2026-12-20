@@ -337,6 +337,12 @@
     <string name="title_no_network">Không mạng</string>
     <string name="title_purchase_history">"Lịch sử mua hàng"</string>
     <string name="title_settings">"Cài đặt"</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">Không tìm thấy ứng dụng có nhà cung cấp Logcat</string>
+    <string name="logcat_export_success">Logcat đã xuất</string>
+    <string name="logcat_export_failed">Không thể xuất nhật ký Logcat</string>
+    <string name="logcat_open_failed">Không thể mở nhật ký Logcat đã xuất</string>
+    <string name="logcat_share_failed">Không thể chia sẻ nhật ký xuất</string>
     <string name="title_notifications">"Thông báo"</string>
     <string name="pref_notification_progress">Hiển thị tiến độ tải xuống</string>
     <string name="pref_notification_progress_desc">Hiển thị chi tiết tiến độ khi tải và cập nhật ứng dụng. Khi tắt, một thông báo duy nhất sẽ giữ cho quá trình tải chạy ở nền.</string>

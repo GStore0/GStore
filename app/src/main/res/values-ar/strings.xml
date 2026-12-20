@@ -338,6 +338,12 @@
     <string name="title_no_network">لا يوجد شبكة</string>
     <string name="title_purchase_history">تاريخ الشراء</string>
     <string name="title_settings">الإعدادات</string>
+    <string name="title_logcat">"لوغكات"</string>
+    <string name="logcat_empty">لم يتم العثور على تطبيقات مزودة بـ Logcat</string>
+    <string name="logcat_export_success">تم تصدير Logcat</string>
+    <string name="logcat_export_failed">تعذر تصدير السجل</string>
+    <string name="logcat_open_failed">تعذر فتح السجل المصدّر</string>
+    <string name="logcat_share_failed">تعذر مشاركة سجلات Logcat المحفوظة</string>
     <string name="title_notifications">الإشعارات</string>
     <string name="pref_notification_progress">إظهار حالة التحميل</string>
     <string name="pref_notification_progress_desc">إظهار تفاصيل حالة التحميل والتحديث أثناءه. عند الإيقاف، يُظهر إشعارًا هادئًا واحدًا يواصل تنزيل التطبيقات في الخلفية.</string>

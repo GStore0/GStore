@@ -337,6 +337,12 @@
     <string name="title_no_network">"Нет сети"</string>
     <string name="title_purchase_history">"История покупок"</string>
     <string name="title_settings">"Настройки"</string>
+    <string name="title_logcat">"Логи"</string>
+    <string name="logcat_empty">Приложений с провайдером Лога нет</string>
+    <string name="logcat_export_success">Экспорт логов выполнен</string>
+    <string name="logcat_export_failed">Не удалось экспортировать логи</string>
+    <string name="logcat_open_failed">Не удалось открыть экспортные логи</string>
+    <string name="logcat_share_failed">Не удалось поделиться логами</string>
     <string name="title_notifications">"Уведомления"</string>
     <string name="pref_notification_progress">Показывать прогресс загрузки</string>
     <string name="pref_notification_progress_desc">Показывать подробный прогресс при загрузке и обновлении приложений. Если выключено, загрузка будет продолжаться в фоне с одним тихим уведомлением.</string>

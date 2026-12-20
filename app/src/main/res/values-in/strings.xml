@@ -337,6 +337,12 @@
     <string name="title_no_network">"Tidak ada jaringan"</string>
     <string name="title_purchase_history">"Riwayat pembelian"</string>
     <string name="title_settings">"Pengaturan"</string>
+    <string name="title_logcat">"Logcat"</string>
+    <string name="logcat_empty">Tidak ada aplikasi penyedia Logcat</string>
+    <string name="logcat_export_success">Logcat diekspor</string>
+    <string name="logcat_export_failed">Tidak dapat mengekspor logcat</string>
+    <string name="logcat_open_failed">Tidak dapat membuka logcat</string>
+    <string name="logcat_share_failed">Tidak bisa berbagi logcat diekspor</string>
     <string name="title_notifications">"Notifikasi"</string>
     <string name="pref_notification_progress">Tampilkan kemajuan unduhan</string>
     <string name="pref_notification_progress_desc">Tampilkan kemajuan terperinci saat mengunduh dan memperbarui aplikasi. Saat dimatikan, satu notifikasi diam menjaga unduhan tetap berjalan di latar belakang.</string>
