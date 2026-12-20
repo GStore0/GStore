@@ -91,6 +91,7 @@
     <string name="action_post">投稿</string>
     <string name="action_remove_all">すべて削除</string>
     <string name="action_request_analysis">新しい分析をリクエストする</string>
+    <string name="action_read">読みます</string>
     <string name="action_restart">再起動</string>
     <string name="action_resume">再開</string>
     <string name="action_retry">再試行</string>
@@ -340,6 +341,7 @@
     <string name="title_settings">設定</string>
     <string name="title_logcat">"ログキャット"</string>
     <string name="logcat_empty">Logcat プロバイダーを持つアプリが見つかりません</string>
+    <string name="logcat_read_failed">ログキャットを読み込めません</string>
     <string name="logcat_export_success">ログキャットがエクスポートされました</string>
     <string name="logcat_export_failed">ログキャットのエクスポートに失敗しました</string>
     <string name="logcat_open_failed">エクスポートされたログキャットを開けませんでした</string>

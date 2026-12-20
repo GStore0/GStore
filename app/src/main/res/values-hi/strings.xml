@@ -91,6 +91,7 @@
     <string name="action_post">पोस्ट</string>
     <string name="action_remove_all">सभी हटाएं</string>
     <string name="action_request_analysis">नया विश्लेषण अनुरोध करें</string>
+    <string name="action_read">पढ़ें</string>
     <string name="action_restart">"रестार्ट करें"</string>
     <string name="action_resume">"आपनाएं"</string>
     <string name="action_retry">"पुनः प्रयास करें"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"सेटिंग्स"</string>
     <string name="title_logcat">"लॉगकाट"</string>
     <string name="logcat_empty">कोई लॉगकाट प्रदाता नहीं मिला</string>
+    <string name="logcat_read_failed">लॉगकैट पढ़ने में विफल</string>
     <string name="logcat_export_success">लॉगकाट निर्यातित</string>
     <string name="logcat_export_failed">लॉगकाट निर्यात नहीं हो सका</string>
     <string name="logcat_open_failed">निर्यातित लॉगकाट खोल नहीं पाया</string>

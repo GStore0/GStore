@@ -91,6 +91,7 @@
     <string name="action_post">"โพสต์"</string>
     <string name="action_remove_all">"ลบทั้งหมด"</string>
     <string name="action_request_analysis">ขอวิเคราะห์ใหม่</string>
+    <string name="action_read">อ่าน</string>
     <string name="action_restart">รีเซ็ต</string>
     <string name="action_resume">ต่อจากนั้น</string>
     <string name="action_retry">ลองใหม่อีกครั้ง</string>
@@ -340,6 +341,7 @@
     <string name="title_settings">ตั้งค่า</string>
     <string name="title_logcat">"Logcat"</string>
     <string name="logcat_empty">ไม่พบแอปที่มี Logcat provider</string>
+    <string name="logcat_read_failed">ไม่สามารถอ่าน logcat</string>
     <string name="logcat_export_success">Logcat ส่งออกแล้ว</string>
     <string name="logcat_export_failed">ไม่สามารถส่งออก Logcat ได้</string>
     <string name="logcat_open_failed">ไม่สามารถเปิด Logcat ที่ส่งออกได้</string>

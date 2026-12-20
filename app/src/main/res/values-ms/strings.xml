@@ -91,6 +91,7 @@
     <string name="action_post">"Pos"</string>
     <string name="action_remove_all">"Buang semua"</string>
     <string name="action_request_analysis">Permohonan analisis baharu</string>
+    <string name="action_read">Baca</string>
     <string name="action_restart">"Mulakan Semula"</string>
     <string name="action_resume">"Teruskan"</string>
     <string name="action_retry">"Cuba Lagi"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"Tetapan"</string>
     <string name="title_logcat">"Logcat"</string>
     <string name="logcat_empty">Tiada aplikasi penyedia Logcat ditemui</string>
+    <string name="logcat_read_failed">Tidak boleh baca logcat</string>
     <string name="logcat_export_success">Logcat dieksport</string>
     <string name="logcat_export_failed">Gagal mengekspor logcat</string>
     <string name="logcat_open_failed">Gagal buka logcat dieksport</string>

@@ -91,6 +91,7 @@
     <string name="action_post">"Yayınla"</string>
     <string name="action_remove_all">"Tümünü kaldır"</string>
     <string name="action_request_analysis">Yeni analiz iste</string>
+    <string name="action_read">Oku</string>
     <string name="action_restart">"Tekrar başlat"</string>
     <string name="action_resume">"Devam et"</string>
     <string name="action_retry">"Tekrar dene"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"Ayarlar"</string>
     <string name="title_logcat">"Logcat"</string>
     <string name="logcat_empty">Logcat sağlayıcısı bulunamadı</string>
+    <string name="logcat_read_failed">Logcat okunamıyor</string>
     <string name="logcat_export_success">Logcat dışarı aktarıldı</string>
     <string name="logcat_export_failed">Logcat dışarı aktarılamadı</string>
     <string name="logcat_open_failed">Dışarı aktarılmış log açılamadı</string>

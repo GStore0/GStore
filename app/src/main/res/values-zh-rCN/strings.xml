@@ -91,6 +91,7 @@
     <string name="action_post">发布</string>
     <string name="action_remove_all">删除所有</string>
     <string name="action_request_analysis">请求新分析</string>
+    <string name="action_read">阅读</string>
     <string name="action_restart">重启</string>
     <string name="action_resume">继续</string>
     <string name="action_retry">重试</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"设置"</string>
     <string name="title_logcat">"Logcat"</string>
     <string name="logcat_empty">未找到 Logcat 提供者</string>
+    <string name="logcat_read_failed">无法读取日志</string>
     <string name="logcat_export_success">已导出 Logcat</string>
     <string name="logcat_export_failed">无法导出 Logcat</string>
     <string name="logcat_open_failed">无法打开导出的 Logcat</string>

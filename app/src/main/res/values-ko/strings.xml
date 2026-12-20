@@ -91,6 +91,7 @@
     <string name="action_post">"게시"</string>
     <string name="action_remove_all">"모두 제거"</string>
     <string name="action_request_analysis">새 분석 요청하기</string>
+    <string name="action_read">읽기</string>
     <string name="action_restart">"재시작"</string>
     <string name="action_resume">"이동"</string>
     <string name="action_retry">"다시 시도"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"설정"</string>
     <string name="title_logcat">"로그캣"</string>
     <string name="logcat_empty">로그캣 제공자를 가진 앱이 없습니다</string>
+    <string name="logcat_read_failed">로그카트 읽기 실패</string>
     <string name="logcat_export_success">로그캣 내보내기 완료</string>
     <string name="logcat_export_failed">로그캣 내보내기가 실패했습니다</string>
     <string name="logcat_open_failed">내보낸 로그캣을 열 수 없습니다</string>

@@ -91,6 +91,7 @@
     <string name="action_post">"Опубликовать"</string>
     <string name="action_remove_all">"Удалить всё"</string>
     <string name="action_request_analysis">Запросить новый анализ</string>
+    <string name="action_read">Читать</string>
     <string name="action_restart">"Перезапуск"</string>
     <string name="action_resume">"Продолжить"</string>
     <string name="action_retry">"Повторить"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"Настройки"</string>
     <string name="title_logcat">"Логи"</string>
     <string name="logcat_empty">Приложений с провайдером Лога нет</string>
+    <string name="logcat_read_failed">Не удалось прочитать логи</string>
     <string name="logcat_export_success">Экспорт логов выполнен</string>
     <string name="logcat_export_failed">Не удалось экспортировать логи</string>
     <string name="logcat_open_failed">Не удалось открыть экспортные логи</string>

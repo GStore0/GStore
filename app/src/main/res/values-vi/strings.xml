@@ -91,6 +91,7 @@
     <string name="action_post">"Đăng bài"</string>
     <string name="action_remove_all">"Xóa tất cả"</string>
     <string name="action_request_analysis">Yêu cầu phân tích mới</string>
+    <string name="action_read">Đọc</string>
     <string name="action_restart">"Khởi động lại"</string>
     <string name="action_resume">"Tiếp tục"</string>
     <string name="action_retry">"Lặp lại"</string>
@@ -339,6 +340,7 @@
     <string name="title_settings">"Cài đặt"</string>
     <string name="title_logcat">"Logcat"</string>
     <string name="logcat_empty">Không tìm thấy ứng dụng có nhà cung cấp Logcat</string>
+    <string name="logcat_read_failed">Không đọc được nhật ký</string>
     <string name="logcat_export_success">Logcat đã xuất</string>
     <string name="logcat_export_failed">Không thể xuất nhật ký Logcat</string>
     <string name="logcat_open_failed">Không thể mở nhật ký Logcat đã xuất</string>
