@@ -786,8 +786,8 @@
     <string name="install_action_patch">Patched</string>
     <string name="install_action_original">Original</string>
     <string name="morphe_patches_unavailable">Implement official moprhe patches if available eg: Youtube</string>
-    <string name="force_update_description">Make all apps force to update</string>
-    <string name="force_update_title">Force update</string>
+    <string name="force_update_description">Force all apps to be updatable</string>
+    <string name="force_update_title">Force Updatable</string>
     <string name="scroll_down">Scroll down</string>
     <string name="action_home">Home</string>
     <string name="enable_play_tab_description">Enable or disable the Play Store tab</string>

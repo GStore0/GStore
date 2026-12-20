@@ -723,8 +723,8 @@ Lưu ý rằng GStore không có bất kỳ sự phê duyệt, tài trợ hay �
     <string name="install_action_patch">Đã sửa</string>
     <string name="install_action_original">Gốc ban đầu</string>
     <string name="morphe_patches_unavailable">Tri áp dụng các bản vá chính thức của moprhe nếu có sẵn, ví dụ: Youtube</string>
-    <string name="force_update_description">Bắt buộc tất cả ứng dụng phải cập nhật</string>
-    <string name="force_update_title">Cập nhật bắt buộc</string>
+    <string name="force_update_description">Tất cả ứng dụng phải được cập nhật</string>
+    <string name="force_update_title">Bắt buộc cập nhật</string>
     <string name="scroll_down">Cuộn xuống</string>
     <string name="action_home">Trang chủ</string>
     <string name="enable_play_tab_description">Bật hoặc tắt tab Cửa hàng Google</string>

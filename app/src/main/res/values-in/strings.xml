@@ -719,8 +719,8 @@ Harap dicatat bahwa GStore tidak memiliki persetujuan, sponsor, atau otorisasi d
     <string name="install_action_patch">Diperbaiki</string>
     <string name="install_action_original">Asli</string>
     <string name="morphe_patches_unavailable">Terapkan patch resmi MorphE jika tersedia, misalnya: Youtube</string>
-    <string name="force_update_description">Paksa semua aplikasi untuk diperbarui</string>
-    <string name="force_update_title">Perbarui paksa</string>
+    <string name="force_update_description">Pastikan semua aplikasi bisa diupdate</string>
+    <string name="force_update_title">Update paksa</string>
     <string name="scroll_down">Gulir ke bawah</string>
     <string name="action_home">Beranda</string>
     <string name="enable_play_tab_description">Aktifkan atau nonaktifkan tab Play Store</string>

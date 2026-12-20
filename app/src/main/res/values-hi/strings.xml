@@ -719,8 +719,8 @@ microG आपके ऐप्स को चलाने पर अपने प�
     <string name="install_action_patch">पॉचेड</string>
     <string name="install_action_original">मूल</string>
     <string name="morphe_patches_unavailable">आधिकारिक moprhe patches लागू करें यदि उपलब्ध हों, उदाहरण के लिए: Youtube</string>
-    <string name="force_update_description">सभी ऐप्स को अपडेट करने में मजबूर करें</string>
-    <string name="force_update_title">मजबूरी अपडेट</string>
+    <string name="force_update_description">सभी ऐप अपडेटेबल करें</string>
+    <string name="force_update_title">बेजोड़ अपडेट</string>
     <string name="scroll_down">नीचे स्क्रॉल करें</string>
     <string name="action_home">होम</string>
     <string name="enable_play_tab_description">Play Store टैब को चालू या बंद करें</string>

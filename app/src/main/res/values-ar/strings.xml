@@ -720,8 +720,8 @@
     <string name="install_action_patch">مُصلَح</string>
     <string name="install_action_original">أصلي</string>
     <string name="morphe_patches_unavailable">تطبيق موبره الرسمي إذا توفر، مثل يوتيوب</string>
-    <string name="force_update_description">جعل جميع التطبيقات إجبارية على التحديث</string>
-    <string name="force_update_title">تحديث تلقائي</string>
+    <string name="force_update_description">جبر على تحديث جميع التطبيقات</string>
+    <string name="force_update_title">جبرية التحديث</string>
     <string name="scroll_down">التنقل للأسفل</string>
     <string name="action_home">الرئيسية</string>
     <string name="enable_play_tab_description">تفعيل أو تعطيل تبويب متجر Google</string>

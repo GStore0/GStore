@@ -719,8 +719,8 @@ Sila ambil perhatian bahawa GStore tidak mempunyai sebarang kelulusan, penyokong
     <string name="install_action_patch">Dipatuk</string>
     <string name="install_action_original">Asli</string>
     <string name="morphe_patches_unavailable">Tetapkan rasmi tapak moprhe jika tersedia, contohnya: Youtube</string>
-    <string name="force_update_description">Memaksa semua aplikasi untuk dikemas kini</string>
-    <string name="force_update_title">Dikemas kini secara paksa</string>
+    <string name="force_update_description">Semua aplikasi mesti boleh diperbaharui</string>
+    <string name="force_update_title">Paksa kemas kini</string>
     <string name="scroll_down">Gulung ke bawah</string>
     <string name="action_home">Utama</string>
     <string name="enable_play_tab_description">Aktifkan atau matikan tab Play Store</string>

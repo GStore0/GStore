@@ -717,8 +717,8 @@
     <string name="install_action_patch">パッチ済み</string>
     <string name="install_action_original">オリジナル</string>
     <string name="morphe_patches_unavailable">もし可能であれば公式の moprhe パッチを実装します（例：YouTube）</string>
-    <string name="force_update_description">すべてのアプリを強制更新するようにします</string>
-    <string name="force_update_title">強制更新</string>
+    <string name="force_update_description">すべてのアプリの強制更新を適用</string>
+    <string name="force_update_title">強制アップデート可能</string>
     <string name="scroll_down">スクロール下へ</string>
     <string name="action_home">ホーム</string>
     <string name="enable_play_tab_description">Play ストアのタブを有効・無効にします</string>

@@ -719,8 +719,8 @@
     <string name="install_action_patch">已修复</string>
     <string name="install_action_original">原始版本</string>
     <string name="morphe_patches_unavailable">如有官方 MorphE 补丁，请实施（例如：YouTube）</string>
-    <string name="force_update_description">强制所有应用更新</string>
-    <string name="force_update_title">强制更新</string>
+    <string name="force_update_description">强制所有应用进行更新</string>
+    <string name="force_update_title">强制升级应用</string>
     <string name="scroll_down">向下滚动</string>
     <string name="action_home">主页</string>
     <string name="enable_play_tab_description">启用或禁用 Google Play 商店标签页</string>

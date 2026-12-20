@@ -719,8 +719,8 @@ Lütfen not edin ki, GStore nun Google, Google Play, GStore üzerinden indirilen
     <string name="install_action_patch">Düzeltilmiş</string>
     <string name="install_action_original">Orijinal</string>
     <string name="morphe_patches_unavailable">Mevcut resmi moprhe düzeltmelerini uygulayın (örnek: YouTube)</string>
-    <string name="force_update_description">Tüm uygulamaların güncelleme yapmasını zorunlu hale getirin</string>
-    <string name="force_update_title">Güncelleme yap</string>
+    <string name="force_update_description">Uygulamaları güncelleme yapmayı zorla</string>
+    <string name="force_update_title">Zorunlu güncelleme</string>
     <string name="scroll_down">Aşağı kaydır</string>
     <string name="action_home">Ana sayfa</string>
     <string name="enable_play_tab_description">Play Store sekmesini aç/kapat</string>
