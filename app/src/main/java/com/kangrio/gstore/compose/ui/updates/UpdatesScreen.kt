@@ -30,7 +30,6 @@ import com.kangrio.gstore.compose.navigation.Destination
 import com.kangrio.gstore.data.model.DownloadStatus
 import com.kangrio.gstore.data.room.download.Download
 import com.kangrio.gstore.data.room.update.Update
-import com.kangrio.gstore.patch.compose.composable.PatchProgressDialog
 import com.kangrio.gstore.viewmodel.all.UpdatesViewModel
 
 @Composable
@@ -289,6 +288,5 @@ private fun LazyListScope.updateItems(
             onUpdate = { onRequestUpdate(update) },
             onCancel = { onCancelUpdate(update.packageName) }
         )
-        PatchProgressDialog(update.packageName, update.displayName)
     }
 }
