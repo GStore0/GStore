@@ -427,6 +427,7 @@
     <string name="item_required">必填</string>
     <string name="item_optional">选填</string>
     <string name="permissions_denied">所需权限被拒绝。请授予这些权限以继续操作</string>
+    <string name="search_recent">最近的搜索记录</string>
     <string name="search_hint">搜索应用和游戏</string>
     <string name="requesting_new_session">正在请求新会话</string>
     <string name="server_maintenance">服务器维护中</string>

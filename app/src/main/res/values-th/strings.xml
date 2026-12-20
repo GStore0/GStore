@@ -428,6 +428,7 @@
     <string name="item_required">จำเป็น</string>
     <string name="item_optional">เลือกได้</string>
     <string name="permissions_denied">การอนุญาตที่จำเป็นถูกปฏิเสธ กรุณามอบสิทธิ์เพื่อดำเนินการต่อ</string>
+    <string name="search_recent">การค้นหาล่าสุด</string>
     <string name="search_hint">ค้นหาแอปและเกม</string>
     <string name="requesting_new_session">กำลังขอสร้างเซสชันใหม่</string>
     <string name="server_maintenance">เซิร์ฟเวอร์หยุดทำงานในการบำรุงรักษา</string>

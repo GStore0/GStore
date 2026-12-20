@@ -428,6 +428,7 @@
     <string name="item_required">مطلوب</string>
     <string name="item_optional">اختياري</string>
     <string name="permissions_denied">تم رفض طلب الصلاحية المطلوبة. يرجى منحها لإكمال العملية.</string>
+    <string name="search_recent">البحثات الأخيرة</string>
     <string name="search_hint">ابحث عن التطبيقات والألعاب</string>
     <string name="requesting_new_session">طلب جلسة جديدة</string>
     <string name="server_maintenance">السيرفر في حالة صيانة</string>

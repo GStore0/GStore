@@ -427,6 +427,7 @@
     <string name="item_required">Обязательно</string>
     <string name="item_optional">Необязательно</string>
     <string name="permissions_denied">Необходимые разрешения были отклонены. Пожалуйста, предоставьте их, чтобы продолжить действие.</string>
+    <string name="search_recent">Недавние поиски</string>
     <string name="search_hint">Поиск приложений и игр</string>
     <string name="requesting_new_session">Запрос нового сеанса</string>
     <string name="server_maintenance">Сервер недоступен для обслуживания</string>

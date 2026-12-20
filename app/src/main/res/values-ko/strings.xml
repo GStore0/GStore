@@ -427,6 +427,7 @@
     <string name="item_required">필수</string>
     <string name="item_optional">선택</string>
     <string name="permissions_denied">필수 권한이 거부되었습니다. 작업을 계속하려면 권한을 허용해주세요.</string>
+    <string name="search_recent">최근 검색 기록</string>
     <string name="search_hint">앱 및 게임 검색</string>
     <string name="requesting_new_session">새 세션 요청 중입니다.</string>
     <string name="server_maintenance">유지보수를 위해 서버가 다운되었습니다.</string>

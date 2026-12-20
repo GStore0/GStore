@@ -427,6 +427,7 @@
     <string name="item_required">Bắt buộc</string>
     <string name="item_optional">Tùy chọn</string>
     <string name="permissions_denied">Quyền được yêu cầu bị từ chối. Vui lòng cấp quyền để tiếp tục thực hiện hành động.</string>
+    <string name="search_recent">Tìm kiếm gần đây</string>
     <string name="search_hint">Tìm kiếm ứng dụng &amp; trò chơi</string>
     <string name="requesting_new_session">Đang yêu cầu phiên làm việc mới</string>
     <string name="server_maintenance">Máy chủ đang bảo trì</string>

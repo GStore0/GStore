@@ -427,6 +427,7 @@
     <string name="item_required">आवश्यक</string>
     <string name="item_optional">वैकल्पिक</string>
     <string name="permissions_denied">अनुमति अस्वीकार की गई है। क्रिया जारी रखने के लिए उन्हें प्रदान करें।</string>
+    <string name="search_recent">हालच्या शोधांचे</string>
     <string name="search_hint">ऐप और गेम खोजें</string>
     <string name="requesting_new_session">नई सत्र अनुरोध कर रहे हैं</string>
     <string name="server_maintenance">सर्वर रखरखाव के लिए बंद है</string>

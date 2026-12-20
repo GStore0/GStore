@@ -79,6 +79,7 @@ import com.kangrio.gstore.compose.preview.AppPreviewProvider
 import com.kangrio.gstore.compose.preview.ThemePreviewProvider
 import com.kangrio.gstore.compose.ui.details.AppDetailsScreen
 import com.kangrio.gstore.data.model.SearchFilter
+import com.kangrio.gstore.patch.compose.ui.search.GSearchScreen
 import com.kangrio.gstore.viewmodel.search.SearchViewModel
 import kotlin.random.Random
 import kotlin.uuid.Uuid
@@ -147,6 +148,7 @@ private fun ScreenContent(
             textFieldState.setTextAndPlaceCursorAtEnd(trimmed)
         }
         onSearch(trimmed)
+        GSearchScreen.addRecentQuery(activity, trimmed)
         isSearching = true
         coroutineScope.launch { searchBarState.animateToCollapsed() }
     }
@@ -201,6 +203,10 @@ private fun ScreenContent(
             )
         )
         ExpandedDockedSearchBar(state = searchBarState, inputField = inputField) {
+            GSearchScreen.RecentSearches(
+                textFieldState,
+                onSearch = { recentQuery -> onRequestSearch(recentQuery) }
+            )
             suggestions.forEach { suggestion ->
                 SearchSuggestionListItem(
                     searchSuggestion = suggestion,

@@ -435,6 +435,7 @@
     <string name="item_required">Required</string>
     <string name="item_optional">Optional</string>
     <string name="permissions_denied">Required permissions were denied. Please grant them in order to continue the action</string>
+    <string name="search_recent">Recent searches</string>
     <string name="search_hint">Search for apps &amp; games</string>
     <string name="requesting_new_session">Requesting new session</string>
     <string name="server_maintenance">Server down for maintenance</string>

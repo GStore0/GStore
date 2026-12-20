@@ -427,6 +427,7 @@
     <string name="item_required">Wajib</string>
     <string name="item_optional">Pilihan</string>
     <string name="permissions_denied">Izin yang diperlukan ditolak. Silakan berikan izin tersebut untuk meneruskan tindakan.</string>
+    <string name="search_recent">Carian terkini</string>
     <string name="search_hint">Cari aplikasi &amp; permainan</string>
     <string name="requesting_new_session">Memohon sesi baharu</string>
     <string name="server_maintenance">Pelayan sedang dalam pembaikan</string>

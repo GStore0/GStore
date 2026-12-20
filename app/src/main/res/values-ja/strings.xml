@@ -428,6 +428,7 @@
     <string name="item_required">必須</string>
     <string name="item_optional">任意</string>
     <string name="permissions_denied">必要な権限が拒否されました。アクションを続行するには、これらの権限を許可してください。</string>
+    <string name="search_recent">直近の検索履歴</string>
     <string name="search_hint">アプリとゲームを検索</string>
     <string name="requesting_new_session">新しいセッションを要求中</string>
     <string name="server_maintenance">メンテナンスのためサーバーがダウンしています</string>

@@ -427,6 +427,7 @@
     <string name="item_required">Gerekli</string>
     <string name="item_optional">İsteğe bağlı</string>
     <string name="permissions_denied">İzinler reddedildi. Devam etmek için lütfen izinleri verin.</string>
+    <string name="search_recent">Son aramalar</string>
     <string name="search_hint">Uygulamalar ve oyunlar ara</string>
     <string name="requesting_new_session">Yeni oturum isteniyor</string>
     <string name="server_maintenance">Bakım nedeniyle sunucu kapalı</string>
