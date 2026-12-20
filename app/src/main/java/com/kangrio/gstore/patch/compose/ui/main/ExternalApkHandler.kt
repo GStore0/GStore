@@ -20,6 +20,7 @@ import com.kangrio.gstore.data.room.suite.ExternalApk
 import com.kangrio.gstore.util.PathUtil
 import com.kangrio.gstore.util.PackageUtil
 import com.kangrio.gstore.patch.extensions.keepReadPermission
+import com.kangrio.gstore.patch.util.GCertUtil
 import com.reandroid.apk.ApkModule
 import java.io.File
 import java.security.MessageDigest
@@ -118,20 +119,7 @@ object ExternalApkHandler {
 
     fun getSigningDetails(context: Context, apkFile: File): List<String> {
         return try {
-            val flags = if (Build.VERSION.SDK_INT >= 28) {
-                PackageManager.GET_SIGNING_CERTIFICATES
-            } else {
-                @Suppress("DEPRECATION")
-                PackageManager.GET_SIGNATURES
-            }
-            val packageInfo = PackageUtil.getPackageArchiveInfo(context, apkFile.absolutePath, flags)
-                ?: return emptyList()
-            val signatures = if (Build.VERSION.SDK_INT >= 28) {
-                packageInfo.signingInfo?.apkContentsSigners.orEmpty()
-            } else {
-                @Suppress("DEPRECATION")
-                packageInfo.signatures.orEmpty()
-            }
+            val signatures = GCertUtil.getApkSignaturesArchive(context, apkFile)
 
             signatures.mapNotNull { signature ->
                 runCatching {
