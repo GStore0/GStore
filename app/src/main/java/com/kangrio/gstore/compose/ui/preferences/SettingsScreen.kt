@@ -168,7 +168,10 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
             }
             item {
                 ListItem(
-                    modifier = Modifier.clickable { context.toast(R.string.enable_play_tab_description) },
+                    modifier = Modifier.clickable {
+                        enablePlayTab = !enablePlayTab
+                        Preferences.putBoolean(context, ConstantsPatch.PREFERENCE_ENABLE_PLAY_TAB, enablePlayTab)
+                    },
                     leadingContent = {
                         Icon(
                             painter = painterResource(R.drawable.ic_play_store),
@@ -179,17 +182,18 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
                     trailingContent = {
                         Switch(
                             checked = enablePlayTab,
-                            onCheckedChange = {
-                                Preferences.putBoolean(context, ConstantsPatch.PREFERENCE_ENABLE_PLAY_TAB, it)
-                                enablePlayTab = it
-                            }
+                            onCheckedChange = null
                         )
-                    }
+                    },
+                    supportingContent = { Text(stringResource(R.string.enable_play_tab_description)) }
                 )
             }
             item {
                 ListItem(
-                    modifier = Modifier.clickable { context.toast(R.string.morphe_patches_unavailable) },
+                    modifier = Modifier.clickable {
+                        useMorphePatches = !useMorphePatches
+                        Preferences.putBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, useMorphePatches)
+                    },
                     leadingContent = {
                         Icon(
                             painter = painterResource(R.drawable.ic_experiment),
@@ -200,17 +204,18 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
                     trailingContent = {
                         Switch(
                             checked = useMorphePatches,
-                            onCheckedChange = {
-                                Preferences.putBoolean(context, ConstantsPatch.USE_MORPHE_PATCH_IF_AVAILABLE, it)
-                                useMorphePatches = it
-                            }
+                            onCheckedChange = null
                         )
-                    }
+                    },
+                    supportingContent = { Text(stringResource(R.string.morphe_patches_unavailable)) }
                 )
             }
             item {
                 ListItem(
-                    modifier = Modifier.clickable { context.toast(R.string.force_update_description) },
+                    modifier = Modifier.clickable {
+                        forceUpdatable = !forceUpdatable
+                        Preferences.putBoolean(context, ConstantsPatch.PREFERENCE_UPDATES_FORCE, forceUpdatable)
+                    },
                     leadingContent = {
                         Icon(
                             painter = painterResource(R.drawable.ic_cloud_upload),
@@ -221,12 +226,10 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
                     trailingContent = {
                         Switch(
                             checked = forceUpdatable,
-                            onCheckedChange = {
-                                Preferences.putBoolean(context, ConstantsPatch.PREFERENCE_UPDATES_FORCE, it)
-                                forceUpdatable = it
-                            }
+                            onCheckedChange = null
                         )
-                    }
+                    },
+                    supportingContent = { Text(stringResource(R.string.force_update_description)) }
                 )
             }
         }
