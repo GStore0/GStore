@@ -15,6 +15,7 @@ import com.kangrio.gstore.patch.ConstantsPatch
 import com.kangrio.gstore.patch.morphe.MorpheApp
 import com.kangrio.gstore.patch.morphe.MorpheUtils
 import com.kangrio.gstore.util.PackageUtil
+import com.kangrio.gstore.patch.data.installer.AdbInstaller
 
 object PackageUtilPatch {
     fun canRequestPackageInstalls(context: Context): Boolean {
@@ -23,6 +24,8 @@ object PackageUtilPatch {
             Installer.ROOT -> AppInstaller.hasRootAccess()
             Installer.AM -> AppInstaller.hasAppManager(context)
             Installer.SHIZUKU -> AppInstaller.hasShizukuOrSui(context) && AppInstaller.hasShizukuPerm(context)
+            Installer.MICROG -> PackageUtil.hasMicroGCompanion(context)
+            Installer.ADB -> AdbInstaller.connectable()
             else -> false
         }
     }
