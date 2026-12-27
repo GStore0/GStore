@@ -34,6 +34,7 @@ class MorphePatcherRuntime(
     private val packageDir = File(patcherDir, packageName).apply { mkdirs() }
     private val workDir = File(packageDir, "patch_${System.currentTimeMillis()}").apply { mkdirs() }
     private val baseApkFile = File(packageDir, "original.apk").apply { delete() }
+    private val filterOut = listOf("MicroG", "GmsCore", "Custom branding")
 
     fun moveTo(from: File, destination: File): File {
         from.renameTo(destination)
@@ -139,10 +140,9 @@ class MorphePatcherRuntime(
                 } ?: false
             }
             .filterNot { patch ->
-                patch.name?.contains("GmsCore", ignoreCase = true) == true
-            }
-            .filterNot { patch ->
-                patch.name?.contains("Custom branding", ignoreCase = true) == true
+                filterOut.any { name ->
+                    patch.name?.contains(name, ignoreCase = true) == true
+                }
             }
             .toSet()
     }
