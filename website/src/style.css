@@ -59,3 +59,20 @@ body {
     scroll-behavior: auto;
   }
 }
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-10%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite alternate;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
