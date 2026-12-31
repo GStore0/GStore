@@ -147,7 +147,7 @@ watch(isDark, (dark) => {
           href="#features"><span class="h-6 w-px bg-[var(--accent)]"></span>SCROLL TO EXPLORE</a>
       </section>
 
-      <div class="flex h-[54px] -rotate-1 scale-[1.02] items-center overflow-hidden bg-[var(--brand)] text-white">
+      <div class="flex h-[54px] scale-[1.02] items-center overflow-hidden bg-[var(--brand)] text-white">
         <div
           class="flex w-full min-w-max items-center justify-around gap-8 whitespace-nowrap font-mono text-[11px] tracking-[1px]">
           <template v-for="n in 2" :key="n"><span>OPEN BY DESIGN</span><b>✳</b><span>MADE FOR
