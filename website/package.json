@@ -1,0 +1,19 @@
+{
+  "name": "gstore-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "tailwindcss": "^4.1.11",
+    "vite": "^7.0.6",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {}
+}
