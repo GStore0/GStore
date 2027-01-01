@@ -85,18 +85,18 @@ Contributions, bug reports, testing, and compatibility feedback are welcome.
 
 GStore builds upon the work of existing open-source projects and libraries. We sincerely appreciate their contributions:
 
-#### GPL-3.0
+**GPL-3.0**
 - [Aurora Store](https://github.com/whyorean/AuroraStore) — The upstream Android app store project.
 - [MorpheApp](https://github.com/MorpheApp) — An Android application modification framework.
 
-#### Apache-2.0
+**Apache-2.0**
 - [ARSCLib](https://github.com/REAndroid/ARSCLib) — Android resource manipulation library.
 - [AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass) — Provides access to restricted Android APIs.
 - [microG](https://github.com/microg) — Open-source implementations of selected Google services.
 - [WebViewUpgrade](https://github.com/JonaNorman/WebViewUpgrade) — Enables WebView upgrades without requiring users to manually install a WebView APK.
 - [dadb](https://github.com/mobile-dev-inc/dadb) — A Kotlin/Java library to connect directly to Android devices without an ADB binary or ADB server.
 
-#### MIT
+**MIT**
 - [And64InlineHook](https://github.com/rprop/and64inlinehook) — Lightweight ARM64 inline hooking library for Android (C/C++).
 
 See the project's source code, license files, and third-party notices for additional attribution and licensing information.
