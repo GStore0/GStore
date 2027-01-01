@@ -28,50 +28,10 @@ GStore is designed for:
 
 - Non-root AOSP-based Android devices.
 - Devices without built-in Google Mobile Services.
-- Custom Android systems and Android head units.
-- Users who want to install Android apps without modifying the system partition.
-- Devices using a compatible microG implementation.
 
 The project was initially developed and tested on BYD DiLink Android head units, but it is not limited to BYD vehicles.
 
-## Features
-
-- **App discovery and downloads** — Search for and download Android applications through the store.
-- **Automatic microG compatibility patching** — Modify supported applications to improve compatibility with microG.
-- **Rootless operation** — Perform supported patching and installation workflows without requiring root access.
-- **microG compatibility detection** — Detect whether a compatible microG environment is available.
-- **Guided setup** — Prompt users to install the required microG components when necessary.
-- **Native library patching** — Support compatibility modifications involving native libraries.
-- **Device compatibility support** — Help applications run in environments without built-in GMS.
-
-Compatibility modifications are applied where supported. Not every application can be made compatible with microG.
-
-## How It Works
-
-GStore combines an app store with a compatibility layer intended for AOSP devices without built-in GMS.
-
-1. Browse or search for an application.
-2. Download the application package.
-3. Check the availability of the required microG components.
-4. Apply supported compatibility modifications when needed.
-5. Install the resulting application.
-6. Launch the application and verify its functionality.
-
-The exact workflow depends on the application, device, Android version, and available installation permissions.
-
-GStore does not replace the Android operating system or automatically provide every Google service. It helps bridge compatibility gaps where supported.
-
 ## Getting Started
-
-### Requirements
-
-- An Android device running an AOSP-based operating system.
-- No built-in Google Mobile Services required.
-- Network access to download applications and required components.
-- Permission to install applications from the selected source.
-- A compatible microG implementation for applications that require Google services.
-
-Root access is not required for the supported installation and patching workflow.
 
 ### Installation
 
@@ -94,17 +54,16 @@ The following applications have been tested or reported to work in the project's
 
 | Application | Compatibility notes |
 | --- | --- |
-| Google Maps | Basic functionality may work |
-| Google Search | Depends on the installed version and services |
-| Google Gemini | Depends on account, device, and service compatibility |
-| Google News | Depends on the installed version |
-| Gmail | Login and synchronization may vary |
-| YouTube | Some versions may require additional patching |
-| YouTube Music | Some versions may require additional patching |
+| Google Maps | Working |
+| Google Search | Working |
+| Google Gemini | Working |
+| Google News | Working |
+| Gmail | Working |
+| YouTube | May require additional patching |
+| YouTube Music | May require additional patching |
+| Radarbot | Not work, cause Pairip protection |
 
 This list is informational, not a guarantee of compatibility on every AOSP device.
-
-Applications may stop working after updates, even if earlier versions worked correctly.
 
 ## Known Limitations
 
@@ -113,33 +72,8 @@ GStore cannot guarantee that every application will work on every device.
 Potential limitations include:
 
 - Play Integrity or device certification requirements.
-- Applications that require proprietary Google services.
-- Native code that performs its own service or signature verification.
-- DRM-protected content and Widevine requirements.
-- Google account authentication restrictions.
-- Push notifications and background execution limitations.
 - Missing Android framework features or manufacturer-specific services.
-- Applications that require Android Automotive OS or other specialized system APIs.
-
-For example, applications designed specifically for Android Automotive OS may require car services that are not present on a standard AOSP installation.
-
-Compatibility depends on the application, Android version, device configuration, and microG implementation.
-
-## Privacy and Security
-
-GStore is an open-source project. Users can inspect its source code and report potential security issues through the repository.
-
-Please keep the following in mind:
-
-- Applications downloaded through the store are developed and maintained by their respective publishers.
-- Compatibility patching may change application behavior.
-- Installing APK files from any source carries security risks.
-- Only install applications you trust.
-- Review application permissions before granting access.
-- Disable optional crash reporting if you do not want diagnostic information sent to the project.
-- Do not assume that an application is secure or fully functional simply because it installs successfully.
-
-GStore does not guarantee the security, availability, or continued compatibility of third-party applications.
+- Strong application modification protection mechanisms.
 
 ## Project Status
 
@@ -149,29 +83,28 @@ Contributions, bug reports, testing, and compatibility feedback are welcome.
 
 ## Credits
 
-GStore builds upon the work of existing open-source projects, including:
+GStore builds upon the work of existing open-source projects and libraries. We sincerely appreciate their contributions:
 
-- [Aurora Store](https://github.com/whyorean/AuroraStore) — The upstream app store project.
+#### GPL-3.0
+- [Aurora Store](https://github.com/whyorean/AuroraStore) — The upstream Android app store project.
+- [MorpheApp](https://github.com/MorpheApp) — An Android application modification framework.
+
+#### Apache-2.0
 - [ARSCLib](https://github.com/REAndroid/ARSCLib) — Android resource manipulation library.
-- [AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass) — Access to restricted Android APIs.
+- [AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass) — Provides access to restricted Android APIs.
 - [microG](https://github.com/microg) — Open-source implementations of selected Google services.
-- [MorpheApp](https://github.com/MorpheApp) — an Android app modification tool.
-- [And64InlineHook](https://github.com/rprop/and64inlinehook) — Lightweight ARMv8 Inline Hook Library for Android C/C++
+- [WebViewUpgrade](https://github.com/JonaNorman/WebViewUpgrade) — Enables WebView upgrades without requiring users to manually install a WebView APK.
+- [dadb](https://github.com/mobile-dev-inc/dadb) — A Kotlin/Java library to connect directly to Android devices without an ADB binary or ADB server.
+
+#### MIT
+- [And64InlineHook](https://github.com/rprop/and64inlinehook) — Lightweight ARM64 inline hooking library for Android (C/C++).
 
 See the project's source code, license files, and third-party notices for additional attribution and licensing information.
 
 ## License
 
-GStore is based on Aurora Store and incorporates third-party open-source components.
+GStore is based on Aurora Store and incorporates various third-party open-source components.
 
-Refer to the repository's [LICENSE](https://github.com/GStore0/GStore/blob/master/LICENSE), [LICENSES directory](https://github.com/GStore0/GStore/tree/master/LICENSES), and applicable third-party licenses for the terms governing the code and included components.
+GStore is distributed under the terms of the [GPL-3.0](https://github.com/GStore0/GStore/blob/master/LICENSE).
 
-## Disclaimer
-
-GStore is an independent, community-developed project. It is not affiliated with, endorsed by, or sponsored by Google, Google Play, microG, or the developers of applications downloaded through the store.
-
-GStore does not own or guarantee the availability of third-party applications or services accessed through it.
-
-All trademarks and application names belong to their respective owners.
-
-Use the software at your own risk. The developers provide no guarantee that any particular application, service, or compatibility modification will work on your device.
+Third-party components remain subject to their respective licenses. Refer to the [LICENSES directory](https://github.com/GStore0/GStore/tree/master/LICENSES) and applicable license files for additional licensing information.
