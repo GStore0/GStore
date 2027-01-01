@@ -10,11 +10,11 @@ const baseUrl = import.meta.env.BASE_URL
 const logoUrl = `${baseUrl}gstore-logo.svg`
 const screenshotUrl = (file) => `${baseUrl}screenshots/${file}`
 const screenshots = [
-  { file: 'screenshot-02.jpg', label: 'App discovery' },
-  { file: 'screenshot-03.jpg', label: 'Top charts' },
-  { file: 'screenshot-04.jpg', label: 'App details' },
-  { file: 'screenshot-05.jpg', label: 'Automatic patching' },
-  { file: 'screenshot-01.jpg', label: 'GStore startup' },
+  { file: 'screenshot-02.webp', label: 'App discovery' },
+  { file: 'screenshot-03.webp', label: 'Top charts' },
+  { file: 'screenshot-04.webp', label: 'App details' },
+  { file: 'screenshot-05.webp', label: 'Automatic patching' },
+  { file: 'screenshot-01.webp', label: 'GStore startup' },
 ]
 const features = [
   { n: '01', title: 'Find your next app', copy: 'Search and browse Android applications in a familiar, lightweight store.', icon: '⌕' },
@@ -124,7 +124,7 @@ watch(isDark, (dark) => {
           </div>
           <div
             class="absolute right-0 bottom-[75px] z-[2] flex h-[112px] w-[226px] rotate-[-3deg] items-center gap-3 rounded border border-[#424b91] bg-[#1c2250] p-2.5 shadow-[0_15px_35px_#0007] max-[650px]:right-[-12px] max-[650px]:bottom-[130px] max-[650px]:scale-[.88]">
-            <img class="h-[90px] w-[52px] rounded-[3px] object-cover" :src="screenshotUrl('screenshot-05.jpg')"
+            <img class="h-[90px] w-[52px] rounded-[3px] object-cover" :src="screenshotUrl('screenshot-05.webp')"
               alt="GStore patching complete screen" />
             <div><strong class="block text-[10px] text-white">Automatic patching</strong><small
                 class="mt-1 block text-[8px] text-[#b5bce5]">See GStore in action</small></div>
